@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ULLUMI"><rect width="64" height="64" rx="14" fill="#102A43"/><g transform="translate(6 8) scale(.8125)"><defs><clipPath id="i"><rect x="0" y="0" width="64" height="34"/></clipPath></defs>
+<circle cx="32" cy="34" r="22" fill="#F4B860" clip-path="url(#i)"/>
+<path d="M2 38C12 33 22 43 32 38S52 33 62 38" fill="none" stroke="#FAF9F6" stroke-width="4" stroke-linecap="round"/>
+<path d="M12 49C18 46 26 52 32 49S46 46 52 49" fill="none" stroke="#FAF9F6" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g></svg>

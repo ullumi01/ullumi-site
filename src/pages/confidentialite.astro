@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, primaryContact } from '../config/site';
+const contact = primaryContact(site.contact);
+---
+<Base title="Politique de confidentialité · ULLUMI" description="Comment le site ullumi.com traite les renseignements personnels : ce qui est recueilli, pourquoi, et comment exercer vos droits.">
+  <Header />
+  <main id="contenu" class="section">
+    <article class="container legal">
+      <p class="eyebrow"><span class="mark" aria-hidden="true"></span>Renseignements personnels</p>
+      <h1>Politique de confidentialité</h1>
+      <p class="muted">Dernière mise à jour : {site.privacyUpdated}</p>
+
+      <p>Cette politique explique comment le site ullumi.com traite les renseignements personnels. Elle décrit la situation réelle du site aujourd’hui et sera mise à jour avant tout changement, par exemple l’ajout d’un formulaire de contact.</p>
+
+      <h2>Responsable de la protection des renseignements personnels</h2>
+      <p>{site.founder}, fondateur de {site.legalName}, à {site.city} (Québec).
+        {contact ? <> Pour toute question ou demande : <a href={contact.href}>{contact.detail}</a>.</> : <> Ses coordonnées seront publiées sur cette page dès qu’elles seront actives.</>}
+      </p>
+
+      <h2>Ce que le site recueille</h2>
+      <ul>
+        <li><strong>Aucun formulaire.</strong> Le site ne contient pas de formulaire et ne vous demande aucun renseignement.</li>
+        <li><strong>Aucun témoin (cookie) ni outil de suivi.</strong> Le site n’utilise pas de témoins, de pixels publicitaires ni d’outil de statistiques de visite.</li>
+        <li><strong>Aucune ressource externe.</strong> Les polices de caractères et les images sont servies depuis le site lui-même.</li>
+      </ul>
+
+      <h2>Hébergement et journaux techniques</h2>
+      <p>Le site est hébergé par Cloudflare (service Cloudflare Pages). Comme tout serveur web, Cloudflare traite des données techniques au moment de votre visite, comme l’adresse IP, le navigateur utilisé et la page demandée, afin de livrer le site et de le protéger contre les abus. Ces données peuvent être traitées à l’extérieur du Québec, selon la politique de confidentialité de Cloudflare. ULLUMI ne s’en sert pas pour vous identifier ni pour faire de la publicité.</p>
+
+      <h2>Si vous communiquez avec moi</h2>
+      <p>Si vous m’écrivez ou m’appelez, j’utilise vos coordonnées et votre message uniquement pour vous répondre et, si vous le souhaitez, pour préparer une soumission. Je ne les vends pas et ne les partage pas à des fins de marketing.</p>
+
+      <h2>Vos droits</h2>
+      <p>Vous pouvez demander l’accès aux renseignements personnels que je détiens à votre sujet, leur rectification ou leur suppression, en écrivant au responsable mentionné plus haut. Vous pouvez aussi vous adresser à la Commission d’accès à l’information du Québec.</p>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal { max-width: 46rem; display: grid; gap: var(--s-2); }
+  .legal h1 { margin-bottom: var(--s-1); }
+  .legal h2 { font-size: 1.375rem; margin-top: var(--s-4); }
+  .legal ul { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--s-1); }
+</style>

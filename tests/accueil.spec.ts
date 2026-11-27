@@ -1,0 +1,73 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const largeurs = [320, 390, 768, 1024, 1440];
+const pages = ['/', '/confidentialite'];
+
+for (const chemin of pages) {
+  for (const largeur of largeurs) {
+    test(`${chemin} à ${largeur} px : pas de débordement ni d'erreur d'accessibilité`, async ({ page }) => {
+      await page.setViewportSize({ width: largeur, height: 900 });
+      const erreurs: string[] = [];
+      page.on('pageerror', (e) => erreurs.push(e.message));
+      page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
+      await page.goto(chemin);
+      await expect(page.locator('h1')).toHaveCount(1);
+      const debordement = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(debordement).toBe(0);
+      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(axe.violations.map((v) => v.id)).toEqual([]);
+      expect(erreurs).toEqual([]);
+    });
+  }
+}
+
+test('chaque ancre interne mène à une section existante', async ({ page }) => {
+  await page.goto('/');
+  const manquantes = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]')]
+      .map((a) => new URL(a.href))
+      .filter((u) => u.pathname === '/' && u.hash.length > 1 && !document.getElementById(u.hash.slice(1)))
+      .map((u) => u.hash),
+  );
+  expect(manquantes).toEqual([]);
+});
+
+test('aucun lien vers une page inexistante', async ({ page, request }) => {
+  await page.goto('/');
+  const liens = await page.evaluate(() =>
+    [...new Set([...document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')].map((a) => a.getAttribute('href')!.split('#')[0] || '/'))],
+  );
+  for (const lien of liens) {
+    const r = await request.get(lien);
+    expect(r.status(), lien).toBe(200);
+  }
+});
+
+test('le menu mobile s’ouvre et se referme après un clic', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menu = page.locator('[data-menu]');
+  await menu.locator('summary').click();
+  await expect(menu).toHaveAttribute('open', '');
+  await menu.getByRole('link', { name: 'Forfaits' }).click();
+  await expect(menu).not.toHaveAttribute('open', '');
+  await expect(page).toHaveURL(/#forfaits$/);
+});
+
+test('aucun script ni style en ligne (compatible avec la CSP)', async ({ page }) => {
+  await page.goto('/');
+  const enLigne = await page.evaluate(() => ({
+    scripts: [...document.scripts].filter((s) => !s.src && s.type !== 'application/ld+json').length,
+    styles: document.querySelectorAll('style, [style]').length,
+  }));
+  expect(enLigne).toEqual({ scripts: 0, styles: 0 });
+});
+
+test('les éléments SEO essentiels sont présents', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(/Longueuil/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{80,}/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ullumi.com/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CA');
+});

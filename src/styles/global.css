@@ -60,3 +60,14 @@ a:hover { text-decoration-thickness: 2px; }
 .skip-link:focus { top: 1rem; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ——— Ajouts Sprint 01 v2 ——— */
+html { scroll-padding-top: 84px; }
+.nowrap { white-space: nowrap; }
+.section--minuit h2, .section--minuit h3 { color: var(--aurore); }
+.section--minuit p { color: #D7E1E8; }
+
+/* Repère d'horizon : demi-soleil posé sur une ligne (fil conducteur du site) */
+.mark { display: inline-block; position: relative; width: 22px; height: 11px; margin-right: 0.6rem; vertical-align: -1px; border-bottom: 2px solid currentColor; }
+.mark::before { content: ''; position: absolute; left: 4px; bottom: 0; width: 14px; height: 7px; background: var(--aube); border-radius: 14px 14px 0 0; }
+.section--minuit .eyebrow { color: var(--aube); }

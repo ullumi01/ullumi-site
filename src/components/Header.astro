@@ -1,31 +1,67 @@
 ---
 import Logo from './Logo.astro';
-import { site, primaryContact } from '../config/site';
+import { site, nav, primaryContact } from '../config/site';
 const contact = primaryContact(site.contact);
 ---
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="header__brand" aria-label="ULLUMI, accueil"><Logo width={136} /></a>
-    <nav aria-label="Navigation principale">
+    <a href="/" class="header__brand" aria-label="ULLUMI, retour à l’accueil"><Logo width={132} /></a>
+
+    <nav class="header__desktop" aria-label="Navigation principale">
       <ul class="header__nav">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#forfaits">Forfaits</a></li>
-        <li><a href="#processus">Comment ça marche</a></li>
-        <li><a href="#apropos">À propos</a></li>
-        <li><a href="#faq">FAQ</a></li>
+        {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
+      {contact && <a class="btn header__cta" href="/#contact">Discutons de votre projet</a>}
     </nav>
-    {contact && <a class="btn header__cta" href={contact.href}>Parlons de votre projet</a>}
+
+    <details class="menu" data-menu>
+      <summary class="menu__toggle">
+        <span class="menu__bars" aria-hidden="true"></span>
+        Menu
+      </summary>
+      <nav class="menu__panel" aria-label="Navigation mobile">
+        <ul>
+          {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
+<script is:inline src="/js/menu.js" defer></script>
 
 <style>
-  .header { border-bottom: 1px solid var(--line); background: var(--aurore); }
-  .header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-block: var(--s-2); }
-  .header__brand { display: inline-flex; }
-  .header__nav { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
-  .header__nav a { color: var(--minuit); text-decoration: none; font-weight: 500; font-size: 0.95rem; padding-block: 0.5rem; display: inline-block; }
+  .header { position: sticky; top: 0; z-index: 20; background: rgba(250, 249, 246, 0.96); border-bottom: 1px solid var(--line); }
+  .header__inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 68px; }
+  .header__brand { display: inline-flex; padding-block: 0.5rem; }
+  .header__desktop { display: none; align-items: center; gap: var(--s-4); }
+  .header__nav { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-3); }
+  .header__nav a { color: var(--minuit); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding-block: 0.6rem; display: inline-block; }
   .header__nav a:hover { color: var(--fleuve); text-decoration: underline; }
-  .header__cta { min-height: 44px; padding: 0.6rem 1rem; font-size: 0.95rem; }
-  @media (max-width: 640px) { .header__cta { display: none; } }
+  .header__cta { min-height: 44px; padding: 0.55rem 1rem; font-size: 0.95rem; }
+
+  .menu__toggle {
+    list-style: none; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--minuit); border-radius: var(--r-control); font-weight: 600; cursor: pointer; user-select: none;
+  }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu__bars, .menu__bars::before, .menu__bars::after { display: block; width: 18px; height: 2px; background: var(--minuit); border-radius: 2px; }
+  .menu__bars { position: relative; }
+  .menu__bars::before, .menu__bars::after { content: ''; position: absolute; left: 0; }
+  .menu__bars::before { top: -6px; }
+  .menu__bars::after { top: 6px; }
+  .menu[open] .menu__bars { background: transparent; }
+  .menu[open] .menu__bars::before { top: 0; transform: rotate(45deg); }
+  .menu[open] .menu__bars::after { top: 0; transform: rotate(-45deg); }
+  .menu__panel {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--aurore); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px -18px rgba(16, 42, 67, 0.35);
+  }
+  .menu__panel ul { list-style: none; margin: 0; padding: var(--s-1) max(1rem, env(safe-area-inset-left, 0px)) var(--s-3); }
+  .menu__panel a { display: block; padding: 0.85rem 0; color: var(--minuit); font-weight: 600; font-size: 1.125rem; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .menu__panel li:last-child a { border-bottom: 0; }
+
+  @media (min-width: 960px) {
+    .header__desktop { display: flex; }
+    .menu { display: none; }
+  }
 </style>

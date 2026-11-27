@@ -19,3 +19,7 @@ jobs:
           if grep -RlE '<script>|<script type="module">|<style>| style="' dist --include=*.html; then
             echo "Du code en ligne briserait la CSP." && exit 1
           fi
+      - name: Installer Chromium pour les tests
+        run: npx playwright install --with-deps chromium
+      - name: Tests (5 largeurs, axe, liens, CSP, SEO)
+        run: npm run test:e2e

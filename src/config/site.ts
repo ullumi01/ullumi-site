@@ -8,34 +8,46 @@ export interface Contact {
   linkedin: string;
 }
 
+/**
+ * Moyen de contact RÉEL et validé. Laisse vide tant qu'il n'est pas prêt :
+ * les boutons « Discutons de votre projet » restent alors masqués.
+ * Ne mets pas contact@ullumi.com avant que la boîte reçoive vraiment des courriels.
+ */
 const contact: Contact = {
   phone: '', // ex. '450 555-0123'
-  email: '', // ex. 'contact@ullumi.com' quand la boîte sera active
+  email: '', // ex. 'contact@ullumi.com'
   linkedin: '', // ex. 'https://www.linkedin.com/in/...'
 };
 
 export const site = {
   name: 'ULLUMI',
   legalName: 'ULLUMI Studio web',
-  tagline: "L'avenir se crée aujourd'hui.",
+  tagline: 'L’avenir se crée aujourd’hui.',
   url: 'https://ullumi.com',
   locale: 'fr-CA',
   founder: 'Ali',
   city: 'Longueuil',
   region: 'QC',
   areas: ['Longueuil', 'Brossard', 'Saint-Lambert', 'Boucherville'],
+  title: 'Création de site web à Longueuil et sur la Rive-Sud · ULLUMI',
   description:
-    "Sites web professionnels en français pour les commerces de la Rive-Sud : en ligne en 14 jours, à prix fixe, entretenus chaque mois.",
-  /**
-   * Moyen de contact RÉEL et validé (voir `contact` plus haut). Laisse vide tant
-   * qu'il n'est pas prêt : les boutons de contact restent alors masqués.
-   */
+    "Studio web indépendant à Longueuil. Je crée des sites web clairs et bien configurés pour les petites entreprises de la Rive-Sud, de Brossard à Boucherville. Prix fixes, taxes en sus.",
+  privacyUpdated: '27 novembre 2026',
   contact,
 } as const;
 
-export function primaryContact(c: Contact): { label: string; href: string } | null {
-  if (c.phone) return { label: `Appelez-moi au ${c.phone}`, href: `tel:${c.phone.replace(/[^\d+]/g, '')}` };
-  if (c.email) return { label: 'Écrivez-moi', href: `mailto:${c.email}` };
-  if (c.linkedin) return { label: 'Écrivez-moi sur LinkedIn', href: c.linkedin };
+/** Navigation principale : uniquement des ancres qui existent sur l'accueil. */
+export const nav = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#realisations', label: 'Réalisations' },
+  { href: '/#forfaits', label: 'Forfaits' },
+  { href: '/#apropos', label: 'À propos' },
+  { href: '/#contact', label: 'Contact' },
+] as const;
+
+export function primaryContact(c: Contact): { label: string; href: string; detail: string } | null {
+  if (c.phone) return { label: 'Appelez-moi', href: `tel:${c.phone.replace(/[^\d+]/g, '')}`, detail: c.phone };
+  if (c.email) return { label: 'Écrivez-moi', href: `mailto:${c.email}`, detail: c.email };
+  if (c.linkedin) return { label: 'Écrivez-moi sur LinkedIn', href: c.linkedin, detail: 'LinkedIn' };
   return null;
 }
