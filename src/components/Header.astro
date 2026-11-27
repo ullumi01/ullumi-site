@@ -1,0 +1,31 @@
+---
+import Logo from './Logo.astro';
+import { site, primaryContact } from '../config/site';
+const contact = primaryContact(site.contact);
+---
+<header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__brand" aria-label="ULLUMI, accueil"><Logo width={136} /></a>
+    <nav aria-label="Navigation principale">
+      <ul class="header__nav">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#forfaits">Forfaits</a></li>
+        <li><a href="#processus">Comment ça marche</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    {contact && <a class="btn header__cta" href={contact.href}>Parlons de votre projet</a>}
+  </div>
+</header>
+
+<style>
+  .header { border-bottom: 1px solid var(--line); background: var(--aurore); }
+  .header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-block: var(--s-2); }
+  .header__brand { display: inline-flex; }
+  .header__nav { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+  .header__nav a { color: var(--minuit); text-decoration: none; font-weight: 500; font-size: 0.95rem; padding-block: 0.5rem; display: inline-block; }
+  .header__nav a:hover { color: var(--fleuve); text-decoration: underline; }
+  .header__cta { min-height: 44px; padding: 0.6rem 1rem; font-size: 0.95rem; }
+  @media (max-width: 640px) { .header__cta { display: none; } }
+</style>

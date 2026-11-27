@@ -1,0 +1,13 @@
+---
+interface Props { variant?: 'dark' | 'light'; width?: number; }
+const { variant = 'dark', width = 148 } = Astro.props;
+const ink = variant === 'dark' ? '#102A43' : '#FAF9F6';
+const id = `sun-${variant}`;
+---
+<svg viewBox="0 0 300 72" width={width} role="img" aria-label="ULLUMI">
+  <defs><clipPath id={id}><rect x="0" y="0" width="80" height="40" /></clipPath></defs>
+  <circle cx="34" cy="40" r="21" fill="#F4B860" clip-path={`url(#${id})`} />
+  <path d="M2 44 C 13 39, 23 49, 34 44 S 55 39, 66 44" fill="none" stroke={ink} stroke-width="3.2" stroke-linecap="round" />
+  <path d="M12 55 C 20 51, 27 59, 34 55 S 48 51, 56 55" fill="none" stroke={ink} stroke-opacity="0.5" stroke-width="2.4" stroke-linecap="round" />
+  <text x="84" y="54" fill={ink} font-family="'Manrope Variable', sans-serif" font-weight="800" font-size="34" letter-spacing="3">ULLUMI</text>
+</svg>

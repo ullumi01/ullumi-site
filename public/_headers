@@ -1,0 +1,17 @@
+# En-têtes de sécurité appliqués par Cloudflare Pages aux fichiers statiques.
+# Attention : ils ne s'appliquent PAS aux réponses des Pages Functions (Sprint 04) ;
+# il faudra les redéfinir dans le code de la fonction.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  # HSTS : décommente APRÈS avoir confirmé que https://ullumi.com et https://www.ullumi.com fonctionnent.
+  # Commence avec max-age=300, puis monte à 31536000 après une semaine sans problème.
+  # Strict-Transport-Security: max-age=300; includeSubDomains
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

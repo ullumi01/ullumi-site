@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer section--minuit">
+  <div class="container footer__inner">
+    <div class="stack">
+      <Logo variant="light" width={128} />
+      <p class="footer__tag">{site.tagline}</p>
+    </div>
+    <div class="stack footer__meta">
+      <p>Studio web indépendant · {site.city}, Rive-Sud de Montréal</p>
+      <p>Secteurs desservis : {site.areas.join(', ')}</p>
+      <p>© {year} {site.legalName}. Prix en dollars canadiens, taxes en sus s'il y a lieu.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--s-6); }
+  .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); }
+  .footer__tag { color: #C9D6DF; }
+  .footer__meta { font-size: var(--t-small); color: #C9D6DF; gap: var(--s-1); }
+</style>

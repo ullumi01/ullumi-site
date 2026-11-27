@@ -1,0 +1,21 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - name: Aucun script ni style en ligne (compatibilité CSP)
+        run: |
+          if grep -RlE '<script>|<script type="module">|<style>| style="' dist --include=*.html; then
+            echo "Du code en ligne briserait la CSP." && exit 1
+          fi

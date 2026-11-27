@@ -1,0 +1,32 @@
+/* Charte ULLUMI v4 « Lever du jour sur le fleuve » */
+:root {
+  --aurore: #FAF9F6;  /* fond principal */
+  --fleuve: #164E63;  /* boutons, identité — 9,1:1 avec texte blanc */
+  --aube: #F4B860;    /* accents graphiques — jamais du texte sur fond clair */
+  --minuit: #102A43;  /* titres, texte, fonds sombres — 13,9:1 sur Aurore */
+  --brume: #E8F0F2;   /* sections secondaires */
+  --roche: #52616B;   /* texte secondaire — 6,1:1 sur Aurore */
+
+  --font: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --t-1: clamp(2rem, 1.2rem + 3.6vw, 3.25rem);
+  --t-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.125rem);
+  --t-3: 1.25rem;
+  --t-body: 1.0625rem;
+  --t-small: 0.875rem;
+  --t-label: 0.75rem;
+
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-6: 3rem;
+  --s-8: 4rem;
+  --s-12: 6rem;
+
+  --r-control: 10px;
+  --r-card: 14px;
+  --line: rgba(16, 42, 67, 0.12);
+  --measure: 65ch;
+  --max: 1120px;
+}
