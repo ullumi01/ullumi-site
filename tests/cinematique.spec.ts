@@ -117,7 +117,7 @@ test('mouvement réduit : aucune scène longue, tout le texte est visible et acc
   await expect(page.locator('html')).not.toHaveClass(/(^|\s)cine(\s|$)/);
   const rue = await page.locator('[data-rue]').evaluate((e) => e.getBoundingClientRect().height);
   expect(rue).toBeLessThan(844 * 1.2);
-  for (const t of ['Votre commerce mérite d’être vu.', 'Votre savoir-faire mérite une vitrine.', 'Et si on allumait votre vitrine ?']) {
+  for (const t of ['Sites web à Longueuil et sur la Rive-Sud', 'Votre savoir-faire mérite une vitrine.', 'Et si on allumait votre vitrine ?']) {
     await expect(page.getByText(t)).toBeVisible();
   }
   await page.locator('#garage').scrollIntoViewIfNeeded();
@@ -130,7 +130,7 @@ test('sans JavaScript : page complète et vitrines allumées', async ({ browser 
   const contexte = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 768, height: 1024 } });
   const page = await contexte.newPage();
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('Votre commerce mérite d’être vu.');
+  await expect(page.locator('h1')).toHaveText('Votre commerce mérite d’être vu.Sites web à Longueuil et sur la Rive-Sud');
   const opacites = await page.locator('[data-allumage]').evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
   expect(opacites).toEqual(['1', '1', '1']);
   await expect(page.locator('.reveal').first()).toBeVisible();

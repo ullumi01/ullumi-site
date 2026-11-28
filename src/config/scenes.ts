@@ -30,6 +30,8 @@ export const rue = {
   /** Point de fuite de l'image, en % : le travelling avance vers ce point. */
   fuite: { x: 51, y: 60 },
   titrePrincipal: 'Votre commerce mérite d’être vu.',
+  /** Seconde ligne du h1, plus discrète : le lieu, pour le référencement local. */
+  lieu: 'Sites web à Longueuil et sur la Rive-Sud',
   sousTitre: 'Je crée des sites web pour les entreprises d’ici.',
 };
 
@@ -79,10 +81,10 @@ export const vitrines: Vitrine[] = [
 ];
 
 export const savoirFaire = { numero: '06', titre: 'Le savoir-faire' };
-export const diagnostic = { numero: '07', titre: 'Le diagnostic' };
+export const diagnostic = { numero: '08', titre: 'Le diagnostic' };
 
 export const aube = {
-  numero: '08',
+  numero: '07',
   titre: 'L’aube',
   image: 'aub-01',
   video: 'vid-05-aube',

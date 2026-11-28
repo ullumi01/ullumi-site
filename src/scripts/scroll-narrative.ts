@@ -39,7 +39,7 @@ export function initFil(): void {
       end: 'bottom center',
       onToggle: (st) => {
         if (!st.isActive) return;
-        etiquette.textContent = scene.dataset['scene'] ?? '';
+        etiquette.textContent = (scene.dataset['scene'] ?? '').split(' · ')[0] ?? '';
         // Le point doré du fil « passe le relais » à chaque nouvelle scène.
         point.classList.remove('fil__point--relais');
         void point.offsetWidth;

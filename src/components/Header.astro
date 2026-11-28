@@ -14,17 +14,21 @@ const contact = primaryContact(site.contact);
       {contact && <a class="btn header__cta" href="/#contact">Discutons de votre projet</a>}
     </nav>
 
-    <details class="menu" data-menu>
-      <summary class="menu__toggle">
-        <span class="menu__bars" aria-hidden="true"></span>
-        Menu
-      </summary>
-      <nav class="menu__panel" aria-label="Navigation mobile">
-        <ul>
-          {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        </ul>
-      </nav>
-    </details>
+    <div class="header__mobile">
+      {/* Raccourci toujours visible sur mobile : le contact s'il existe, sinon les forfaits. */}
+      <a class="header__raccourci" href={contact ? '/#contact' : '/#forfaits'}>{contact ? 'Me joindre' : 'Forfaits'}</a>
+      <details class="menu" data-menu>
+        <summary class="menu__toggle">
+          <span class="menu__bars" aria-hidden="true"></span>
+          <span class="menu__mot">Menu</span>
+        </summary>
+        <nav class="menu__panel" aria-label="Navigation mobile">
+          <ul>
+            {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 <script is:inline src="/js/menu.js" defer></script>
@@ -60,9 +64,19 @@ const contact = primaryContact(site.contact);
   .menu__panel a { display: block; padding: 0.85rem 0; color: var(--minuit); font-weight: 600; font-size: 1.125rem; text-decoration: none; border-bottom: 1px solid var(--line); }
   .menu__panel li:last-child a { border-bottom: 0; }
 
+  .header__mobile { display: flex; align-items: center; gap: 0.5rem; }
+  .header__raccourci { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0.85rem; border-radius: var(--r-control);
+    background: var(--fleuve); color: #fff; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+  .header__raccourci:hover { background: #0F3D4E; }
+  /* Très petits écrans : logo à 120 px (minimum 110 px) et mot « Menu » réservé aux lecteurs d'écran. */
+  @media (max-width: 359px) {
+    .header__brand :global(.logo) { width: 120px; height: auto; }
+    .menu__mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .menu__toggle { padding-inline: 0.75rem; }
+  }
   @media (min-width: 960px) {
     .header__desktop { display: flex; }
-    .menu { display: none; }
+    .header__mobile { display: none; }
   }
 
   /* Accueil narratif : en-tête de nuit, qui passe au jour après l'aube (classe « jour » posée par le script). */
@@ -78,6 +92,8 @@ const contact = primaryContact(site.contact);
   :global(html.nuit:not(.jour)) .menu__bars::before,
   :global(html.nuit:not(.jour)) .menu__bars::after { background: var(--aurore); }
   :global(html.nuit:not(.jour)) .menu[open] .menu__bars { background: transparent; }
+  :global(html.nuit:not(.jour)) .header__raccourci { background: var(--aube); color: var(--minuit); }
+  :global(html.nuit:not(.jour)) .header__raccourci:hover { background: #F7C985; }
   .header { transition: background-color 0.6s ease, border-color 0.6s ease; }
   @media (prefers-reduced-motion: reduce) { .header { transition: none; } }
 </style>

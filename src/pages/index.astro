@@ -19,7 +19,7 @@ import DiagnosticPreview from '../components/commercial/DiagnosticPreview.astro'
 import Pricing from '../components/commercial/Pricing.astro';
 import Contact from '../components/commercial/Contact.astro';
 import { vitrines } from '../config/scenes';
-import { etapes, faq } from '../config/offre';
+import { etapes, faq, forfaits, money } from '../config/offre';
 import '../styles/home.css';
 import '../styles/cinematic.css';
 ---
@@ -31,6 +31,16 @@ import '../styles/cinematic.css';
     <Intro />
     <Street />
 
+    {/* L'essentiel de l'offre, dès la sortie de la rue, pour les commerçants pressés. */}
+    <aside class="scene-nuit offre-bande" aria-label="L’offre en bref">
+      <div class="container offre-bande__inner">
+        <p><strong>À partir de {money(forfaits[0]!.prix)}</strong> <span>Prix fixe, taxes en sus</span></p>
+        <p><strong>En ligne en {forfaits[0]!.delai.split(" après")[0]}</strong> <span>Après réception de vos textes et photos</span></p>
+        <p><strong>Soumission écrite</strong> <span>Avant de commencer</span></p>
+        <a class="offre-bande__lien" href="#forfaits">Voir les forfaits</a>
+      </div>
+    </aside>
+
     <section class="scene-nuit vitrines-intro" aria-labelledby="realisations">
       <div class="container">
         <h2 id="realisations" class="titre-editorial reveal">Trois commerces, trois vitrines à allumer.</h2>
@@ -40,10 +50,11 @@ import '../styles/cinematic.css';
     {vitrines.map((v, i) => <Storefront vitrine={v} inverse={i % 2 === 1} />)}
 
     <Services />
-    <DiagnosticPreview />
     <Sunrise />
 
     <Pricing />
+    {/* Le diagnostic est à venir : il passe après les prix, en format court. */}
+    <DiagnosticPreview />
 
     <section class="section jour section--brume" aria-labelledby="processus">
       <div class="container">

@@ -50,9 +50,10 @@ html.js:not(.cine) .media__on { transition: opacity 1.6s ease; }
 /* ——— Cadre des scènes longues (défilement synchronisé, sans détournement) ——— */
 .scene__cadre { position: relative; min-height: calc(100svh - var(--entete)); overflow: hidden; display: grid; }
 html.cine .scene--longue .scene__cadre { position: sticky; top: var(--entete); height: calc(100svh - var(--entete)); min-height: 0; }
-html.cine .rue { height: 240vh; }
-html.cine .vitrine { height: 190vh; }
-html.cine .aube { height: 200vh; }
+/* Mobile : scènes plus courtes, les forfaits arrivent plus vite (audit P1). */
+html.cine .rue { height: 180vh; }
+html.cine .vitrine { height: 150vh; }
+html.cine .aube { height: 170vh; }
 @media (min-width: 960px) {
   html.cine .rue { height: 290vh; }
   html.cine .vitrine { height: 230vh; }
@@ -101,7 +102,8 @@ html.jour .projecteur { opacity: 0; }
 }
 .fil__piste { position: relative; display: block; width: 1px; height: 34vh; background: currentColor; opacity: 0.55; }
 .fil__point { position: absolute; left: -4px; top: 0; width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: var(--aube); box-shadow: 0 0 12px 2px rgba(244, 184, 96, 0.55); }
-.fil__scene { writing-mode: vertical-rl; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+/* Numéro de la scène seulement, à l'horizontale : lisible d'un coup d'œil. */
+.fil__scene { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; text-transform: uppercase; white-space: nowrap; }
 
 /* ——— 01 · L'étincelle ——— */
 .intro { display: grid; place-items: center; min-height: calc(100svh - var(--entete)); padding: var(--s-8) 1rem var(--s-12); color: var(--aurore);
@@ -197,16 +199,18 @@ html.cine .vitrine__media { width: min(100%, 44svh); }
 .facon h4 { margin: 0 0 0.4rem; font-size: 1.0625rem; color: var(--aurore); }
 .facon p { font-size: 0.975rem; }
 
-/* ——— 07 · Le diagnostic ——— */
-.diagnostic { padding-block: var(--s-8) var(--s-12); background: linear-gradient(180deg, var(--minuit), #0C2238); }
+/* ——— 08 · Le diagnostic (à venir) : après les forfaits, en plein jour, format court ———
+ * La console reste un écran sombre posé sur le fond Brume. */
+.diagnostic { padding-block: var(--s-8); background: var(--brume); }
 .diagnostic__grille { display: grid; gap: var(--s-6); align-items: center; }
-.diagnostic__tete { display: grid; gap: var(--s-3); }
-.diagnostic__avertissement { font-size: var(--t-small); color: var(--nuit-discret) !important; padding-left: var(--s-2); border-left: 2px solid var(--aube); }
+.diagnostic__tete { display: grid; gap: var(--s-2); }
+.diagnostic__tete p { color: #34495E; }
+.diagnostic .titre-editorial { font-size: clamp(1.75rem, 1.1rem + 2.2vw, 2.75rem); }
+.diagnostic__avertissement { font-size: var(--t-small); color: var(--roche) !important; padding-left: var(--s-2); border-left: 2px solid var(--aube); }
 @media (min-width: 1024px) { .diagnostic__grille { grid-template-columns: 5fr 6fr; gap: var(--s-8); } }
-.console { margin: 0; border: 1px solid rgba(244, 184, 96, 0.28); border-radius: 12px; overflow: hidden;
-  background: linear-gradient(180deg, rgba(5, 14, 24, 0.75), rgba(5, 14, 24, 0.55)), repeating-linear-gradient(0deg, transparent 0 31px, rgba(250, 249, 246, 0.035) 31px 32px);
-  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.9); font-variant-numeric: tabular-nums; }
-.console__barre { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--nuit-ligne); font-size: var(--t-label); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nuit-texte); }
+.console { margin: 0; border: 1px solid rgba(244, 184, 96, 0.28); border-radius: 8px; overflow: hidden; color: var(--aurore);
+  background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(250, 249, 246, 0.035) 31px 32px), linear-gradient(180deg, #0A1B2C, #0C2238);
+  box-shadow: 0 30px 60px -40px rgba(16, 42, 67, 0.7); font-variant-numeric: tabular-nums; }.console__barre { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--nuit-ligne); font-size: var(--t-label); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nuit-texte); }
 .console__voyant { width: 8px; height: 8px; border-radius: 50%; background: var(--aube); animation: pulsation 2.4s ease-in-out infinite; }
 .console__etat { margin-left: auto; color: var(--aube); }
 .console__liste { list-style: none; margin: 0; padding: 0.4rem 0; }
@@ -247,3 +251,27 @@ html.cine .reveal { opacity: 0; transform: translateY(28px); }
   .point--etincelle, .point__halo, .intro__logo *, .intro__phrase, .intro__defiler span, .console__voyant { animation: none !important; }
   .intro__defiler, .intro__halo { display: none; }
 }
+
+/* ——— Sprint 02 : hiérarchie, parcours et continuité nuit → jour ——— */
+
+/* h1 : la phrase forte, puis le lieu (référencement local), plus discret. */
+.rue__lieu { display: block; margin-top: var(--s-2); font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aube); text-shadow: none; }
+
+/* L’offre en bref, juste après la rue : trois repères et un lien vers les forfaits. */
+.offre-bande { border-top: 1px solid var(--nuit-ligne); border-bottom: 1px solid var(--nuit-ligne); background: #0C2238; }
+.offre-bande__inner { display: grid; gap: var(--s-2); padding-block: var(--s-4); }
+.offre-bande p { display: grid; gap: 0.15rem; color: var(--nuit-texte); font-size: 0.95rem; }
+.offre-bande strong { color: var(--aurore); font-size: 1.0625rem; }
+.offre-bande span { color: var(--nuit-discret); font-size: var(--t-small); }
+.offre-bande__lien { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--aube); }
+@media (min-width: 900px) {
+  .offre-bande__inner { grid-template-columns: repeat(3, auto) 1fr; gap: var(--s-6); align-items: center; }
+  .offre-bande p + p { padding-left: var(--s-6); border-left: 1px solid var(--nuit-ligne); }
+  .offre-bande__lien { justify-self: end; }
+}
+
+/* Sections de jour : mêmes titres éditoriaux que la nuit, moins d’effet « carte ». */
+.jour .shead h2 { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3rem); line-height: 1.06; letter-spacing: -0.03em; font-weight: 800; }
+.jour .scene-label { color: #7A4E0E; }
+.jour .forfait, .jour .maint { border-radius: 6px; }
+.jour .forfait--vedette { box-shadow: none; }
