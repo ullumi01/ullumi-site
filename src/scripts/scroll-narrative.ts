@@ -84,7 +84,7 @@ export function initRecit(): void {
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: rue, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
     });
-    tl.fromTo(camera, { scale: 1.02 }, { scale: etroit ? 1.28 : 1.5, duration: 1 }, 0);
+    tl.fromTo(camera, { scale: 1.02 }, { scale: etroit ? 1.15 : 1.5, duration: 1 }, 0);
     if (brume) tl.fromTo(brume, { opacity: 0.25 }, { opacity: 0.85, duration: 1 }, 0);
     // Point de fuite : le point doré se pose au fond de la rue pendant que l'intro
     // s'efface, puis se fond dans la lumière des réverbères quand la caméra l'atteint.

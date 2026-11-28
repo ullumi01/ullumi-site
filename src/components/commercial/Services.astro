@@ -1,8 +1,17 @@
 ---
 import SceneLabel from '../cinematic/SceneLabel.astro';
-import { services, valeurs, servicesFuturs } from '../../config/offre';
+import { services, valeurs, servicesFuturs, forfaits, maintenance, money } from '../../config/offre';
 import { savoirFaire } from '../../config/scenes';
 const futursPublies = servicesFuturs.filter((s) => s.publie);
+
+/** Où trouver chaque service dans l'offre : tiré de la configuration, aucun prix écrit à la main. */
+const [essentiel, complet] = forfaits;
+const dansLOffre: Record<string, string> = {
+  'Sites vitrines': `Forfaits ${essentiel!.nom} (${money(essentiel!.prix)}) et ${complet!.nom} (${money(complet!.prix)})`,
+  'Refonte de site': 'Sur soumission écrite, selon votre site actuel',
+  'Référencement local de base': 'Inclus dans les deux forfaits',
+  'Maintenance et accompagnement': `${money(maintenance.prixMensuel)} par mois, optionnelle`,
+};
 ---
 <section class="scene scene-nuit savoir" data-scene={`${savoirFaire.numero} · ${savoirFaire.titre}`} aria-labelledby="services">
   <div class="container">
@@ -15,7 +24,10 @@ const futursPublies = servicesFuturs.filter((s) => s.publie);
         <li class="reveal">
           <span class="savoir__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{s.titre}</h3>
-          <p>{s.texte}</p>
+          <div class="savoir__corps">
+            <p>{s.texte}</p>
+            {dansLOffre[s.titre] && <p class="savoir__offre"><a href="#forfaits">{dansLOffre[s.titre]}</a></p>}
+          </div>
         </li>
       ))}
       {futursPublies.map((s) => <li class="reveal"><span class="savoir__n" aria-hidden="true">+</span><h3>{s.titre}</h3></li>)}

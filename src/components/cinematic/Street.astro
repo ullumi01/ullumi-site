@@ -8,7 +8,8 @@ import { site } from '../../config/site';
 <section class="scene scene--longue rue" data-scene={`${rue.numero} · ${rue.titre}`} data-rue aria-labelledby="rue-titre">
   <div class="scene__cadre">
     <div class="rue__camera" data-rue-camera data-fuite={`${rue.fuite.x}% ${rue.fuite.y}%`}>
-      <SceneMedia image={rue.image} format="paysage" alt={rue.alt} video={rue.video} defilement sizes="100vw" prioritaire class="media--plein" />
+      <SceneMedia image={rue.image} format="paysage" alt={rue.alt} video={rue.video} defilement sizes="100vw" prioritaire class="media--plein"
+        portrait="/media/images/rue-01-portrait-480.webp 480w, /media/images/rue-01-portrait-720.webp 529w" />
       {/* Le Point de fuite (principe de mouvement, jamais un logo) : le point doré
           de l'intro se pose au fond de la rue, et la caméra avance vers lui. */}
       <span class="rue__fuite" data-rue-fuite aria-hidden="true"><GoldenLight variante="soleil" /></span>

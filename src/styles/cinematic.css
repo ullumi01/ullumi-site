@@ -280,3 +280,29 @@ html.cine .reveal { opacity: 0; transform: translateY(28px); }
 .jour .scene-label { color: #7A4E0E; }
 .jour .forfait, .jour .maint { border-radius: 6px; }
 .jour .forfait--vedette { box-shadow: none; }
+
+/* Sprint 05 : chaque service indique où il se trouve dans l’offre. */
+.savoir__corps { display: grid; gap: 0.6rem; }
+.savoir__offre { font-size: var(--t-small); font-weight: 700; letter-spacing: 0.02em; }
+.savoir__offre a { color: var(--aube); text-decoration-thickness: 1px; }
+.savoir__offre a::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 0.55rem; border-radius: 50%; background: currentColor; vertical-align: 2px; }
+
+/* Sprint 04 : cadrage mobile de la rue avec les médias existants.
+ * Sous 768 px, l’image et la vidéo sont des recadrages verticaux centrés sur le point de fuite. */
+.media picture { display: contents; }
+@media (max-width: 767px) {
+  .rue .media__img, .rue .media__video { object-position: 50% 60%; }
+  .rue__fuite { left: 50%; }
+}
+
+/* Contact : la rue au matin. Téléphone : image en tête, texte sur fond Aurore.
+ * Ordinateur : image plein cadre, voile Aurore à gauche sous le texte (contraste ≥ 7:1). */
+.contact__matin { position: relative; margin: calc(-1 * var(--s-8)) 0 var(--s-6); aspect-ratio: 4 / 5; max-height: 70svh; overflow: hidden; }
+.contact__matin img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; display: block; }
+.contact__matin::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(180deg, rgba(250, 249, 246, 0), var(--aurore)); }
+@media (min-width: 768px) {
+  .contact { position: relative; overflow: hidden; min-height: min(92svh, 760px); display: grid; align-items: center; }
+  .contact__matin { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; max-height: none; }
+  .contact__matin::after { inset: 0; height: auto; background: linear-gradient(90deg, rgba(250, 249, 246, 0.97) 0%, rgba(250, 249, 246, 0.9) 38%, rgba(250, 249, 246, 0.35) 62%, rgba(250, 249, 246, 0) 80%); }
+  .contact__inner { position: relative; z-index: 1; }
+}
