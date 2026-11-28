@@ -69,7 +69,8 @@ export function initRecit(): void {
     if (filPoint) {
       gsap.fromTo(filPoint, { opacity: 0 }, {
         opacity: 1, ease: 'none',
-        scrollTrigger: { trigger: sectionIntro, start: 'center top', end: 'bottom top', scrub: true },
+        // Le relais doit être terminé avant l'entrée dans la rue raccourcie.
+        scrollTrigger: { trigger: sectionIntro, start: 'top+=20% top', end: () => `+=${Math.round(innerHeight * 0.35)}`, scrub: true },
       });
     }
   }

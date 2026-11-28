@@ -447,14 +447,47 @@ html.cine .eveil { height: 170vh; }
 @media (min-width: 960px) { html.cine .eveil { height: 220vh; } }
 @media (max-width: 767px) { .eveil__img { object-position: 12% 60%; } }
 
+/* ——— Montage minimal : mêmes plans, moins de temps mort ———
+ * Les scènes restent épinglées et réversibles, mais chaque idée reçoit un seul
+ * mouvement. Le film doit avancer ; la profondeur vient des images, pas de la
+ * longueur artificielle des sections. */
+html.cine .rue { height: 170vh; }
+html.cine .vitrine { height: 125vh; }
+html.cine .eveil { height: 125vh; }
+html.cine .aube { height: 130vh; }
+@media (min-width: 960px) {
+  html.cine .rue { height: 200vh; }
+  html.cine .vitrine { height: 150vh; }
+  html.cine .eveil { height: 145vh; }
+  html.cine .aube { height: 150vh; }
+}
+
+/* Les chapitres éditoriaux gardent leur contenu, sans répéter le pitch. */
+.vitrines-intro { padding-block: var(--s-8) var(--s-4); }
+.savoir { padding-block: var(--s-8); }
+.savoir__tete { margin-bottom: var(--s-4); }
+.savoir__liste li { padding-block: var(--s-3); }
+.savoir__facon { margin-top: var(--s-8); }
+.forfaits-section { padding-block: var(--s-8); }
+.forfaits-section .shead { margin-bottom: var(--s-4); }
+.heure-bleue.section { padding-block: var(--s-8); }
+.diagnostic { padding-block: var(--s-6); }
+.contact { min-height: 0; }
+.contact__inner { gap: var(--s-2); }
+@media (max-width: 767px) {
+  .savoir__liste li { gap: 0.35rem; }
+  .savoir__facon { margin-top: var(--s-6); }
+  .forfait { padding-block: var(--s-3); }
+  .maint { margin-top: var(--s-3); padding-block: var(--s-3); }
+}
+
 /* ——— V6.0 : corrections de montage ———
- * Fondu enchaîné entre vitrines : la suivante glisse, invisible (autoAlpha), sur la
- * précédente encore épinglée, s'épingle à son tour puis apparaît en 0,15 cadre ; la
- * précédente se décroche juste après. Le texte de la scène active reste au premier plan
+ * Les vitrines restent indépendantes et réversibles ; un fondu bref accompagne le
+ * passage d'une scène à l'autre. Le texte de la scène active reste au premier plan
  * jusqu'à la fin de son montage (storefront-light.ts). */
 html.cine .vitrine { background: transparent; }
 html.cine .vitrine .scene__cadre { background: var(--minuit); }
-html.cine .vitrine + .vitrine { margin-top: calc(-1.15 * (100svh - var(--entete))); z-index: 1; }
+html.cine .vitrine + .vitrine { margin-top: calc(-0.05 * (100svh - var(--entete))); z-index: 1; }
 html.cine .vitrine + .vitrine + .vitrine { z-index: 2; }
 /* La section suivante, transparente, chevauche la précédente : elle ne doit pas capter
  * le pointeur (le bouton de la démo précédente reste cliquable). Seul son cadre, une fois

@@ -42,7 +42,9 @@ for (const largeur of largeurs) {
       if (!s) { window.scrollTo(0, 0); return; }
       const el = s.startsWith('#') && !document.querySelector(s)?.matches('section') ? document.querySelector(s).closest('section') : document.querySelector(s);
       const haut = el.getBoundingClientRect().top + window.scrollY;
-      const course = Math.max(el.offsetHeight - window.innerHeight, window.innerHeight);
+      // Les scènes courtes n'ont plus une course artificielle d'un écran : rester
+      // dans la vraie zone sticky évite de capturer le fond de la section suivante.
+      const course = Math.max(el.offsetHeight - window.innerHeight, 0);
       window.scrollTo(0, haut - 68 + prog * course);
     }, [sel, p]);
     await page.waitForTimeout(1600);

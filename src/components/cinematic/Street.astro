@@ -16,7 +16,7 @@ const delai = forfaits[0]!.delai.split(' après')[0];
 <section class="scene scene--longue rue" data-scene={`${rue.numero} · ${rue.titre}`} data-rue aria-labelledby="rue-question">
   <div class="scene__cadre">
     <div class="rue__camera" data-rue-camera data-fuite={`${rue.fuite.x}% ${rue.fuite.y}%`} data-fuite-verticale={`${rue.fuiteVerticale.x}% ${rue.fuiteVerticale.y}%`}>
-      <SceneMedia image={rue.image} format="paysage" alt={rue.alt} video={rue.video} defilement sizes="100vw" prioritaire class="media--plein"
+      <SceneMedia image={rue.image} format="paysage" alt={rue.alt} video={rue.video} defilement sizes="100vw" class="media--plein"
         portrait="/media/images/rue-01-vertical-480.webp 480w, /media/images/rue-01-vertical-720.webp 720w" />
       {/* Le Point de fuite (principe de mouvement, jamais un logo) : le point doré
           de l'ouverture se pose au fond de la rue, et la caméra avance vers lui. */}

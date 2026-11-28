@@ -125,3 +125,13 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 - `npm test` était absent du projet ; script ajouté pour exécuter le check puis Playwright.
 - Audit de défilement lourd : captures desktop générées mais rapport complet non écrit avant arrêt de Chromium ; à compléter avec une exécution par résolution si nécessaire. Aucun défaut confirmé par les tests historiques ni par les audits disponibles.
 - Commit de reprise : `9aa6fff` (`V6 reprise : valider mobile et chaîne de tests`).
+
+## Simplification — 28 novembre 2026
+
+- Baseline navigateur : 19 087 px desktop / 18 359 px mobile ; 15 blocs principaux.
+- Nouveau montage : 15 201 px desktop / 16 373 px mobile, sans supprimer les trois démos ni les routes secondaires.
+- Rue, vitrines, éveil et aube raccourcis ; le chevauchement excessif des vitrines a été remplacé par un passage bref et lisible.
+- Services : suppression des rappels de forfaits/prix déjà présentés dans l’acte Solution.
+- Média : la seconde image de rue n’est plus prioritaire ; au démarrage mesuré, 1,56 Mo desktop et 0,55 Mo mobile, aucune vidéo téléchargée.
+- Captures finales : `captures-v6/simplifie-final/` et `captures-v6/simplifie-final-1440/`, 13 scènes par résolution, sans erreur de console ni débordement horizontal.
+- Tests finaux : `npm test` — 135 tests passés ; `npm run build` — 15 pages générées.

@@ -75,7 +75,7 @@ export function initVitrines(mouvement: boolean): () => void {
     // Le point doré de la phrase s'allume en même temps que la vitrine.
     ScrollTrigger.create({
       trigger: scene,
-      start: mouvement ? 'top+=30% top' : 'top 55%',
+      start: mouvement ? 'top+=15% top' : 'top 55%',
       onEnter: () => scene.classList.add('allume'),
       onLeaveBack: () => scene.classList.remove('allume'),
     });
