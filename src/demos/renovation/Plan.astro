@@ -1,0 +1,60 @@
+---
+/**
+ * Plans d'aménagement dessinés en SVG (signature visuelle de l'Atelier) :
+ * murs, ouvertures, mobilier et cotes. Aucune photo inventée.
+ * Les traits de cote se dessinent à l'apparition (classe .plan--trace, voir renovation.ts).
+ */
+import type { Plan } from './contenu';
+interface Props { type: Plan; titre: string; class?: string; }
+const { type, titre, class: className } = Astro.props;
+---
+<svg class:list={['plan', `plan--${type}`, className]} viewBox="0 0 320 220" role="img" aria-label={`Plan d’aménagement : ${titre}`} focusable="false">
+  <g class="plan__murs">
+    <path d="M20 20H300V200H20Z" />
+    {type === 'cuisine' && <path d="M20 20H180M240 20H300" />}
+  </g>
+  {type === 'cuisine' && (
+    <g>
+      <path class="plan__meuble" d="M28 28H172V52H28ZM28 52H52V150H28Z" />
+      <rect class="plan__accent" x="96" y="96" width="96" height="36" />
+      <path class="plan__trait" d="M184 20V0M236 20V0" />
+      <path class="plan__mur-retire" d="M210 20V200" />
+      <text class="plan__note" x="215" y="112">mur retiré</text>
+      <text class="plan__etiquette" x="104" y="119">îlot</text>
+    </g>
+  )}
+  {type === 'salle-de-bain' && (
+    <g>
+      <rect class="plan__accent" x="196" y="28" width="96" height="96" />
+      <path class="plan__trait" d="M196 28L292 124M292 28L196 124" />
+      <rect class="plan__meuble" x="28" y="28" width="80" height="34" />
+      <circle class="plan__meuble" cx="68" cy="170" r="18" />
+      <path class="plan__meuble" d="M150 200a28 28 0 0 1 28-28" />
+      <text class="plan__etiquette" x="214" y="146">douche</text>
+      <text class="plan__note" x="36" y="80">vanité</text>
+    </g>
+  )}
+  {type === 'sous-sol' && (
+    <g>
+      <path class="plan__murs plan__murs--int" d="M190 20V120H300" />
+      <rect class="plan__accent" x="198" y="28" width="94" height="84" />
+      <path class="plan__meuble" d="M28 150H120V192H28Z" />
+      <path class="plan__trait" d="M130 200V150H178V200M130 162H178M130 174H178M130 186H178" />
+      <text class="plan__etiquette" x="214" y="74">bureau</text>
+      <text class="plan__note" x="36" y="140">salle familiale</text>
+    </g>
+  )}
+  {type === 'finition' && (
+    <g>
+      <path class="plan__trait" d="M20 60H300M20 120H300M20 180H300" />
+      <path class="plan__accent-trait" d="M20 200H300" />
+      <path class="plan__meuble" d="M140 200a36 36 0 0 1 36-36V200" />
+      <text class="plan__etiquette" x="40" y="45">moulures</text>
+      <text class="plan__note" x="40" y="105">plancher de bois franc</text>
+    </g>
+  )}
+  <g class="plan__cotes" aria-hidden="true">
+    <path class="plan__cote" d="M20 212H300M20 207V217M300 207V217" />
+    <text class="plan__cote-texte" x="160" y="210">{type === 'sous-sol' ? '9,2 m' : type === 'finition' ? '6,0 m' : '4,8 m'}</text>
+  </g>
+</svg>

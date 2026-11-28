@@ -1,0 +1,37 @@
+---
+import Gabarit from '../../../demos/renovation/Gabarit.astro';
+import Plan from '../../../demos/renovation/Plan.astro';
+import { base, projets } from '../../../demos/renovation/contenu';
+---
+<Gabarit page="projets" title="Projets types de rénovation · Atelier Rive-Sud (démo)"
+  description="Démonstration ULLUMI : exemples illustrés de projets de rénovation, présentés par besoin, solution et points clés.">
+  <section class="ars-page-tete" aria-labelledby="ars-titre">
+    <div class="ars-cadre">
+      <p class="ars-surtitre">Projets types</p>
+      <h1 id="ars-titre" class="ars-titre-1">Trois besoins fréquents, <em>trois solutions.</em></h1>
+      <p class="ars-chapeau">Ces exemples illustrent notre façon de travailler. Ce ne sont pas des mandats réels : l’entreprise est fictive.</p>
+    </div>
+  </section>
+
+  <section class="ars-section" aria-label="Projets">
+    <div class="ars-cadre ars-projets">
+      {projets.map((p, i) => (
+        <article class="ars-projet ars-apparait" aria-labelledby={`projet-${i}`}>
+          <Plan type={p.plan} titre={p.titre} class="ars-projet__plan" />
+          <div class="ars-projet__texte">
+            <p class="ars-surtitre">Projet type {String(i + 1).padStart(2, '0')}</p>
+            <h2 id={`projet-${i}`} class="ars-titre-3">{p.titre}</h2>
+            <dl class="ars-projet__fiche">
+              <dt>Le besoin</dt><dd>{p.besoin}</dd>
+              <dt>La solution</dt><dd>{p.solution}</dd>
+            </dl>
+            <ul class="ars-etiquettes" role="list">{p.points.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="ars-cadre ars-centre">
+      <a class="ars-bouton ars-bouton--plein" href={`${base}/soumission/`}>Parler de votre projet</a>
+    </div>
+  </section>
+</Gabarit>

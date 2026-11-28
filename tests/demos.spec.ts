@@ -1,0 +1,95 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const wcag = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
+const pages = ['/demos/renovation/', '/demos/renovation/services/', '/demos/renovation/projets/', '/demos/renovation/soumission/'];
+
+for (const chemin of pages) {
+  for (const largeur of [320, 390, 768, 1440]) {
+    test(`démo ${chemin} à ${largeur} px : accessible, sans débordement ni erreur`, async ({ page }) => {
+      await page.setViewportSize({ width: largeur, height: 900 });
+      const erreurs: string[] = [];
+      page.on('pageerror', (e) => erreurs.push(e.message));
+      page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
+      await page.goto(chemin);
+      await expect(page.locator('h1')).toHaveCount(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+      // Laisser finir les apparitions (une opacité en transition fausse le calcul du contraste).
+      await page.waitForTimeout(1000);
+      const axe = await new AxeBuilder({ page }).withTags(wcag).analyze();
+      expect(axe.violations.map((v) => v.id)).toEqual([]);
+      expect(erreurs).toEqual([]);
+    });
+  }
+}
+
+test('démo : identifiée comme fictive, jamais indexée, lien de retour vers ULLUMI', async ({ page }) => {
+  for (const chemin of pages) {
+    await page.goto(chemin);
+    await expect(page.locator('.bandeau-demo')).toContainText('entreprise fictive');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('.bandeau-demo a')).toHaveAttribute('href', '/#realisations');
+  }
+});
+
+test('démo : la vitrine Rénovation mène à la démonstration', async ({ page }) => {
+  await page.goto('/');
+  const lien = page.locator('#renovation [data-demo-lien="renovation"]');
+  await expect(lien).toHaveAttribute('href', '/demos/renovation/');
+});
+
+test('démo rénovation : menu mobile, estimateur et soumission simulés sans aucun envoi', async ({ page }) => {
+  const envois: string[] = [];
+  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith('http://localhost:4701/')) envois.push(`${r.method()} ${r.url()}`); });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/demos/renovation/soumission/?type=sous-sol');
+
+  const menu = page.locator('[data-ars-menu]');
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#ars-menu')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#ars-menu')).toBeHidden();
+
+  // Estimateur : le paramètre d'adresse présélectionne le type, le montant réagit.
+  await expect(page.locator('input[name="type"][value="sous-sol"]')).toBeChecked();
+  const montant = page.locator('[data-ars-montant]');
+  const avant = await montant.textContent();
+  await page.locator('#ars-superficie').fill('40');
+  await expect(montant).not.toHaveText(avant ?? '');
+  await expect(montant).toContainText('$');
+
+  // Soumission en trois étapes, avec validation.
+  const suivant = page.locator('[data-ars-suivant]');
+  await suivant.click();
+  await suivant.click();
+  await expect(page.locator('[data-ars-erreur]')).toContainText('requis');
+  await page.locator('#ars-description').fill('Finir le sous-sol avec un bureau.');
+  await suivant.click();
+  await page.locator('#ars-nom').fill('Test');
+  await page.locator('#ars-courriel').fill('pas-un-courriel');
+  await suivant.click();
+  await expect(page.locator('[data-ars-erreur]')).toContainText('courriel');
+  await page.locator('#ars-courriel').fill('test@exemple.ca');
+  await suivant.click();
+  await expect(page.locator('[data-ars-confirmation]')).toBeVisible();
+  await expect(page.locator('[data-ars-confirmation]')).toContainText('Aucune donnée n’a été envoyée');
+  expect(envois).toEqual([]);
+});
+
+test('démo rénovation sans JavaScript : contenu lisible, soumission désactivée', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto('/demos/renovation/soumission/');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('.ars-nav__liste')).toBeVisible();
+  await expect(page.locator('[data-ars-suivant]')).toBeDisabled();
+  await ctx.close();
+});
+
+test("démo rénovation : une seule étape de la soumission visible à la fois", async ({ page }) => {
+  await page.goto("/demos/renovation/soumission/");
+  await expect(page.locator("[data-ars-etape]:visible")).toHaveCount(1);
+  await expect(page.locator("[data-ars-confirmation]")).toBeHidden();
+  await expect(page.locator("[data-ars-precedent]")).toBeHidden();
+});

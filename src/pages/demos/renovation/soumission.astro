@@ -1,0 +1,112 @@
+---
+/**
+ * Estimateur et demande de soumission : SIMULATION. Rien n'est envoyé :
+ * le formulaire n'a ni action ni méthode, ses boutons sont gérés en
+ * JavaScript, et sans JavaScript ils restent désactivés.
+ */
+import Gabarit from '../../../demos/renovation/Gabarit.astro';
+import { estimateur, services } from '../../../demos/renovation/contenu';
+const e = estimateur;
+---
+<Gabarit page="soumission" title="Estimation et demande de soumission · Atelier Rive-Sud (démo)"
+  description="Démonstration ULLUMI : estimateur de budget et demande de soumission en simulation, pour une entreprise fictive de rénovation.">
+  <section class="ars-page-tete" aria-labelledby="ars-titre">
+    <div class="ars-cadre">
+      <p class="ars-surtitre">Soumission</p>
+      <h1 id="ars-titre" class="ars-titre-1">Votre projet, <em>en deux minutes.</em></h1>
+      <p class="ars-chapeau">Une première idée du budget, puis une demande détaillée. Ici tout est simulé : aucune donnée ne quitte votre navigateur.</p>
+    </div>
+  </section>
+
+  <section class="ars-section ars-section--calque" aria-labelledby="ars-estimer">
+    <div class="ars-cadre ars-estimateur" data-ars-estimateur data-types={JSON.stringify(e.types)} data-finitions={JSON.stringify(e.finitions)}>
+      <div>
+        <h2 id="ars-estimer" class="ars-titre-2">1. Estimer</h2>
+        <p class="ars-avertissement">Démonstration : montants fictifs, calculés à partir de fourchettes inventées. Ce n’est pas une estimation.</p>
+      </div>
+      <form class="ars-formulaire" data-ars-calcul>
+        <fieldset>
+          <legend>Type de projet</legend>
+          <div class="ars-choix">
+            {e.types.map((t, i) => (
+              <label><input type="radio" name="type" value={t.id} checked={i === 0} /> <span>{t.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="ars-champ">
+          <label for="ars-superficie">Superficie : <output id="ars-superficie-valeur" for="ars-superficie">{e.superficie.defaut} m²</output></label>
+          <input id="ars-superficie" name="superficie" type="range" min={e.superficie.min} max={e.superficie.max} step={e.superficie.pas} value={e.superficie.defaut} />
+        </div>
+        <fieldset>
+          <legend>Niveau de finition</legend>
+          <div class="ars-choix">
+            {e.finitions.map((f, i) => (
+              <label><input type="radio" name="finition" value={f.id} checked={i === 1} /> <span>{f.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <p class="ars-resultat" aria-live="polite">
+          <span class="ars-resultat__titre">Fourchette fictive</span>
+          <span class="ars-resultat__montant" data-ars-montant>Activez JavaScript pour voir l’estimation.</span>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <section class="ars-section" aria-labelledby="ars-demande">
+    <div class="ars-cadre ars-demande">
+      <div>
+        <h2 id="ars-demande" class="ars-titre-2">2. Demander une soumission</h2>
+        <p>Trois courtes étapes. En vrai, nous vous rappellerions sous deux jours ouvrables ; ici, rien n’est transmis.</p>
+      </div>
+      <form class="ars-formulaire ars-etapes-form" data-ars-demande novalidate>
+        <ol class="ars-progression" aria-label="Étapes">
+          <li data-ars-indice="1" aria-current="step">Projet</li><li data-ars-indice="2">Détails</li><li data-ars-indice="3">Coordonnées</li>
+        </ol>
+        <fieldset class="ars-etape-form" data-ars-etape="1">
+          <legend>Quel projet ?</legend>
+          <div class="ars-choix ars-choix--colonne">
+            {services.map((s, i) => (
+              <label><input type="radio" name="projet" value={s.id} checked={i === 0} /> <span>{s.titre}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="ars-etape-form" data-ars-etape="2" hidden>
+          <legend>Quelques détails</legend>
+          <div class="ars-champ">
+            <label for="ars-description">Décrivez votre projet</label>
+            <textarea id="ars-description" name="description" rows="4" required minlength="10"></textarea>
+          </div>
+          <div class="ars-champ">
+            <label for="ars-delai">Quand souhaitez-vous commencer ?</label>
+            <select id="ars-delai" name="delai">
+              <option>D’ici trois mois</option><option>Dans trois à six mois</option><option>Je me renseigne</option>
+            </select>
+          </div>
+        </fieldset>
+        <fieldset class="ars-etape-form" data-ars-etape="3" hidden>
+          <legend>Vos coordonnées (simulation)</legend>
+          <div class="ars-champ">
+            <label for="ars-nom">Nom</label>
+            <input id="ars-nom" name="nom" type="text" autocomplete="off" required />
+          </div>
+          <div class="ars-champ">
+            <label for="ars-courriel">Courriel</label>
+            <input id="ars-courriel" name="courriel" type="email" autocomplete="off" required />
+          </div>
+          <p class="ars-avertissement">Démonstration : n’entrez pas de vraies informations. Rien n’est envoyé ni enregistré.</p>
+        </fieldset>
+        <p class="ars-erreur" data-ars-erreur role="alert"></p>
+        <div class="ars-actions">
+          <button class="ars-bouton" type="button" data-ars-precedent hidden disabled>Précédent</button>
+          <button class="ars-bouton ars-bouton--plein" type="button" data-ars-suivant disabled>Suivant</button>
+        </div>
+        <div class="ars-confirmation" data-ars-confirmation hidden tabindex="-1">
+          <h3 class="ars-titre-3">Demande simulée reçue.</h3>
+          <p>Aucune donnée n’a été envoyée. Sur un vrai site, Atelier Rive-Sud recevrait votre demande et vous rappellerait.</p>
+        </div>
+        <noscript><p class="ars-avertissement">La simulation demande JavaScript. Le formulaire est désactivé.</p></noscript>
+      </form>
+    </div>
+  </section>
+</Gabarit>

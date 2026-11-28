@@ -1,0 +1,49 @@
+---
+/**
+ * Gabarit commun minimal des démonstrations (/demos/*).
+ * Volontairement neutre : chaque démo apporte sa propre identité (polices,
+ * couleurs, mise en page). Ce gabarit ne fournit que l'essentiel technique :
+ * balises SEO, noindex (entreprises fictives), JSON-LD démonstratif et le
+ * bandeau qui identifie clairement la démo comme fictive.
+ */
+import BandeauDemo from '../components/demo/BandeauDemo.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Nom de l'entreprise fictive, affiché dans le bandeau. */
+  entreprise: string;
+  themeColor: string;
+  /** Données structurées démonstratives (jamais indexées : noindex). */
+  jsonLd?: Record<string, unknown>;
+  bodyClass?: string;
+}
+const { title, description, entreprise, themeColor, jsonLd, bodyClass } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Entreprise fictive : la démonstration n'est jamais indexée. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={themeColor} />
+    <script is:inline src="/js/demo-init.js"></script>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class={bodyClass}>
+    <a class="demo-saut" href="#contenu">Aller au contenu</a>
+    <BandeauDemo entreprise={entreprise} />
+    <slot />
+  </body>
+</html>

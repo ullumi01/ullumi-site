@@ -1,0 +1,34 @@
+---
+import Gabarit from '../../../demos/renovation/Gabarit.astro';
+import Plan from '../../../demos/renovation/Plan.astro';
+import { base, services } from '../../../demos/renovation/contenu';
+---
+<Gabarit page="services" title="Services de rénovation : cuisine, salle de bain, sous-sol · Atelier Rive-Sud (démo)"
+  description="Démonstration ULLUMI : les services de rénovation d’Atelier Rive-Sud, entreprise fictive de Longueuil.">
+  <section class="ars-page-tete" aria-labelledby="ars-titre">
+    <div class="ars-cadre">
+      <p class="ars-surtitre">Services</p>
+      <h1 id="ars-titre" class="ars-titre-1">Ce que comprend <em>chaque chantier.</em></h1>
+      <nav class="ars-sommaire" aria-label="Sur cette page">
+        {services.map((s) => <a href={`#${s.id}`}>{s.titre}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {services.map((s, i) => (
+    <section class:list={['ars-section ars-service', { 'ars-section--calque': i % 2 === 1 }]} id={s.id} aria-labelledby={`${s.id}-titre`}>
+      <div class="ars-cadre ars-service__grille">
+        <Plan type={s.id} titre={s.titre} class="ars-service__plan ars-apparait" />
+        <div class="ars-service__texte">
+          <p class="ars-surtitre">{String(i + 1).padStart(2, '0')} · {s.duree}</p>
+          <h2 id={`${s.id}-titre`} class="ars-titre-2">{s.titre}</h2>
+          <p class="ars-chapeau">{s.accroche}</p>
+          <p>{s.texte}</p>
+          <h3 class="ars-petit-titre">Inclus dans la soumission</h3>
+          <ul class="ars-liste">{s.inclus.map((x) => <li>{x}</li>)}</ul>
+          <a class="ars-lien" href={`${base}/soumission/?type=${s.id}`}>Estimer un projet de {s.titre.toLowerCase()}</a>
+        </div>
+      </div>
+    </section>
+  ))}
+</Gabarit>

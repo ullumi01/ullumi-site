@@ -1,0 +1,78 @@
+---
+/**
+ * Gabarit de la démo « Atelier Rive-Sud » (rénovation résidentielle, fictive).
+ * Identité propre : Fraunces pour les titres, papier calque, chêne et graphite,
+ * plans d'architecte et traits de cote comme signature.
+ */
+import '@fontsource-variable/fraunces';
+import './renovation.css';
+import Demo from '../../layouts/Demo.astro';
+import { base, entreprise, navigation } from './contenu';
+
+interface Props { title: string; description: string; page: string; }
+const { title, description, page } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: `${entreprise.nom} (entreprise fictive, démonstration ULLUMI)`,
+  description: 'Démonstration : entreprise fictive de rénovation résidentielle créée par ULLUMI.',
+  areaServed: entreprise.secteurs.map((name) => ({ '@type': 'City', name })),
+  address: { '@type': 'PostalAddress', addressLocality: entreprise.ville, addressRegion: 'QC', addressCountry: 'CA' },
+};
+const actif = (href: string) => (href === `${base}/` ? page === 'accueil' : href.includes(`/${page}/`));
+---
+<Demo title={title} description={description} entreprise={entreprise.nom} themeColor="#F3EFE7" jsonLd={jsonLd} bodyClass="ars">
+  <header class="ars-entete">
+    <div class="ars-cadre ars-entete__inner">
+      <a class="ars-marque" href={`${base}/`} aria-label={`${entreprise.nom}, accueil`}>
+        <svg class="ars-marque__signe" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M4 36V14L20 4L36 14V36" /><path d="M14 36V22H26V36" /><path d="M4 36H36" />
+        </svg>
+        <span class="ars-marque__nom">Atelier<br />Rive-Sud</span>
+      </a>
+      <nav class="ars-nav" aria-label="Navigation principale">
+        <button class="ars-nav__bouton" type="button" aria-expanded="false" aria-controls="ars-menu" data-ars-menu>
+          <span>Menu</span><span class="ars-nav__trait" aria-hidden="true"></span>
+        </button>
+        <ul id="ars-menu" class="ars-nav__liste">
+          {navigation.map((l) => (
+            <li><a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <a class="ars-bouton ars-bouton--plein ars-entete__cta" href={`${base}/soumission/`}>Demander une soumission</a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <slot />
+  </main>
+
+  <footer class="ars-pied">
+    <div class="ars-cadre ars-pied__grille">
+      <div>
+        <p class="ars-pied__nom">{entreprise.nom}</p>
+        <p>{entreprise.activite} · {entreprise.ville}</p>
+        <p class="ars-pied__fictif">Entreprise fictive, créée pour une démonstration : coordonnées et numéro de téléphone fictifs.</p>
+      </div>
+      <div>
+        <p class="ars-pied__titre">Heures</p>
+        <dl class="ars-heures">
+          {entreprise.heures.map((h) => <><dt>{h.jours}</dt><dd>{h.heures}</dd></>)}
+        </dl>
+      </div>
+      <div>
+        <p class="ars-pied__titre">Secteurs desservis</p>
+        <p>{entreprise.secteurs.join(', ')}</p>
+        <p class="ars-pied__tel">Téléphone (fictif) : {entreprise.telephone}</p>
+      </div>
+    </div>
+    <div class="ars-cadre ars-pied__ullumi">
+      <p>Site de démonstration conçu par <a href="/">ULLUMI</a>, studio web à Longueuil.</p>
+    </div>
+  </footer>
+</Demo>
+
+<script>
+  import './renovation';
+</script>

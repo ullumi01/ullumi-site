@@ -1,0 +1,25 @@
+---
+/**
+ * Bandeau présent en haut de chaque page de démonstration : l'entreprise est
+ * fictive, rien n'est envoyé, et un lien ramène à ULLUMI. Styles autonomes
+ * (aucune dépendance au thème de la démo).
+ */
+import '@fontsource-variable/manrope';
+interface Props { entreprise: string; }
+const { entreprise } = Astro.props;
+---
+<aside class="bandeau-demo" aria-label="Démonstration ULLUMI">
+  <p><strong>Démonstration ULLUMI.</strong> {entreprise} est une entreprise fictive : aucune donnée n’est envoyée ni conservée.</p>
+  <a href="/#realisations">Retour à ULLUMI</a>
+</aside>
+
+<style>
+  .bandeau-demo { position: relative; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem;
+    padding: 0.5rem max(1rem, env(safe-area-inset-left, 0px)); background: #102A43; color: #FAF9F6;
+    font: 500 0.8125rem/1.4 'Manrope Variable', ui-sans-serif, system-ui, sans-serif; }
+  .bandeau-demo p { margin: 0; }
+  .bandeau-demo a { display: inline-flex; align-items: center; min-height: 32px; color: #F4B860; font-weight: 700; }
+  .bandeau-demo a:focus-visible { outline: 2px solid #F4B860; outline-offset: 2px; }
+  :global(.demo-saut) { position: absolute; left: 1rem; top: -100px; z-index: 60; padding: 0.75rem 1rem; background: #102A43; color: #fff; }
+  :global(.demo-saut:focus) { top: 1rem; }
+</style>

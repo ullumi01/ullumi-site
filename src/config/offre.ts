@@ -33,7 +33,7 @@ export const services = [
  * c'est un simple lien, la CSP du site n'est pas touchée.
  */
 export const demos = [
-  { nom: 'Atelier Rive-Sud', secteur: 'Rénovation résidentielle', url: '' },
+  { nom: 'Atelier Rive-Sud', secteur: 'Rénovation résidentielle', url: '/demos/renovation/' },
   { nom: 'Maison Barber', secteur: 'Salon de barbier', url: '' },
   { nom: 'Atelier Mécanique 132', secteur: 'Garage automobile', url: '' },
 ] as const;

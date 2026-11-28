@@ -1,0 +1,72 @@
+---
+import Gabarit from '../../../demos/renovation/Gabarit.astro';
+import Plan from '../../../demos/renovation/Plan.astro';
+import { base, entreprise, services, methode } from '../../../demos/renovation/contenu';
+---
+<Gabarit page="accueil" title="Rénovation résidentielle à Longueuil · Atelier Rive-Sud (démo)"
+  description="Démonstration ULLUMI : Atelier Rive-Sud, entreprise fictive de rénovation de cuisines, salles de bain et sous-sols à Longueuil et sur la Rive-Sud.">
+  <section class="ars-accueil" aria-labelledby="ars-titre">
+    <div class="ars-cadre ars-accueil__grille">
+      <div class="ars-accueil__texte">
+        <p class="ars-surtitre">Rénovation résidentielle · Rive-Sud de Montréal</p>
+        <h1 id="ars-titre" class="ars-titre-1">Rénover avec soin, <em>du plan à la dernière moulure.</em></h1>
+        <p class="ars-chapeau">Cuisines, salles de bain, sous-sols et finition intérieure à {entreprise.ville}, Saint-Lambert et Brossard. Un plan clair, une soumission détaillée, un chantier propre.</p>
+        <div class="ars-actions">
+          <a class="ars-bouton ars-bouton--plein" href={`${base}/soumission/`}>Demander une soumission</a>
+          <a class="ars-bouton" href={`${base}/projets/`}>Voir des projets types</a>
+        </div>
+      </div>
+      <figure class="ars-accueil__photo">
+        <img src="/media/images/vit-01-on-800.webp" srcset="/media/images/vit-01-on-480.webp 480w, /media/images/vit-01-on-800.webp 800w, /media/images/vit-01-on.webp 1122w"
+          sizes="(min-width: 960px) 40vw, 90vw" width="1122" height="1402" alt="La devanture de l’atelier le soir : planches de bois, établi et outils suspendus derrière la vitrine." fetchpriority="high" />
+        <figcaption><span class="ars-cote" aria-hidden="true"></span>L’atelier, image de démonstration</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ars-section" aria-labelledby="ars-services">
+    <div class="ars-cadre">
+      <div class="ars-entete-section">
+        <p class="ars-surtitre">Ce que nous rénovons</p>
+        <h2 id="ars-services" class="ars-titre-2">Quatre métiers, une seule équipe.</h2>
+      </div>
+      <ol class="ars-metiers" role="list">
+        {services.map((s, i) => (
+          <li class="ars-metier ars-apparait">
+            <a href={`${base}/services/#${s.id}`}>
+              <span class="ars-metier__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <Plan type={s.id} titre={s.titre} class="ars-metier__plan" />
+              <h3>{s.titre}</h3>
+              <p>{s.accroche}</p>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="ars-section ars-section--calque" aria-labelledby="ars-methode">
+    <div class="ars-cadre ars-methode">
+      <div class="ars-entete-section">
+        <p class="ars-surtitre">Notre méthode</p>
+        <h2 id="ars-methode" class="ars-titre-2">Pas de surprise entre la soumission et la facture.</h2>
+      </div>
+      <ol class="ars-etapes" role="list">
+        {methode.map((m, i) => (
+          <li class="ars-etape ars-apparait">
+            <span class="ars-etape__n">{i + 1}</span>
+            <div><h3>{m.titre}</h3><p>{m.texte}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="ars-section ars-appel" aria-labelledby="ars-appel">
+    <div class="ars-cadre ars-appel__inner">
+      <h2 id="ars-appel" class="ars-titre-2">Un projet en tête ? Commençons par une estimation.</h2>
+      <p>L’estimateur en ligne donne une première idée en deux minutes, puis la demande de soumission nous transmet votre projet (ici, en simulation).</p>
+      <a class="ars-bouton ars-bouton--clair" href={`${base}/soumission/`}>Estimer mon projet</a>
+    </div>
+  </section>
+</Gabarit>
