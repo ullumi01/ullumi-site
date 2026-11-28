@@ -62,7 +62,7 @@ export function initRecit(): void {
     });
     tl.fromTo(intro, { opacity: 1, y: 0 }, { opacity: 0, y: -60, duration: 1 }, 0);
     // Le point doré s'ouvre en lumière pendant que l'intro s'efface…
-    if (lumiere) tl.fromTo(lumiere, { scale: 1 }, { scale: etroit ? 1.8 : 2.4, duration: 1 }, 0);
+    if (lumiere) tl.fromTo(lumiere, { scale: 1 }, { scale: etroit ? 1.3 : 1.6, duration: 1 }, 0);
     // …puis réapparaît dans le fil de progression, qui accompagne tout le récit.
     const filPoint = document.querySelector<HTMLElement>('[data-fil-point]');
     if (filPoint) {
@@ -111,7 +111,8 @@ export function initRecit(): void {
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: aube, start: 'top bottom', end: 'bottom bottom', scrub: 0.8 },
     });
-    if (nuit) tl.fromTo(nuit, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 0.2);
+    // La nuit pâlit dès l'entrée : l'image se devine tout de suite, jamais d'écran noir.
+    if (nuit) tl.fromTo(nuit, { opacity: 0.82 }, { opacity: 0, duration: 0.65, ease: 'power1.inOut' }, 0);
     if (soleil) tl.fromTo(soleil, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power1.out' }, 0.25);
     lignes.forEach((ligne, i) => {
       tl.fromTo(ligne, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.52 + i * 0.08);

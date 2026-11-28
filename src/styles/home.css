@@ -55,12 +55,14 @@
 @media (min-width: 768px) { .etapes { grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-4); } }
 @media (min-width: 1024px) { .etapes { grid-template-columns: repeat(4, 1fr); } }
 .etape { display: grid; gap: var(--s-1); align-content: start; }
-.etape__soleil { position: relative; display: block; width: 72px; height: 44px; overflow: hidden; border-bottom: 3px solid var(--minuit); margin-bottom: var(--s-1); }
-.etape__soleil span { position: absolute; left: 14px; width: 44px; height: 44px; border-radius: 50%; background: var(--aube); }
-.etape--1 .etape__soleil span { top: 34px; }
-.etape--2 .etape__soleil span { top: 22px; }
-.etape--3 .etape__soleil span { top: 10px; }
-.etape--4 .etape__soleil span { top: 0; }
+/* Le point doré monte d'une étape à l'autre au-dessus d'une ligne d'horizon
+ * (l'ancien demi-soleil rappelait le logo abandonné). */
+.etape__soleil { position: relative; display: block; width: 72px; height: 40px; border-bottom: 2px solid currentColor; margin-bottom: var(--s-1); }
+.etape__soleil span { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--aube); box-shadow: 0 0 14px 3px rgba(244, 184, 96, 0.35); }
+.etape--1 .etape__soleil span { top: 28px; left: 4px; }
+.etape--2 .etape__soleil span { top: 19px; left: 22px; }
+.etape--3 .etape__soleil span { top: 10px; left: 40px; }
+.etape--4 .etape__soleil span { top: 1px; left: 58px; }
 .etape__n { font-size: var(--t-label); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fleuve); }
 .etape p:last-child { color: #34495E; }
 

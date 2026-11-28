@@ -36,7 +36,7 @@ const dansLOffre: Record<string, string> = {
 
     <div class="savoir__facon">
       <h3 class="savoir__sous reveal">Ma façon de travailler</h3>
-      <ul class="facon" role="list">
+      <ul class="facon" role="list" tabindex="0" aria-label="Ma façon de travailler, en cinq points">
         {valeurs.map((v) => (
           <li class="reveal"><h4>{v.titre}</h4><p>{v.texte}</p></li>
         ))}

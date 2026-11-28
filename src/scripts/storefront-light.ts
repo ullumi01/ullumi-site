@@ -39,6 +39,16 @@ export function initVitrines(mouvement: boolean): void {
 
     if (!mouvement) continue;
 
+    // Fondu enchaîné : une vitrine qui suit une autre apparaît en fondu, posée sur
+    // la précédente encore épinglée (chevauchement défini dans cinematic.css).
+    const cadre = scene.querySelector<HTMLElement>('.scene__cadre');
+    if (cadre && scene.previousElementSibling?.matches('[data-vitrine]')) {
+      gsap.fromTo(cadre, { opacity: 0 }, {
+        opacity: 1, ease: 'none',
+        scrollTrigger: { trigger: scene, start: 'top top', end: () => `+=${Math.round(cadre.offsetHeight * 0.3)}`, scrub: true },
+      });
+    }
+
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom bottom', scrub: 0.6 },

@@ -230,7 +230,8 @@ html.cine .vitrine__media { width: min(100%, 44svh); }
 /* ——— 08 · L'aube ——— */
 .aube .scene__cadre { background: var(--aurore); }
 .aube .media__img, .aube .media__video { object-position: 50% 55%; }
-.aube__nuit { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #0C2238, #050E18 30%, var(--minuit) 65%, #0C2238); opacity: 0; }
+/* Raccord avec la FAQ à l'heure bleue (#164E63) : même teinte en haut du plan, aucune coupure noire. */
+.aube__nuit { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #164E63 0%, #13385A 40%, var(--minuit) 100%); opacity: 0; }
 .aube__media::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, rgba(250, 249, 246, 0), var(--aurore)); }
 .aube__horizon { position: absolute; left: 50%; top: 50%; pointer-events: none; }
 .aube__horizon .point { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
@@ -384,3 +385,24 @@ html.js:not(.cine) .eveil.allume .eveil__on { opacity: 1; }
 html.cine .eveil { height: 170vh; }
 @media (min-width: 960px) { html.cine .eveil { height: 220vh; } }
 @media (max-width: 767px) { .eveil__img { object-position: 50% 60%; } }
+
+/* ——— V6.0 : corrections de montage ———
+ * Fondu enchaîné entre vitrines : la suivante se pose sur la précédente pendant que
+ * celle-ci est encore épinglée (chevauchement de 1,3 cadre), puis apparaît en fondu.
+ * Corrige la bande vide où l’on voyait la fin d’une vitrine et le début de l’autre. */
+html.cine .vitrine { background: transparent; }
+html.cine .vitrine .scene__cadre { background: var(--minuit); }
+html.cine .vitrine + .vitrine { margin-top: calc(-1.3 * (100svh - var(--entete))); z-index: 1; }
+html.cine .vitrine + .vitrine + .vitrine { z-index: 2; }
+
+/* Mobile : « Ma façon de travailler » devient une rangée qu’on fait glisser au doigt
+ * (la scène 05 passait à plus de 3 écrans de hauteur). */
+@media (max-width: 719px) {
+  .facon { display: flex; gap: var(--s-2); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * max(1rem, env(safe-area-inset-left, 0px))); padding: 0 max(1rem, env(safe-area-inset-left, 0px)) var(--s-2); scrollbar-width: thin; }
+  .facon li { flex: 0 0 80%; scroll-snap-align: start; }
+  .facon:focus-visible { outline: 2px solid var(--aube); outline-offset: 2px; }
+  /* Diagnostic : les sous-titres des six vérifications sont masqués, les intitulés suffisent. */
+  .console__detail { display: none; }
+  .console__liste li { padding-block: 0.6rem; }
+}
