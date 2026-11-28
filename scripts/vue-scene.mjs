@@ -1,9 +1,10 @@
-// Usage : node scripts/_vue.mjs <sortie.png> <largeur> <hauteur> <selecteur> <fractions...>
+// Planche de plans d'une scène à plusieurs positions de sa course (revue visuelle).
+// Usage : node scripts/vue-scene.mjs <sortie.png> <largeur> <hauteur> <selecteur> <fractions...>
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 const [out, w, h, sel, ...fr] = process.argv.slice(2);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: +h } });
-await p.goto('http://localhost:4701/'); await p.waitForTimeout(1200);
+await p.goto('' + (process.env.BASE_URL ?? 'http://localhost:4701') + '/'); await p.waitForTimeout(1200);
 const imgs = [];
 for (const f of fr) {
   await p.evaluate(([s, f]) => { document.documentElement.style.scrollBehavior = 'auto'; const el = document.querySelector(s); window.scrollTo(0, el.getBoundingClientRect().top + scrollY + f * (el.offsetHeight - innerHeight)); }, [sel, +f]);

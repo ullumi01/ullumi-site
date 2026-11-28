@@ -54,21 +54,22 @@ export function initRecit(): void {
 
   // 01 · L'étincelle : en quittant l'intro, le point et le nom s'éloignent doucement.
   const intro = document.querySelector<HTMLElement>('[data-intro]');
-  if (intro) {
+  const sectionIntro = intro?.closest<HTMLElement>('.intro');
+  if (intro && sectionIntro) {
     const lumiere = intro.querySelector<HTMLElement>('[data-intro-lumiere]');
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: intro.parentElement, start: 'top top', end: 'bottom 30%', scrub: true },
+      scrollTrigger: { trigger: sectionIntro, start: 'top top', end: 'bottom 30%', scrub: true },
     });
     tl.fromTo(intro, { opacity: 1, y: 0 }, { opacity: 0, y: -60, duration: 1 }, 0);
     // Le point doré s'ouvre en lumière pendant que l'intro s'efface…
-    if (lumiere) tl.fromTo(lumiere, { scale: 1 }, { scale: etroit ? 1.3 : 1.6, duration: 1 }, 0);
+    if (lumiere) tl.fromTo(lumiere, { scale: 1 }, { scale: etroit ? 1.25 : 1.4, duration: 1 }, 0);
     // …puis réapparaît dans le fil de progression, qui accompagne tout le récit.
     const filPoint = document.querySelector<HTMLElement>('[data-fil-point]');
     if (filPoint) {
       gsap.fromTo(filPoint, { opacity: 0 }, {
         opacity: 1, ease: 'none',
-        scrollTrigger: { trigger: intro.parentElement, start: 'center top', end: 'bottom top', scrub: true },
+        scrollTrigger: { trigger: sectionIntro, start: 'center top', end: 'bottom top', scrub: true },
       });
     }
   }
@@ -96,16 +97,21 @@ export function initRecit(): void {
     if (brume) tl.fromTo(brume, { opacity: 0.25 }, { opacity: 0.85, duration: 1 }, 0);
     // Point de fuite : le point doré se pose au fond de la rue pendant que l'intro
     // s'efface, puis se fond dans la lumière des réverbères quand la caméra l'atteint.
+    // L'ouverture est posée sur ce cadre : la première part de la course (h) sert à
+    // la retirer pendant que la caméra démarre. Les phrases de la rue viennent après.
+    const ouverture = document.querySelector<HTMLElement>('.intro');
+    const h = ouverture ? Math.min(0.6, ouverture.offsetHeight / Math.max(1, rue.offsetHeight - window.innerHeight)) : 0;
+    const voileOuverture = rue.querySelector<HTMLElement>('[data-rue-voile-ouverture]');
+    if (voileOuverture && h) tl.fromTo(voileOuverture, { opacity: 1 }, { opacity: 0, duration: h, ease: 'power1.in' }, 0);
     const fuite = rue.querySelector<HTMLElement>('[data-rue-fuite]');
     if (fuite) {
-      gsap.fromTo(fuite, { opacity: 0, scale: 0.4 }, {
-        opacity: 1, scale: 1, ease: 'power1.out',
-        scrollTrigger: { trigger: rue, start: 'top 85%', end: 'top top', scrub: 0.6 },
-      });
-      tl.to(fuite, { opacity: 0, duration: 0.3, ease: 'power1.in' }, 0.5);
+      // Relais : le point quitte le logo qui s'efface et se pose au fond de la rue…
+      tl.fromTo(fuite, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: h * 0.8, ease: 'power1.out' }, h * 0.2);
+      // …puis se fond dans la lumière des réverbères quand la caméra l'atteint.
+      tl.to(fuite, { opacity: 0, duration: 0.2, ease: 'power1.in' }, h + (1 - h) * 0.55);
     }
     lignes.forEach((ligne, i) => {
-      tl.fromTo(ligne, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0.1 + i * 0.2);
+      tl.fromTo(ligne, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' }, h + (1 - h) * (0.08 + i * 0.22));
     });
   }
 

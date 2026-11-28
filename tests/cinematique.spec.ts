@@ -234,7 +234,7 @@ test('Golden Light : le projecteur suit la souris, sans capter le pointeur ni ch
   const passer = page.locator('.intro__passer');
   const b = (await passer.boundingBox())!;
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-  expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest('a')?.className, [b.x + b.width / 2, b.y + b.height / 2])).toBe('intro__passer');
+  expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest('a')?.classList.contains('intro__passer'), [b.x + b.width / 2, b.y + b.height / 2])).toBe(true);
   expect(await passer.evaluate((e) => getComputedStyle(e).cursor)).toBe('pointer');
   expect(await page.evaluate(() => getComputedStyle(document.body).cursor)).toBe('auto');
 });
@@ -251,8 +251,10 @@ test('Golden Light : le point de l’intro s’ouvre puis passe le relais au fil
   await expect.poll(opacite).toBeLessThan(0.05);
   expect(await echelle()).toBeCloseTo(1, 1);
   await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.45, behavior: 'instant' }));
-  await expect.poll(echelle, { timeout: 3000 }).toBeGreaterThan(1.3);
-  await allerDans(page, '[data-rue]', 0.3);
+  // V6 S03 : le logo est désormais dans l'ouverture plein écran ; il s'ouvre moins (×1,4 au lieu de ×1,6).
+  await expect.poll(echelle, { timeout: 3000 }).toBeGreaterThan(1.15);
+  // La rue commence sous l'ouverture (chevauchement V6 S03) : 55 % = après le retrait de l'ouverture.
+  await allerDans(page, '[data-rue]', 0.55);
   await expect.poll(opacite, { timeout: 3000 }).toBeGreaterThan(0.95);
   await expect(fil).toHaveClass(/fil__point--relais/);
   // Retour en haut : tout revient à l'état initial.

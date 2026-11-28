@@ -42,7 +42,7 @@ if (html.classList.contains('js')) {
   surReductionDemandee(() => {
     ScrollTrigger.getAll().forEach((t) => t.kill());
     gsap.set(
-      '[data-intro], [data-rue-camera], .rue__texte, [data-rue-brume], [data-rue-ligne], [data-aube-nuit], .aube__horizon, [data-aube-ligne], [data-allumage], [data-lueur], [data-vitrine-phrase], [data-vitrine-profondeur], [data-vitrine-camera], [data-intro-lumiere], .vitrine .media__img, [data-contact-voile], [data-soleil] .point__halo, [data-signature-point], .signature .logo__point, [data-eveil-on], [data-eveil-plan], [data-eveil-ligne], .eveil__img, .vitrine .scene__cadre, .vitrine__grille, .reveal',
+      '[data-intro], [data-rue-camera], .rue__texte, [data-rue-voile-ouverture], [data-rue-brume], [data-rue-ligne], [data-aube-nuit], .aube__horizon, [data-aube-ligne], [data-allumage], [data-lueur], [data-vitrine-phrase], [data-vitrine-profondeur], [data-vitrine-camera], [data-intro-lumiere], .vitrine .media__img, [data-contact-voile], [data-soleil] .point__halo, [data-signature-point], .signature .logo__point, [data-eveil-on], [data-eveil-plan], [data-eveil-ligne], .eveil__img, .vitrine .scene__cadre, .vitrine__grille, .reveal',
       { clearProps: 'all' },
     );
     document.querySelectorAll('[data-vitrine]').forEach((v) => v.classList.add('allume'));

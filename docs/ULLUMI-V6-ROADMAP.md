@@ -50,7 +50,8 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 | A | rue-01-allumee | 2 |
 | B | 6 vitrines 16:9 | 12 |
 | D | travelling 1080p | 8,75 |
-| Total V6 | | **24,75 / 60** |
+| Hors enveloppe (demande directe du 28 nov.) | Plan vertical d'ouverture 9:16, 10 s, 720p (Seedance 2.5) → `vid-01-rue-mobile` | 70 |
+| Total V6 | | **94,75** (enveloppe Home 60 + demande directe 70) |
 
 ## Sprint 01 — détail
 
@@ -67,6 +68,12 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 - Cause : la vidéo de l'aube (un lever de soleil de 5 s) tournait en boucle ; le soleil disparaissait à chaque reprise et l'image dépendait de l'heure, pas du défilement. Elle suit maintenant la barre de défilement, comme le travelling de la rue : le soleil se lève en descendant, se couche en remontant. Ré-encodée pour la recherche d'image (une image clé toutes les 6), plus une version téléphone 540×720. Ancienne boucle sauvegardée dans `media-originaux/sauvegarde-v6/`.
 - Changement de format en cours de visite (rotation d'un téléphone, fenêtre redimensionnée de part et d'autre de 768 px) : les montages dépendant du format (vitrines, rue, intro, aube, éveil) sont reconstruits par `gsap.matchMedia`, qui annule tweens et ScrollTriggers et rend les styles d'origine ; les écouteurs de placement des aperçus sont retirés. Les apparitions éditoriales, jouées une seule fois, sont sorties de ce bloc pour ne jamais redevenir invisibles.
 - Nouveau test : passage 1440 → 390 → 844×390 → 1280 au milieu des vitrines, sans erreur, aperçus et extinctions corrects (104 tests).
+- Complément (session suivante, même sprint) :
+  - Caméra de la rue : avec la vidéo (vrai travelling filmé), la caméra CSS passe de ×1,5 à ×1,07 (×1,04 au téléphone) : plus de zoom numérique empilé sur un travelling physique. Le texte glisse un peu plus vite que la rue (profondeur de premier plan).
+  - Téléphone : la rue est un **plan vertical natif** (Seedance 2.5, 9:16, 10 s, généré à partir de `rue-01`) au lieu d'un recadrage du 16:9 : façades plus proches, moins de ciel, le plan finit sur une vitrine éteinte (raccord avec les vitrines). Encodé pour le défilement (576×1024, image clé toutes les 8, 1,2 Mo, sans piste audio). Affiche = première image exacte de la vidéo (`rue-01-vertical-480/720.webp`) : aucun saut au chargement. Point de fuite propre (57 %, 51 %).
+  - Retour depuis une démo : le bandeau ramène à `/#<commerce>-demo`, une ancre posée au moment où le site est révélé derrière la vitre (86 % de la course). Défilement natif, aucun script.
+  - Retour arrière (cache de navigation) et retour d'onglet : `pageshow` / `visibilitychange` remesurent les montages.
+  - Tests : retour `/#barbier-demo` (1440 et 390), rechargement au milieu du parcours, aller-retour navigateur vers une démo.
 - Les 2 « écrans quasi vides » à 1920×1080 sont des pages de texte sobres (savoir-faire, forfaits), pas des écrans noirs : traités en Sprint 03 (densité).
 
 ## Blocages

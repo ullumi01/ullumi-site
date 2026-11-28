@@ -51,11 +51,11 @@ html.js:not(.cine) .media__on { transition: opacity 1.6s ease; }
 .scene__cadre { position: relative; min-height: calc(100svh - var(--entete)); overflow: hidden; display: grid; }
 html.cine .scene--longue .scene__cadre { position: sticky; top: var(--entete); height: calc(100svh - var(--entete)); min-height: 0; }
 /* Mobile : scènes plus courtes, les forfaits arrivent plus vite (audit P1). */
-html.cine .rue { height: 180vh; }
+html.cine .rue { height: 300vh; }
 html.cine .vitrine { height: 180vh; }
 html.cine .aube { height: 170vh; }
 @media (min-width: 960px) {
-  html.cine .rue { height: 290vh; }
+  html.cine .rue { height: 360vh; }
   html.cine .vitrine { height: 230vh; }
   html.cine .aube { height: 230vh; }
 }
@@ -106,14 +106,43 @@ html.jour .projecteur { opacity: 0; }
 .fil__scene { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; text-transform: uppercase; white-space: nowrap; }
 
 /* ——— 01 · L'étincelle ——— */
-.intro { display: grid; place-items: center; min-height: calc(100svh - var(--entete)); padding: var(--s-8) 1rem var(--s-12); color: var(--aurore);
-  background: radial-gradient(ellipse 70% 55% at 50% 48%, #13304C 0%, var(--nuit-profonde) 62%, #050E18 100%); }
-/* Espacement ≥ un module du logo (¼ de la hauteur du symbole, 27 px au plus) : zone de protection. */
-.intro__centre { display: grid; justify-items: center; gap: var(--s-4); text-align: center; }
-/* Logo vertical officiel, composé en trois temps autour du point doré.
- * Seuls l'opacité et des transformations sont animées : l'état final est le fichier fourni. */
-.intro__lumiere { position: relative; }
-.intro__logo { display: block; width: clamp(168px, 120px + 10vw, 240px); height: auto; overflow: visible; }
+/* ——— 00 · L'ouverture ———
+ * Premier écran : la rue endormie en plein cadre, Lucarne II, le slogan, la promesse,
+ * deux appels à l'action. Avec mouvement, la section se pose sur le cadre épinglé de
+ * la rue (marge négative) : même image, même cadrage, raccord invisible. */
+.intro { position: relative; z-index: 3; display: grid; min-height: calc(100svh - var(--entete)); color: var(--aurore); background: #050E18; overflow: hidden; }
+.intro__plan { position: absolute; inset: 0; }
+.intro__plan picture { display: contents; }
+.intro__plan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 51% 60%; }
+html.cine .intro { background: none; overflow: visible; }
+html.cine .intro__plan, html.cine .intro__voile { display: none; }
+html.cine .intro + .rue { margin-top: calc(-100svh + var(--entete)); }
+/* Voile de lecture : la zone de texte (gauche, bas) est naturellement sombre ; la rue reste lumineuse au centre. */
+.intro__voile, .rue__voile-ouverture { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(5, 14, 24, 0.86) 0%, rgba(5, 14, 24, 0.55) 34%, rgba(5, 14, 24, 0) 62%),
+              linear-gradient(0deg, rgba(5, 14, 24, 0.75) 0%, rgba(5, 14, 24, 0) 45%), linear-gradient(180deg, rgba(5, 14, 24, 0.45) 0%, rgba(5, 14, 24, 0) 22%); }
+.intro__grille { position: relative; z-index: 2; display: grid; align-content: end; padding-block: var(--s-8) clamp(4.5rem, 12vh, 7.5rem); }
+.intro__texte { display: grid; justify-items: start; gap: var(--s-2); max-width: 46rem; }
+.intro__lumiere { position: relative; margin-bottom: var(--s-2); }
+.titre-monumental { font-size: clamp(2.5rem, 1rem + 4.6vw, 5.6rem); line-height: 0.98; letter-spacing: -0.04em; font-weight: 800; color: var(--aurore); max-width: 14ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45); }
+.intro__slogan { font-size: var(--t-label); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--aube); }
+.intro__offre { font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem); color: #E2E9EE; max-width: none; }
+.intro__offre strong { color: var(--aurore); }
+.intro__actions { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); margin-top: var(--s-1); max-width: none; }
+/* Bouton secondaire sur l'image : verre sombre, contour clair (contraste AA sur la nuit). */
+.btn--verre { background: rgba(5, 14, 24, 0.45); border-color: rgba(250, 249, 246, 0.7); color: var(--aurore); }
+.btn--verre:hover { background: rgba(5, 14, 24, 0.7); border-color: var(--aurore); color: var(--aurore); }
+.intro :focus-visible { outline-color: var(--aube); }
+.intro__bas { position: absolute; z-index: 2; left: 0; right: 0; bottom: var(--s-3); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); padding-inline: max(1rem, env(safe-area-inset-left, 0px)); }
+@media (min-width: 720px) { .intro__bas { padding-inline: max(2rem, env(safe-area-inset-left, 0px)); } }
+@media (max-width: 767px) {
+  .intro__plan img { object-position: 57% 51%; }
+  .intro__voile, .rue__voile-ouverture { background: linear-gradient(0deg, rgba(5, 14, 24, 0.92) 0%, rgba(5, 14, 24, 0.7) 42%, rgba(5, 14, 24, 0.1) 70%), linear-gradient(180deg, rgba(5, 14, 24, 0.4) 0%, rgba(5, 14, 24, 0) 20%); }
+  .intro__grille { padding-bottom: var(--s-8); }
+  .intro__actions .btn { flex: 1 1 12rem; }
+}
+@media (max-height: 640px) and (min-width: 768px) { .intro__lumiere { display: none; } .titre-monumental { font-size: clamp(2.4rem, 1rem + 4.6vw, 4.4rem); } }
+.intro__logo { display: block; width: clamp(88px, 70px + 3vw, 124px); height: auto; overflow: visible; }
 .intro__logo .logo__point { transform-box: fill-box; transform-origin: center; animation: etincelle 1s cubic-bezier(.2, .7, .2, 1) 0.1s both; }
 .intro__logo .logo__equerre--haut { animation: equerre-haut 0.9s cubic-bezier(.2, .7, .2, 1) 0.6s both; }
 .intro__logo .logo__equerre--bas { animation: equerre-bas 0.9s cubic-bezier(.2, .7, .2, 1) 0.6s both; }
@@ -125,11 +154,6 @@ html.jour .projecteur { opacity: 0; }
 @keyframes equerre-bas { from { opacity: 0; transform: translate(-6px, 6px); } to { opacity: 1; transform: none; } }
 @keyframes mot-revele { from { opacity: 0; } to { opacity: 1; } }
 @keyframes halo-intro { 0% { opacity: 0; } 25% { opacity: 1; } 55% { opacity: 1; } 100% { opacity: 0; } }
-.intro__phrase { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); font-weight: 500; color: var(--nuit-texte); animation: monte 0.9s ease-out 1.35s both; }
-.intro__bas { position: absolute; left: 0; right: 0; bottom: var(--s-3); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); padding-inline: max(1rem, env(safe-area-inset-left, 0px)); }
-@media (min-width: 720px) { .intro__bas { padding-inline: max(2rem, env(safe-area-inset-left, 0px)); } }
-.intro__passer { color: var(--aurore); font-weight: 600; font-size: 0.95rem; padding-block: 0.6rem; }
-.intro__passer:hover { color: var(--aube); }
 @media (max-width: 719px) { .intro__defiler { display: none; } }
 .intro__defiler { position: absolute; left: 50%; bottom: calc(var(--s-3) + 3.25rem); width: 1px; height: 48px; overflow: hidden; background: rgba(250, 249, 246, 0.18); }
 .intro__defiler span { position: absolute; left: 0; top: 0; width: 1px; height: 16px; background: var(--aube); animation: defile 2.2s ease-in-out 1.6s infinite; }
@@ -151,7 +175,7 @@ html:not(.cine) .rue__fuite { display: none; }
 .scene__voile { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(5, 14, 24, 0.55) 0%, rgba(5, 14, 24, 0.05) 30%, rgba(5, 14, 24, 0.25) 55%, rgba(5, 14, 24, 0.9) 100%); }
 .rue__texte { position: relative; z-index: 2; align-self: end; display: grid; gap: var(--s-2); padding-bottom: clamp(2rem, 9vh, 5.5rem); padding-top: var(--s-8); }
-.rue h1 { text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5); }
+
 .rue__sous { font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.65rem); font-weight: 600; color: #EEF3F6; max-width: 30ch; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6); }
 .rue__meta { font-size: var(--t-small); font-weight: 600; color: var(--aube); }
 
@@ -268,14 +292,14 @@ html.cine .reveal { opacity: 0; transform: translateY(28px); }
 
 /* ——— Mouvement réduit : rien ne bouge, tout reste lisible ——— */
 @media (prefers-reduced-motion: reduce) {
-  .point--etincelle, .point__halo, .intro__logo *, .intro__phrase, .intro__defiler span, .console__voyant { animation: none !important; }
+  .point--etincelle, .point__halo, .intro__logo *, .intro__defiler span, .console__voyant { animation: none !important; }
   .intro__defiler, .intro__halo { display: none; }
 }
 
 /* ——— Sprint 02 : hiérarchie, parcours et continuité nuit → jour ——— */
 
 /* h1 : la phrase forte, puis le lieu (référencement local), plus discret. */
-.rue__lieu { display: block; margin-top: var(--s-2); font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aube); text-shadow: none; }
+.rue__lieu { display: block; margin-top: var(--s-3); letter-spacing: 0.14em; font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aube); text-shadow: none; }
 
 /* L’offre en bref, juste après la rue : trois repères et un lien vers les forfaits. */
 .offre-bande { border-top: 1px solid var(--nuit-ligne); border-bottom: 1px solid var(--nuit-ligne); background: #0C2238; }
@@ -370,7 +394,10 @@ html:not(.js) .contact__soleil { display: none; }
 .apropos-nuit .apropos p { color: var(--nuit-texte); }
 
 /* 01 · La question, puis la réponse, puis l’offre : trois temps du travelling. */
-.rue__question { font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.5rem); font-weight: 600; color: #EEF3F6; max-width: 26ch; margin-bottom: var(--s-2); text-shadow: 0 1px 18px rgba(0, 0, 0, 0.7); }
+.rue__voile-ouverture { opacity: 0; }
+html.cine .rue__voile-ouverture { opacity: 1; }
+.rue__titre { display: grid; gap: var(--s-2); }
+.rue__question { max-width: 15ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55); }
 .rue__offre { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin-top: var(--s-1); padding-top: var(--s-2); border-top: 1px solid rgba(250, 249, 246, 0.2); font-size: var(--t-small); color: #E2E9EE; max-width: none; }
 .rue__offre strong { color: var(--aurore); }
 .rue__offre a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--aube); }

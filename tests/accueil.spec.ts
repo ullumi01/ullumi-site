@@ -117,3 +117,26 @@ test("identité Lucarne II : logos officiels, favicon, icônes et image de parta
   }
   await expect(page.locator("meta[property=\"og:image\"]")).toHaveAttribute("content", /lucarne-ii\/ullumi-partage\.png$/);
 });
+
+// V6 S03 : ouverture plein écran. Promesse et appels à l'action dès le premier écran,
+// avec ou sans JavaScript, aux six résolutions du brief.
+for (const [l, h] of [[360, 800], [390, 844], [430, 932], [768, 1024], [1440, 900], [1920, 1080]] as const) {
+  for (const js of [true, false]) {
+    test(`premier écran ${l}×${h}${js ? '' : ' sans JavaScript'} : promesse et deux appels à l'action visibles sans défiler`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: l, height: h }, javaScriptEnabled: js });
+      const page = await ctx.newPage();
+      await page.goto('http://localhost:4701/');
+      await page.waitForTimeout(js ? 1800 : 300);
+      for (const sel of ['h1', '.intro__actions a[href="#realisations"]', '.intro__actions a[href="#forfaits"]']) {
+        const box = (await page.locator(sel).boundingBox())!;
+        expect(box.y, sel).toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height, sel).toBeLessThanOrEqual(h);
+      }
+      // Aucun texte de la scène suivante ne transparaît derrière la promesse.
+      if (js) expect(Number(await page.locator('.rue__titre').evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(0.05);
+      // Zones tactiles d'au moins 44 px.
+      for (const a of await page.locator('.intro__actions a').all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await ctx.close();
+    });
+  }
+}
