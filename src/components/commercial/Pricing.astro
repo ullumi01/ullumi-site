@@ -13,8 +13,11 @@ import { solution } from '../../config/scenes';
           <h3 id={`f-${f.nom}`}>{f.nom}</h3>
           <p class="forfait__prix"><span>{money(f.prix)}</span> <small>taxes en sus</small></p>
           <p class="muted">{f.pour}</p>
-          <ul class="checks">{f.inclus.map((x) => <li>{x}</li>)}</ul>
-          <p class="forfait__delai"><strong>Délai :</strong> {f.delai}</p>
+          <details class="forfait__details">
+            <summary>Voir ce qui est inclus</summary>
+            <ul class="checks">{f.inclus.map((x) => <li>{x}</li>)}</ul>
+            <p class="forfait__delai"><strong>Délai :</strong> {f.delai}</p>
+          </details>
         </article>
       ))}
     </div>
@@ -22,12 +25,15 @@ import { solution } from '../../config/scenes';
       <div>
         <h3>Maintenance <span class="maint__prix">{money(maintenance.prixMensuel)} / mois</span></h3>
         <p class="muted">Optionnelle, facturée {money(maintenance.prixAnnuel)} par année.</p>
-        <ul class="checks">{maintenance.inclus.map((x) => <li>{x}</li>)}</ul>
+        <details class="maint__details">
+          <summary>Voir le détail de la maintenance</summary>
+          <ul class="checks">{maintenance.inclus.map((x) => <li>{x}</li>)}</ul>
+        </details>
       </div>
-      <div class="maint__tiers">
-        <h3>Frais de plateforme et de domaine</h3>
+      <details class="maint__tiers">
+        <summary class="maint__tiers-summary">Frais de plateforme et de domaine</summary>
         <p>{maintenance.fraisTiers}</p>
-      </div>
+      </details>
     </div>
   </div>
 </section>

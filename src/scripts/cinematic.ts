@@ -31,6 +31,17 @@ if (html.classList.contains('js')) {
     if (m) initRecit();
     return nettoyerVitrines;
   });
+  // Une rotation peut conserver le même format CSS tout en changeant fortement
+  // la hauteur disponible : les scènes doivent alors être remesurées sans
+  // attendre un changement de media query.
+  let rafraichissement: number | undefined;
+  window.addEventListener('resize', () => {
+    if (rafraichissement !== undefined) cancelAnimationFrame(rafraichissement);
+    rafraichissement = requestAnimationFrame(() => {
+      rafraichissement = undefined;
+      ScrollTrigger.refresh();
+    });
+  }, { passive: true });
   initProjecteur(mouvement);
   initSoleils();
   if (mouvement) {

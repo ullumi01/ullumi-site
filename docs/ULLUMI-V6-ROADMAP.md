@@ -135,3 +135,14 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 - Média : la seconde image de rue n’est plus prioritaire ; au démarrage mesuré, 1,56 Mo desktop et 0,55 Mo mobile, aucune vidéo téléchargée.
 - Captures finales : `captures-v6/simplifie-final/` et `captures-v6/simplifie-final-1440/`, 13 scènes par résolution, sans erreur de console ni débordement horizontal.
 - Tests finaux : `npm test` — 135 tests passés ; `npm run build` — 15 pages générées.
+
+## Final Minimalist Cut — 28 novembre 2026
+
+- Parcours Home ramené à **11 blocs principaux** structurés en cinq actes : ouverture, transformation, portfolio, services/solution, conclusion.
+- Mesure navigateur finale : **11 694 px desktop (1440×900)** et **11 503 px mobile (390×844)**. La cible indicative de 8–10 kpx n’est pas forcée : une course minimale a été conservée pour préserver les montages ScrollTrigger, les retours arrière et l’accessibilité.
+- Les contenus détaillés restent accessibles dans des `details` compacts : à propos, services, processus, diagnostic, FAQ, inclusions et maintenance. Les tarifs restent inchangés : 650 $, 950 $, 40 $ / mois.
+- Correction de redimensionnement : les positions ScrollTrigger sont rafraîchies après une rotation ou un changement de hauteur de fenêtre dans le même format CSS.
+- Captures finales vérifiées : `captures-v6/final-minimal-desktop/` et `captures-v6/final-minimal-mobile/`, 13 scènes par résolution ; aucune erreur console ni débordement horizontal.
+- Validation : `npm run check` sans diagnostic ; `npm run build` — 15 pages statiques ; `npm test` — **135 tests passés**.
+- Commit local de validation : `3232ab7` (`Home : finaliser le cut minimaliste`).
+- Blocage publication inchangé : coordonnées commerciales réelles absentes ; aucun push ni déploiement effectué.

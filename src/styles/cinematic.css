@@ -190,8 +190,10 @@ html:not(.cine) .rue__fuite { display: none; }
  * Sans mouvement : simple début de section. */
 .vitrine__ancre { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
 /* + marge des ancres : le navigateur s'arrête scroll-padding-top (global.css) avant l'ancre. */
-html.cine .vitrine__ancre { top: calc((100% - 100svh) * 0.93 + var(--marge-ancre)); }
-html.cine .vitrine--suivie .vitrine__ancre { top: calc((100% - 100svh - 0.15 * (100svh - var(--entete))) * 0.93 + var(--marge-ancre)); }
+html.cine .vitrine__ancre { top: calc((100% - 100svh) * 0.8 + var(--marge-ancre)); }
+/* Les scènes compactes n'ont plus la marge nécessaire pour soustraire un cadre
+ * complet de fondu ; une ancre commune garde le retour dans la révélation. */
+html.cine .vitrine--suivie .vitrine__ancre { top: calc((100% - 100svh) * 0.8 + var(--marge-ancre)); }
 /* V6 : vitrines en plein écran. Le plan déborde du cadre (haut et bas) pour que la
  * profondeur verticale ne montre jamais de bord ; la caméra porte le recadrage et le
  * rapprochement ; OFF, ON et l'aperçu partagent exactement la même boîte. */
@@ -453,32 +455,105 @@ html.cine .eveil { height: 170vh; }
  * longueur artificielle des sections. */
 html.cine .rue { height: 170vh; }
 html.cine .vitrine { height: 125vh; }
-html.cine .eveil { height: 125vh; }
-html.cine .aube { height: 130vh; }
+html.cine .eveil { height: 120vh; }
+html.cine .aube { height: 125vh; }
 @media (min-width: 960px) {
   html.cine .rue { height: 200vh; }
-  html.cine .vitrine { height: 150vh; }
-  html.cine .eveil { height: 145vh; }
-  html.cine .aube { height: 150vh; }
+  html.cine .vitrine { height: 125vh; }
+  html.cine .eveil { height: 120vh; }
+  html.cine .aube { height: 130vh; }
 }
 
 /* Les chapitres éditoriaux gardent leur contenu, sans répéter le pitch. */
-.vitrines-intro { padding-block: var(--s-8) var(--s-4); }
+.vitrines-intro { padding-block: var(--s-6) var(--s-3); }
 .savoir { padding-block: var(--s-8); }
 .savoir__tete { margin-bottom: var(--s-4); }
 .savoir__liste li { padding-block: var(--s-3); }
+.savoir__service { display: grid; gap: 0.35rem; }
+.savoir__service details summary { cursor: pointer; list-style: none; color: var(--aube); font-size: var(--t-small); }
+.savoir__service details summary::-webkit-details-marker { display: none; }
+.savoir__service details summary::after { content: '+'; margin-left: 0.5rem; }
+.savoir__service details[open] summary::after { content: '−'; }
+.savoir__service .savoir__corps { margin-top: 0.35rem; }
 .savoir__facon { margin-top: var(--s-8); }
+.savoir__apropos { margin-top: var(--s-6); border-top: 1px solid var(--nuit-ligne); border-bottom: 1px solid var(--nuit-ligne); }
+.savoir__apropos summary { cursor: pointer; list-style: none; padding-block: var(--s-3); color: var(--aurore); font-weight: 700; }
+.savoir__apropos summary::-webkit-details-marker { display: none; }
+.savoir__apropos summary::after, .diag-console summary::after { content: '+'; float: right; color: var(--aube); font-size: 1.3rem; line-height: 1; }
+.savoir__apropos[open] summary::after, .diag-console[open] summary::after { content: '−'; }
+.savoir__apropos-corps { display: grid; gap: var(--s-2); padding: 0 0 var(--s-4); max-width: 54rem; }
+.savoir__apropos-corps p { color: var(--nuit-texte); }
+.savoir__details { display: grid; margin-top: var(--s-6); border-top: 1px solid var(--nuit-ligne); }
+.savoir__detail { border-bottom: 1px solid var(--nuit-ligne); }
+.savoir__detail > summary { cursor: pointer; list-style: none; padding-block: var(--s-3); color: var(--aurore); font-weight: 700; }
+.savoir__detail > summary::-webkit-details-marker { display: none; }
+.savoir__detail > summary::after { content: '+'; float: right; color: var(--aube); font-size: 1.3rem; line-height: 1; }
+.savoir__detail[open] > summary::after { content: '−'; }
+.savoir__detail-intro { margin-bottom: var(--s-3); color: var(--nuit-texte); }
+.savoir__detail .etapes { padding-bottom: var(--s-4); }
+.savoir__detail .etape { color: var(--nuit-texte); }
+.savoir__detail .etape h4 { color: var(--aurore); font-size: 1.05rem; }
+.savoir__detail .etape__n { color: var(--aube); }
+.savoir__diagnostic > p { padding-bottom: var(--s-2); color: var(--nuit-texte); }
+.diagnostic__rapide { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; list-style: none; padding: 0 0 var(--s-4); color: var(--nuit-discret); font-size: var(--t-small); }
+.diagnostic__rapide li::before { content: '·'; margin-right: 0.45rem; color: var(--aube); }
+.savoir__faq .faq { margin-bottom: var(--s-4); border-top-color: var(--nuit-ligne); }
+.savoir__faq .faq details { border-bottom-color: var(--nuit-ligne); }
+.savoir__faq .faq summary { color: var(--aurore); padding-block: var(--s-2); }
+.savoir__faq .faq summary::after { border-color: var(--aube); }
+.savoir__faq .faq p { color: var(--nuit-texte); }
 .forfaits-section { padding-block: var(--s-8); }
 .forfaits-section .shead { margin-bottom: var(--s-4); }
 .heure-bleue.section { padding-block: var(--s-8); }
 .diagnostic { padding-block: var(--s-6); }
+.diagnostic__grille { gap: var(--s-3); }
+.diag-console { border-top: 1px solid rgba(16, 42, 67, 0.2); border-bottom: 1px solid rgba(16, 42, 67, 0.2); }
+.diag-console > summary { cursor: pointer; list-style: none; padding-block: var(--s-2); font-weight: 700; color: var(--minuit); }
+.diag-console > summary::-webkit-details-marker { display: none; }
+.diag-console .console { margin-top: var(--s-2); }
+.processus-section, .faq-section { padding-block: var(--s-6); }
+.processus-section .shead, .faq-section .shead { margin-bottom: var(--s-4); }
+.processus-section .etapes { gap: var(--s-3); }
+.faq-section .faq summary { padding-block: var(--s-2); }
+.forfait__details, .maint__details { margin-top: var(--s-1); }
+.forfait__details summary, .maint__details summary { cursor: pointer; list-style: none; color: var(--fleuve); font-weight: 700; }
+.forfait__details summary::-webkit-details-marker, .maint__details summary::-webkit-details-marker { display: none; }
+.forfait__details summary::after, .maint__details summary::after { content: '+'; float: right; }
+.forfait__details[open] summary::after, .maint__details[open] summary::after { content: '−'; }
+.forfait__details .checks, .maint__details .checks { margin-top: var(--s-2); }
+.maint__tiers summary { cursor: pointer; list-style: none; font-weight: 700; }
+.maint__tiers summary::-webkit-details-marker { display: none; }
+.maint__tiers summary::after { content: '+'; float: right; color: var(--fleuve); }
+.maint__tiers[open] summary::after { content: '−'; }
+.heure-bleue .forfait__details summary, .heure-bleue .maint__details summary, .heure-bleue .maint__tiers summary, .maint__tiers summary { color: var(--nuit-texte) !important; }
+.maint__tiers-summary { color: var(--nuit-texte) !important; }
 .contact { min-height: 0; }
 .contact__inner { gap: var(--s-2); }
 @media (max-width: 767px) {
   .savoir__liste li { gap: 0.35rem; }
   .savoir__facon { margin-top: var(--s-6); }
+  .savoir__apropos { margin-top: var(--s-4); }
+  .savoir__details { margin-top: var(--s-4); }
+  .savoir__detail .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-2); }
+  .savoir__detail .etape { font-size: 0.9rem; }
+  .savoir__detail .etape h4 { font-size: 1rem; }
   .forfait { padding-block: var(--s-3); }
   .maint { margin-top: var(--s-3); padding-block: var(--s-3); }
+  .forfaits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  .forfait { padding-inline: 0.8rem; }
+  .forfait h3 { font-size: 1.2rem; }
+  .forfait__prix { display: grid; gap: 0.15rem; }
+  .forfait__prix span { font-size: 2rem; }
+  .maint { gap: var(--s-2); }
+  .maint__tiers { padding-top: var(--s-2); }
+  .processus-section .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-2); }
+  .processus-section .etape { font-size: 0.9rem; }
+  .processus-section .etape__soleil { width: 56px; transform: scale(0.8); transform-origin: left bottom; margin-bottom: 0; }
+  .processus-section .etape h3 { font-size: 1.05rem; }
+  .processus-section .etape p:last-child { font-size: 0.9rem; }
+  .faq-section { padding-block: var(--s-4); }
+  .faq-section .faq summary { font-size: 1rem; }
+  .contact__matin { max-height: 48svh; }
 }
 
 /* ——— V6.0 : corrections de montage ———

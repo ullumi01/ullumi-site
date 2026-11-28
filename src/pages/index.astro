@@ -7,7 +7,6 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import SectionHead from '../components/SectionHead.astro';
 import Intro from '../components/cinematic/Intro.astro';
 import Street from '../components/cinematic/Street.astro';
 import Storefront from '../components/cinematic/Storefront.astro';
@@ -16,11 +15,9 @@ import Eveil from '../components/cinematic/Eveil.astro';
 import ScrollProgress from '../components/cinematic/ScrollProgress.astro';
 import GoldenSpotlight from '../components/cinematic/GoldenSpotlight.astro';
 import Services from '../components/commercial/Services.astro';
-import DiagnosticPreview from '../components/commercial/DiagnosticPreview.astro';
 import Pricing from '../components/commercial/Pricing.astro';
 import Contact from '../components/commercial/Contact.astro';
 import { vitrines } from '../config/scenes';
-import { etapes, faq } from '../config/offre';
 import '../styles/home.css';
 import '../styles/cinematic.css';
 ---
@@ -37,7 +34,7 @@ import '../styles/cinematic.css';
     <section class="scene-nuit vitrines-intro" aria-labelledby="realisations">
       <div class="container">
         <h2 id="realisations" class="titre-editorial reveal">Trois commerces, trois vitrines à allumer.</h2>
-        <p class="reveal">Ces commerces sont <strong>fictifs</strong>. Ce sont des concepts qui me servent à montrer ce que je peux faire, pas des clients. Chacun a son site de démonstration.</p>
+        <p class="reveal">Trois concepts <strong>fictifs</strong> pour montrer ce que je peux construire.</p>
       </div>
     </section>
     {vitrines.map((v, i) => <Storefront vitrine={v} suivie={i < vitrines.length - 1} />)}
@@ -46,49 +43,10 @@ import '../styles/cinematic.css';
 
     {/* 05 · Le savoir-faire : celui qui accompagne le commerçant. */}
     <Services />
-    <section class="scene-nuit section apropos-nuit" aria-labelledby="apropos">
-      <div class="container split">
-        <SectionHead id="apropos" eyebrow="À propos" title="Je m’appelle Ali, et ULLUMI, c’est moi." />
-        <div class="stack-lg apropos">
-          <p>J’habite Longueuil. J’ai fondé ULLUMI pour aider les petites entreprises d’ici à avoir un site dont elles sont fières, sans jargon et sans surprise sur la facture.</p>
-          <p>Je viens du monde de l’informatique et de la cybersécurité. J’en garde une façon de travailler : de la rigueur, des choses bien configurées et des explications claires. Je ne vends pas de services de cybersécurité; je fais des sites web, avec soin.</p>
-          <p>Quand vous travaillez avec ULLUMI, c’est à moi que vous parlez, du premier appel jusqu’après la mise en ligne.</p>
-        </div>
-      </div>
-    </section>
+    {/* Services porte le récit commercial ; les détails restent disponibles au besoin. */}
 
-    {/* 07 · La solution, à l’heure bleue : tout est lisible sans animation obligatoire. */}
+    {/* Forfaits et méthode : une lecture rapide, puis les détails sur demande. */}
     <Pricing />
-    <section class="section heure-bleue" aria-labelledby="processus">
-      <div class="container">
-        <SectionHead id="processus" eyebrow="Comment ça marche" title="Quatre étapes, du premier appel à la mise en ligne." />
-        <ol class="etapes" role="list">
-          {etapes.map((e, i) => (
-            <li class={`etape etape--${i + 1} reveal`}>
-              <span class="etape__soleil" aria-hidden="true"><span></span></span>
-              <p class="etape__n">Étape {i + 1}</p>
-              <h3>{e.titre}</h3>
-              <p>{e.texte}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-    <DiagnosticPreview />
-    <section class="section heure-bleue" aria-labelledby="faq">
-      <div class="container split">
-        <SectionHead id="faq" eyebrow="Questions fréquentes" title="Ce qu’on me demande souvent." />
-        <div class="faq">
-          {faq.map((f) => (
-            <details>
-              <summary>{f.q}</summary>
-              <p>{f.r}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-
     {/* Acte III : la résolution. L’aube, puis la même rue au matin, sans interruption. */}
     <Sunrise />
     <Contact />

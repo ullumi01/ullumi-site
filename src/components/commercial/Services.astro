@@ -1,8 +1,9 @@
 ---
 import SceneLabel from '../cinematic/SceneLabel.astro';
-import { services, valeurs, servicesFuturs } from '../../config/offre';
+import { services, valeurs, servicesFuturs, etapes, faq } from '../../config/offre';
 import { savoirFaire } from '../../config/scenes';
 const futursPublies = servicesFuturs.filter((s) => s.publie);
+const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compatibilité mobile', 'Politique de confidentialité', 'Technologies de suivi'];
 
 ---
 <section class="scene scene-nuit savoir" data-scene={`${savoirFaire.numero} · ${savoirFaire.titre}`} aria-labelledby="services">
@@ -15,13 +16,75 @@ const futursPublies = servicesFuturs.filter((s) => s.publie);
       {services.map((s, i) => (
         <li class="reveal">
           <span class="savoir__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{s.titre}</h3>
-          <p class="savoir__corps">{s.texte}</p>
+          <div class="savoir__service">
+            <h3>{s.titre}</h3>
+            <details>
+              <summary>En savoir plus</summary>
+              <p class="savoir__corps">{s.texte}</p>
+            </details>
+          </div>
         </li>
       ))}
       {futursPublies.map((s) => <li class="reveal"><span class="savoir__n" aria-hidden="true">+</span><h3>{s.titre}</h3></li>)}
     </ol>
     <p class="savoir__note reveal">À venir : des outils d’automatisation et d’intelligence artificielle pour les petites entreprises. Ces services ne sont pas encore offerts.</p>
+
+    <details id="apropos" class="savoir__apropos">
+      <summary>À propos d’ULLUMI</summary>
+      <div class="savoir__apropos-corps">
+        <p>Je m’appelle Ali et j’habite Longueuil. J’ai fondé ULLUMI pour aider les petites entreprises d’ici à avoir un site dont elles sont fières, sans jargon et sans surprise sur la facture.</p>
+        <p>Je viens du monde de l’informatique et de la cybersécurité. J’en garde une façon de travailler : de la rigueur, des choses bien configurées et des explications claires. Je ne vends pas de services de cybersécurité ; je fais des sites web, avec soin.</p>
+        <p>Quand vous travaillez avec ULLUMI, c’est à moi que vous parlez, du premier appel jusqu’après la mise en ligne.</p>
+      </div>
+    </details>
+
+    <div class="savoir__details" aria-label="Informations complémentaires">
+      <details id="processus" class="savoir__detail">
+        <summary>Comment ça marche</summary>
+        <p class="savoir__detail-intro">Quatre étapes, du premier appel à la mise en ligne.</p>
+        <ol class="etapes" role="list">
+          {etapes.map((e, i) => (
+            <li class={`etape etape--${i + 1}`}>
+              <p class="etape__n">Étape {i + 1}</p>
+              <h4>{e.titre}</h4>
+              <p>{e.texte}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
+
+      <p class="savoir__diagnostic-note savoir__diagnostic-note--visible">Le diagnostic numérique est en préparation. Il ne certifiera jamais la conformité à la Loi 25.</p>
+      <details id="diagnostic" class="savoir__detail savoir__diagnostic">
+        <summary>Diagnostic numérique, bientôt</summary>
+        <p class="savoir__diagnostic-note">Je prépare un outil qui examinera des éléments techniques publics de votre site et vous les expliquera en mots simples. Il donnera des indices techniques, pas un avis juridique.</p>
+        <ul class="diagnostic__rapide" role="list">
+          {verifications.map((v) => <li>{v}</li>)}
+        </ul>
+        <div class="console" aria-label="Aperçu du diagnostic, en préparation">
+          <ul class="console__liste" role="list">
+            {verifications.map((v, i) => (
+              <li>
+                <span class="console__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="console__nom">{v}</span>
+                <span class="console__statut">À venir</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+
+      <details id="faq" class="savoir__detail savoir__faq">
+        <summary>Questions fréquentes</summary>
+        <div class="faq">
+          {faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.r}</p>
+            </details>
+          ))}
+        </div>
+      </details>
+    </div>
 
     <div class="savoir__facon">
       <h3 class="savoir__sous reveal">Ma façon de travailler</h3>
