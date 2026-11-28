@@ -1,4 +1,4 @@
-/* Page d'accueil — concept « L'horizon » */
+/* Page d'accueil — sections éditoriales (le récit cinématographique est dans cinematic.css) */
 
 /* En-têtes de section */
 .shead { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); max-width: 40rem; }
@@ -10,22 +10,6 @@
   .split { grid-template-columns: 5fr 7fr; gap: var(--s-8); align-items: start; }
   .split .shead { position: sticky; top: 100px; }
 }
-
-/* Accueil */
-.hero { background: linear-gradient(var(--aurore), #F1F4F2); }
-.hero__text { display: grid; gap: var(--s-3); padding-top: clamp(2.5rem, 6vw, 5.5rem); padding-bottom: clamp(2rem, 4vw, 3.5rem); }
-.hero__label { color: var(--fleuve); }
-.hero h1 { font-size: clamp(2.25rem, 1.1rem + 5.2vw, 4.5rem); letter-spacing: -0.03em; line-height: 1.04; max-width: 19ch; }
-.hero__lede { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); max-width: 38rem; color: #2A3F55; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-1); }
-.hero__meta { font-size: var(--t-small); color: var(--roche); font-weight: 500; }
-.horizon { display: block; width: 100%; height: clamp(220px, 38vw, 440px); }
-.horizon__sun { transform-box: view-box; transform-origin: 720px 282px; animation: lever 2.4s cubic-bezier(.2,.7,.2,1) both; }
-.horizon__reflet { animation: reflet 2.4s ease-out both; }
-@keyframes lever { from { transform: translateY(70px); } to { transform: none; } }
-@keyframes reflet { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .horizon__sun, .horizon__reflet { animation: none; } }
-@media (max-width: 380px) { .hero__actions .btn { width: 100%; } }
 
 /* Pourquoi */
 .valeurs { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--minuit); }
@@ -41,24 +25,6 @@
 .services p { color: #34495E; }
 @media (min-width: 768px) { .services li { grid-template-columns: 5fr 7fr; gap: var(--s-6); align-items: baseline; } }
 .note { margin-top: var(--s-4); font-size: var(--t-small); color: var(--roche); }
-
-/* Réalisations (démonstrations) */
-.demos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
-@media (min-width: 768px) { .demos { grid-template-columns: repeat(3, 1fr); } }
-.demo h3 { margin-top: 0.35rem; }
-.demo__visuel { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--r-card); overflow: hidden; border: 1px solid var(--line); margin-bottom: var(--s-2);
-  background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(16, 42, 67, 0.05) 14px 15px), var(--brume); }
-.demo__visuel::after { content: ''; position: absolute; left: 50%; bottom: 22%; width: 34%; aspect-ratio: 2 / 1; transform: translateX(-50%); background: var(--aube); border-radius: 999px 999px 0 0; }
-.demo__visuel::before { content: ''; position: absolute; left: 0; right: 0; bottom: 22%; height: 3px; background: var(--minuit); z-index: 1; }
-.demo__visuel--1::after { left: 30%; }
-.demo__visuel--2::after { left: 70%; }
-.demo__bar { position: absolute; inset: 0 0 auto; height: 26px; display: flex; gap: 6px; align-items: center; padding-inline: 12px; background: rgba(250, 249, 246, 0.9); border-bottom: 1px solid var(--line); }
-.demo__bar i { width: 8px; height: 8px; border-radius: 50%; background: #C3CFD6; }
-.demo__lignes { position: absolute; left: 12%; top: 22%; display: grid; gap: 8px; width: 50%; }
-.demo__lignes b { display: block; height: 8px; border-radius: 4px; background: rgba(16, 42, 67, 0.16); }
-.demo__lignes b:first-child { height: 14px; width: 80%; background: rgba(16, 42, 67, 0.4); }
-.demo__lignes b:last-child { width: 60%; }
-.demo__badge { display: inline-block; font-size: var(--t-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fleuve); }
 
 /* Forfaits */
 .forfaits { display: grid; gap: var(--s-3); }
@@ -115,5 +81,3 @@
 .contact__inner { position: relative; display: grid; justify-items: start; gap: var(--s-3); }
 .contact .shead { margin-bottom: 0; }
 .contact__lede { font-size: 1.125rem; max-width: 36rem; }
-.contact__soleil { position: absolute; right: -60px; bottom: calc(-1 * var(--s-12)); width: 280px; height: 140px; border-radius: 280px 280px 0 0; background: var(--aube); opacity: 0.85; }
-@media (max-width: 767px) { .contact__soleil { width: 180px; height: 90px; right: -40px; bottom: calc(-1 * var(--s-8)); } }

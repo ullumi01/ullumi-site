@@ -38,8 +38,8 @@ export const site = {
 
 /** Navigation principale : uniquement des ancres qui existent sur l'accueil. */
 export const nav = [
+  { href: '/#realisations', label: 'Démos' },
   { href: '/#services', label: 'Services' },
-  { href: '/#realisations', label: 'Réalisations' },
   { href: '/#forfaits', label: 'Forfaits' },
   { href: '/#apropos', label: 'À propos' },
   { href: '/#contact', label: 'Contact' },

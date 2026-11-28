@@ -1,0 +1,32 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { forfaits, maintenance, money } from '../../config/offre';
+---
+<section class="section jour forfaits-section" data-scene="Le jour · Forfaits" aria-labelledby="forfaits">
+  <div class="container">
+    <SectionHead id="forfaits" eyebrow="Forfaits" title="Des prix fixes, annoncés d’avance." lede="Prix en dollars canadiens, taxes en sus s’il y a lieu. Chaque projet commence par une soumission écrite." />
+    <div class="forfaits">
+      {forfaits.map((f) => (
+        <article class:list={['forfait reveal', { 'forfait--vedette': f.vedette }]} aria-labelledby={`f-${f.nom}`}>
+          {f.vedette && <p class="forfait__tag">Le plus complet</p>}
+          <h3 id={`f-${f.nom}`}>{f.nom}</h3>
+          <p class="forfait__prix"><span>{money(f.prix)}</span> <small>taxes en sus</small></p>
+          <p class="muted">{f.pour}</p>
+          <ul class="checks">{f.inclus.map((x) => <li>{x}</li>)}</ul>
+          <p class="forfait__delai"><strong>Délai :</strong> {f.delai}</p>
+        </article>
+      ))}
+    </div>
+    <div class="maint reveal">
+      <div>
+        <h3>Maintenance <span class="maint__prix">{money(maintenance.prixMensuel)} / mois</span></h3>
+        <p class="muted">Optionnelle, facturée {money(maintenance.prixAnnuel)} par année.</p>
+        <ul class="checks">{maintenance.inclus.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="maint__tiers">
+        <h3>Frais de plateforme et de domaine</h3>
+        <p>{maintenance.fraisTiers}</p>
+      </div>
+    </div>
+  </div>
+</section>

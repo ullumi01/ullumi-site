@@ -9,14 +9,14 @@ export default defineConfig({
   forbidOnly: !!process.env['CI'],
   reporter: process.env['CI'] ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:4321',
+    baseURL: 'http://localhost:4701',
     trace: 'off',
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: 'node tests/serveur.mjs',
-    url: 'http://localhost:4321',
+    url: 'http://localhost:4701',
     reuseExistingServer: !process.env['CI'],
   },
 });

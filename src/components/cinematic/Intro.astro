@@ -1,0 +1,17 @@
+---
+import GoldenLight from './GoldenLight.astro';
+import SceneLabel from './SceneLabel.astro';
+import { intro } from '../../config/scenes';
+---
+<section class="scene intro" data-scene={`${intro.numero} · ${intro.titre}`} aria-label="Introduction">
+  <div class="intro__centre" data-intro>
+    <GoldenLight variante="etincelle" />
+    <p class="intro__nom" aria-hidden="true">ULLUMI</p>
+    <p class="intro__phrase">{intro.phrase}</p>
+  </div>
+  <div class="intro__bas">
+    <SceneLabel numero={intro.numero} titre={intro.titre} />
+    <a class="intro__passer" href="#forfaits">Passer directement aux forfaits</a>
+  </div>
+  <span class="intro__defiler" aria-hidden="true"><span></span></span>
+</section>

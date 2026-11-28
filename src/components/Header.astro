@@ -5,7 +5,7 @@ const contact = primaryContact(site.contact);
 ---
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="header__brand" aria-label="ULLUMI, retour à l’accueil"><Logo width={132} /></a>
+    <a href="/" class="header__brand" aria-label="ULLUMI, retour à l’accueil"><Logo width={132} class="logo-jour" /><Logo width={132} variant="light" class="logo-nuit" /></a>
 
     <nav class="header__desktop" aria-label="Navigation principale">
       <ul class="header__nav">
@@ -64,4 +64,20 @@ const contact = primaryContact(site.contact);
     .header__desktop { display: flex; }
     .menu { display: none; }
   }
+
+  /* Accueil narratif : en-tête de nuit, qui passe au jour après l'aube (classe « jour » posée par le script). */
+  .header__brand :global(.logo-nuit) { display: none; }
+  :global(html.nuit:not(.jour)) .header { background: rgba(10, 27, 44, 0.86); border-bottom-color: rgba(250, 249, 246, 0.1); }
+  :global(html.nuit:not(.jour)) .header__brand :global(.logo-nuit) { display: block; }
+  :global(html.nuit:not(.jour)) .header__brand :global(.logo-jour) { display: none; }
+  :global(html.nuit:not(.jour)) .header__nav a { color: var(--aurore); }
+  :global(html.nuit:not(.jour)) .header__nav a:hover { color: var(--aube); }
+  :global(html.nuit:not(.jour)) .header :focus-visible { outline-color: var(--aube); }
+  :global(html.nuit:not(.jour)) .menu__toggle { border-color: var(--aurore); color: var(--aurore); }
+  :global(html.nuit:not(.jour)) .menu__bars,
+  :global(html.nuit:not(.jour)) .menu__bars::before,
+  :global(html.nuit:not(.jour)) .menu__bars::after { background: var(--aurore); }
+  :global(html.nuit:not(.jour)) .menu[open] .menu__bars { background: transparent; }
+  .header { transition: background-color 0.6s ease, border-color 0.6s ease; }
+  @media (prefers-reduced-motion: reduce) { .header { transition: none; } }
 </style>

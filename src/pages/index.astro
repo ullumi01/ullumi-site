@@ -1,116 +1,54 @@
 ---
+/**
+ * Accueil : un court métrage interactif, de la nuit vers le jour.
+ * Toute la page reste lisible sans JavaScript et sans animation ; les
+ * scripts (src/scripts/) ne font qu'ajouter le mouvement.
+ */
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import HeroHorizon from '../components/HeroHorizon.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { site, primaryContact } from '../config/site';
+import Intro from '../components/cinematic/Intro.astro';
+import Street from '../components/cinematic/Street.astro';
+import Storefront from '../components/cinematic/Storefront.astro';
+import Sunrise from '../components/cinematic/Sunrise.astro';
+import ScrollProgress from '../components/cinematic/ScrollProgress.astro';
+import Services from '../components/commercial/Services.astro';
+import DiagnosticPreview from '../components/commercial/DiagnosticPreview.astro';
+import Pricing from '../components/commercial/Pricing.astro';
+import Contact from '../components/commercial/Contact.astro';
+import { vitrines } from '../config/scenes';
+import { etapes, faq } from '../config/offre';
 import '../styles/home.css';
-import { valeurs, services, demos, forfaits, maintenance, etapes, faq, money } from '../config/offre';
-
-const contact = primaryContact(site.contact);
+import '../styles/cinematic.css';
 ---
-<Base>
+<Base cinematique>
   <Header />
-  <main id="contenu">
-    <!-- 1. Accueil -->
-    <section class="hero" aria-labelledby="hero-titre">
-      <div class="container hero__text">
-        <p class="eyebrow hero__label"><span class="mark" aria-hidden="true"></span>Studio web indépendant · Rive-Sud de Montréal</p>
-        <h1 id="hero-titre">Votre commerce en ligne, <span class="nowrap">dès aujourd’hui.</span></h1>
-        <p class="hero__lede">Je crée des sites web professionnels pour les entreprises de la Rive-Sud. Un site clair, moderne et bien configuré, pour que vous puissiez vous concentrer sur vos clients.</p>
-        <div class="hero__actions">
-          {contact && <a class="btn" href="#contact">Discutons de votre projet</a>}
-          <a class={contact ? 'btn btn--ghost' : 'btn'} href="#services">Découvrir mes services</a>
-        </div>
-        <p class="hero__meta">Forfaits à partir de {money(forfaits[0]!.prix)} · Longueuil, Brossard, Saint-Lambert, Boucherville</p>
-      </div>
-      <HeroHorizon />
-    </section>
+  <ScrollProgress />
+  <main id="contenu" class="recit">
+    <Intro />
+    <Street />
 
-    <!-- 2. Pourquoi ULLUMI -->
-    <section class="section" aria-labelledby="pourquoi">
-      <div class="container split">
-        <SectionHead id="pourquoi" eyebrow="Pourquoi ULLUMI" title="Un site simple à obtenir, simple à comprendre." lede="Vous avez un commerce à faire rouler. Mon travail, c’est de rendre la création de votre site claire du début à la fin." />
-        <ol class="valeurs" role="list">
-          {valeurs.map((v, i) => (
-            <li>
-              <span class="valeurs__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div><h3>{v.titre}</h3><p>{v.texte}</p></div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <!-- 3. Services -->
-    <section class="section section--brume" aria-labelledby="services">
+    <section class="scene-nuit vitrines-intro" aria-labelledby="realisations">
       <div class="container">
-        <SectionHead id="services" eyebrow="Services" title="Ce que je fais pour votre entreprise." />
-        <ul class="services" role="list">
-          {services.map((s) => <li><h3>{s.titre}</h3><p>{s.texte}</p></li>)}
-        </ul>
-        <p class="note">À venir : des outils d’automatisation et d’intelligence artificielle pour les petites entreprises. Ces services ne sont pas encore offerts.</p>
+        <h2 id="realisations" class="titre-editorial reveal">Trois commerces, trois vitrines à allumer.</h2>
+        <p class="reveal">Ces commerces sont <strong>fictifs</strong>. Ce sont des concepts qui me servent à montrer ce que je peux faire, pas des clients. Les démonstrations de sites seront présentées ici dès qu’elles seront prêtes.</p>
       </div>
     </section>
+    {vitrines.map((v, i) => <Storefront vitrine={v} inverse={i % 2 === 1} />)}
 
-    <!-- 4. Réalisations -->
-    <section class="section" aria-labelledby="realisations">
-      <div class="container">
-        <SectionHead id="realisations" eyebrow="Réalisations" title="Des démonstrations, en toute transparence." lede="ULLUMI démarre. Plutôt que d’inventer des clients, je prépare trois sites de démonstration pour des commerces fictifs, typiques de la Rive-Sud. Ils seront présentés ici dès qu’ils seront prêts." />
-        <ul class="demos" role="list">
-          {demos.map((d, i) => (
-            <li class="demo">
-              <div class={`demo__visuel demo__visuel--${i}`} aria-hidden="true">
-                <span class="demo__bar"><i></i><i></i><i></i></span>
-                <span class="demo__lignes"><b></b><b></b><b></b></span>
-              </div>
-              <p class="demo__badge">Projet fictif · en préparation</p>
-              <h3>{d.nom}</h3>
-              <p class="muted">{d.secteur}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <Services />
+    <DiagnosticPreview />
+    <Sunrise />
 
-    <!-- 5. Forfaits -->
-    <section class="section section--brume" aria-labelledby="forfaits">
-      <div class="container">
-        <SectionHead id="forfaits" eyebrow="Forfaits" title="Des prix fixes, annoncés d’avance." lede="Prix en dollars canadiens, taxes en sus s’il y a lieu. Chaque projet commence par une soumission écrite." />
-        <div class="forfaits">
-          {forfaits.map((f) => (
-            <article class:list={['forfait', { 'forfait--vedette': f.vedette }]} aria-labelledby={`f-${f.nom}`}>
-              {f.vedette && <p class="forfait__tag">Le plus complet</p>}
-              <h3 id={`f-${f.nom}`}>{f.nom}</h3>
-              <p class="forfait__prix"><span>{money(f.prix)}</span> <small>taxes en sus</small></p>
-              <p class="muted">{f.pour}</p>
-              <ul class="checks">{f.inclus.map((x) => <li>{x}</li>)}</ul>
-              <p class="forfait__delai"><strong>Délai :</strong> {f.delai}</p>
-            </article>
-          ))}
-        </div>
-        <div class="maint">
-          <div>
-            <h3>Maintenance <span class="maint__prix">{money(maintenance.prixMensuel)} / mois</span></h3>
-            <p class="muted">Optionnelle, facturée {money(maintenance.prixAnnuel)} par année.</p>
-            <ul class="checks">{maintenance.inclus.map((x) => <li>{x}</li>)}</ul>
-          </div>
-          <div class="maint__tiers">
-            <h3>Frais de plateforme et de domaine</h3>
-            <p>{maintenance.fraisTiers}</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <Pricing />
 
-    <!-- 6. Processus -->
-    <section class="section" aria-labelledby="processus">
+    <section class="section jour section--brume" aria-labelledby="processus">
       <div class="container">
         <SectionHead id="processus" eyebrow="Comment ça marche" title="Quatre étapes, du premier appel à la mise en ligne." />
         <ol class="etapes" role="list">
           {etapes.map((e, i) => (
-            <li class={`etape etape--${i + 1}`}>
+            <li class={`etape etape--${i + 1} reveal`}>
               <span class="etape__soleil" aria-hidden="true"><span></span></span>
               <p class="etape__n">Étape {i + 1}</p>
               <h3>{e.titre}</h3>
@@ -121,8 +59,7 @@ const contact = primaryContact(site.contact);
       </div>
     </section>
 
-    <!-- 7. À propos -->
-    <section class="section section--minuit" aria-labelledby="apropos">
+    <section class="section jour" aria-labelledby="apropos">
       <div class="container split">
         <SectionHead id="apropos" eyebrow="À propos" title="Je m’appelle Ali, et ULLUMI, c’est moi." />
         <div class="stack-lg apropos">
@@ -133,8 +70,7 @@ const contact = primaryContact(site.contact);
       </div>
     </section>
 
-    <!-- 8. FAQ -->
-    <section class="section" aria-labelledby="faq">
+    <section class="section jour section--brume" aria-labelledby="faq">
       <div class="container split">
         <SectionHead id="faq" eyebrow="Questions fréquentes" title="Ce qu’on me demande souvent." />
         <div class="faq">
@@ -148,21 +84,11 @@ const contact = primaryContact(site.contact);
       </div>
     </section>
 
-    <!-- 9. Contact -->
-    <section class="section section--brume contact" aria-labelledby="contact">
-      <div class="container contact__inner">
-        <span class="contact__soleil" aria-hidden="true"></span>
-        <SectionHead id="contact" eyebrow="Contact" title="Parlons de votre projet." />
-        {contact ? (
-          <>
-            <p class="contact__lede">Dites-moi en quelques mots ce que fait votre commerce et ce que vous attendez de votre site. Je vous réponds avec des questions simples, puis une soumission écrite.</p>
-            <a class="btn" href={contact.href}>{contact.label} · {contact.detail}</a>
-          </>
-        ) : (
-          <p class="contact__lede">Mes coordonnées seront publiées ici très bientôt. En attendant, vous pouvez parcourir <a href="#forfaits">les forfaits</a> et <a href="#faq">les questions fréquentes</a>.</p>
-        )}
-      </div>
-    </section>
+    <Contact />
   </main>
   <Footer />
 </Base>
+
+<script>
+  import '../scripts/cinematic';
+</script>

@@ -24,11 +24,32 @@ export const services = [
   { titre: 'Maintenance et accompagnement', texte: 'Petites modifications, vérifications régulières et réponses à vos questions, pour un site qui reste à jour.' },
 ] as const;
 
-/** Projets de démonstration : fictifs, clairement identifiés comme tels. */
+/**
+ * Projets de démonstration : fictifs, clairement identifiés comme tels.
+ * url : laisse vide tant que la démonstration n'est pas en ligne. Dès qu'elle
+ * existe (par exemple le site Framer publié, https://atelier-rive-sud.framer.website),
+ * mets son adresse complète en https : le bouton « Explorer la démonstration »
+ * apparaît dans la vitrine correspondante. Aucun autre changement n'est requis :
+ * c'est un simple lien, la CSP du site n'est pas touchée.
+ */
 export const demos = [
-  { nom: 'Atelier Rive-Sud', secteur: 'Rénovation résidentielle', },
-  { nom: 'Maison Barber', secteur: 'Salon de barbier', },
-  { nom: 'Atelier Mécanique 132', secteur: 'Garage automobile', },
+  { nom: 'Atelier Rive-Sud', secteur: 'Rénovation résidentielle', url: '' },
+  { nom: 'Maison Barber', secteur: 'Salon de barbier', url: '' },
+  { nom: 'Atelier Mécanique 132', secteur: 'Garage automobile', url: '' },
+] as const;
+
+/**
+ * Services envisagés pour plus tard. Ils ne s'affichent nulle part tant que
+ * « publie » est à false : passe-le à true seulement quand le service est
+ * réellement offert, puis ajoute-le aussi à la liste « services » ci-dessus.
+ */
+export const servicesFuturs = [
+  { titre: 'Design graphique', publie: false },
+  { titre: 'Identité visuelle', publie: false },
+  { titre: 'Impression de vêtements', publie: false },
+  { titre: 'Flyers et supports publicitaires', publie: false },
+  { titre: 'Automatisation', publie: false },
+  { titre: 'Intelligence artificielle', publie: false },
 ] as const;
 
 export const forfaits: Forfait[] = [

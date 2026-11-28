@@ -1,0 +1,43 @@
+---
+/**
+ * Aperçu du futur diagnostic numérique. Version 1 : présentation seulement.
+ * Aucun résultat affiché, aucune requête vers un site externe.
+ */
+import SceneLabel from '../cinematic/SceneLabel.astro';
+import { diagnostic } from '../../config/scenes';
+const verifications = [
+  { nom: 'HTTPS', detail: 'Le site est-il servi de façon chiffrée ?' },
+  { nom: 'En-têtes de sécurité', detail: 'Les protections de base du navigateur sont-elles activées ?' },
+  { nom: 'Performance', detail: 'La page s’affiche-t-elle rapidement ?' },
+  { nom: 'Compatibilité mobile', detail: 'Le site se lit-il bien sur un téléphone ?' },
+  { nom: 'Politique de confidentialité', detail: 'Une politique semble-t-elle publiée ?' },
+  { nom: 'Technologies de suivi', detail: 'Y a-t-il des indices d’outils de mesure ou de publicité ?' },
+];
+---
+<section class="scene scene-nuit diagnostic" id="diagnostic" data-scene={`${diagnostic.numero} · ${diagnostic.titre}`} aria-labelledby="diagnostic-titre">
+  <div class="container diagnostic__grille">
+    <div class="diagnostic__tete reveal">
+      <SceneLabel numero={diagnostic.numero} titre={diagnostic.titre} />
+      <h2 id="diagnostic-titre" class="titre-editorial">Un diagnostic numérique, bientôt.</h2>
+      <p>Je prépare un outil qui examinera quelques éléments techniques <strong>publics</strong> de votre site, puis vous les expliquera en mots simples.</p>
+      <p class="diagnostic__avertissement">Cet outil n’est pas encore disponible. Il ne certifiera jamais la conformité à la Loi 25 : il donnera des indices techniques, pas un avis juridique.</p>
+    </div>
+    <figure class="console reveal" aria-labelledby="console-legende">
+      <div class="console__barre" aria-hidden="true">
+        <span class="console__voyant"></span>
+        <span>ULLUMI · diagnostic</span>
+        <span class="console__etat">en préparation</span>
+      </div>
+      <ul class="console__liste" role="list">
+        {verifications.map((v, i) => (
+          <li>
+            <span class="console__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="console__nom">{v.nom}<span class="console__detail">{v.detail}</span></span>
+            <span class="console__statut">À venir</span>
+          </li>
+        ))}
+      </ul>
+      <figcaption id="console-legende" class="console__legende">Aperçu de l’interface. Aucune analyse n’est effectuée pour le moment.</figcaption>
+    </figure>
+  </div>
+</section>

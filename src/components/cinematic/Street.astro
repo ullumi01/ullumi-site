@@ -1,0 +1,22 @@
+---
+import SceneMedia from './SceneMedia.astro';
+import SceneLabel from './SceneLabel.astro';
+import { rue } from '../../config/scenes';
+import { forfaits, money } from '../../config/offre';
+import { site } from '../../config/site';
+---
+<section class="scene scene--longue rue" data-scene={`${rue.numero} · ${rue.titre}`} data-rue aria-labelledby="rue-titre">
+  <div class="scene__cadre">
+    <div class="rue__camera" data-rue-camera data-fuite={`${rue.fuite.x}% ${rue.fuite.y}%`}>
+      <SceneMedia image={rue.image} format="paysage" alt={rue.alt} video={rue.video} sizes="100vw" prioritaire class="media--plein" />
+    </div>
+    <span class="rue__brume" data-rue-brume aria-hidden="true"></span>
+    <span class="scene__voile" aria-hidden="true"></span>
+    <div class="container rue__texte">
+      <SceneLabel numero={rue.numero} titre={rue.titre} />
+      <h1 id="rue-titre" class="titre-cine" data-rue-ligne>{rue.titrePrincipal}</h1>
+      <p class="rue__sous" data-rue-ligne>{rue.sousTitre}</p>
+      <p class="rue__meta" data-rue-ligne>Studio web indépendant à {site.city} · Forfaits à partir de {money(forfaits[0]!.prix)}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,214 @@
+/*
+ * ULLUMI — récit cinématographique « De l'obscurité vers la lumière ».
+ * Trois états :
+ *   (aucune classe)  sans JavaScript : page statique, vitrines allumées.
+ *   html.js          JavaScript sans mouvement (réduire les animations) :
+ *                    les vitrines s'allument en fondu, rien ne bouge.
+ *   html.cine        mouvement autorisé : scènes longues synchronisées au défilement.
+ */
+:root {
+  --nuit-profonde: #081624;
+  --nuit-texte: #D7E1E8;
+  --nuit-discret: #AFC0CC;
+  --nuit-ligne: rgba(250, 249, 246, 0.14);
+  --entete: 68px;
+}
+
+html.nuit body { background: var(--minuit); }
+.recit { overflow-x: clip; }
+.jour { background: var(--aurore); color: var(--minuit); }
+.jour.section--brume { background: var(--brume); }
+.scene-nuit { background: var(--minuit); color: var(--aurore); }
+.scene-nuit p { color: var(--nuit-texte); }
+.scene-nuit a { color: var(--aube); }
+.scene-nuit :focus-visible, .scene :focus-visible { outline-color: var(--aube); }
+
+/* ——— Repères de scène ——— */
+.scene { position: relative; }
+.scene-label { display: flex; align-items: center; gap: 0.75rem; font-size: var(--t-label); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--aube); }
+.scene-label__n { font-variant-numeric: tabular-nums; }
+.scene-label__trait { width: 2.5rem; height: 1px; background: currentColor; opacity: 0.6; }
+
+.titre-cine { font-size: clamp(2.4rem, 0.9rem + 6.2vw, 5.75rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; max-width: 13ch; color: var(--aurore); }
+.titre-editorial { font-size: clamp(2rem, 1.1rem + 3.4vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; max-width: 18ch; }
+
+.btn--aube { background: var(--aube); border-color: var(--aube); color: var(--minuit); }
+.btn--aube:hover { background: #F7C985; border-color: #F7C985; color: var(--minuit); }
+
+/* ——— Médias ——— */
+.media { position: relative; }
+.media__img { display: block; width: 100%; height: auto; }
+.media--paire .media__on { position: absolute; inset: 0; height: 100%; }
+.media__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
+.media__video.lecture { opacity: 1; }
+.media--plein { position: absolute; inset: 0; }
+.media--plein .media__img { width: 100%; height: 100%; object-fit: cover; }
+html.js .media__on { opacity: 0; }
+html.js .allume .media__on { opacity: 1; }
+html.js:not(.cine) .media__on { transition: opacity 1.6s ease; }
+
+/* ——— Cadre des scènes longues (défilement synchronisé, sans détournement) ——— */
+.scene__cadre { position: relative; min-height: calc(100svh - var(--entete)); overflow: hidden; display: grid; }
+html.cine .scene--longue .scene__cadre { position: sticky; top: var(--entete); height: calc(100svh - var(--entete)); min-height: 0; }
+html.cine .rue { height: 240vh; }
+html.cine .vitrine { height: 190vh; }
+html.cine .aube { height: 200vh; }
+@media (min-width: 960px) {
+  html.cine .rue { height: 290vh; }
+  html.cine .vitrine { height: 230vh; }
+  html.cine .aube { height: 230vh; }
+}
+
+/* ——— Le point doré ——— */
+.point { position: relative; display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--aube); pointer-events: none; }
+.point__halo { position: absolute; inset: -16px; border-radius: 50%; background: radial-gradient(circle, rgba(244, 184, 96, 0.55), rgba(244, 184, 96, 0) 70%); }
+.point--etincelle { width: 18px; height: 18px; animation: etincelle 1s cubic-bezier(.2, .7, .2, 1) 0.1s both; }
+.point--etincelle .point__halo { inset: -40px; animation: pulsation 3.2s ease-in-out 1.1s infinite; }
+.point--appel { width: 8px; height: 8px; margin-right: 0.25rem; }
+.point--appel .point__halo { inset: -8px; animation: pulsation 2.6s ease-in-out infinite; }
+.point--vitrine { width: 0.32em; height: 0.32em; margin-right: 0.45em; vertical-align: 0.18em; transition: background-color 0.8s ease, box-shadow 0.8s ease; }
+.point--vitrine .point__halo { inset: -0.5em; transition: opacity 0.8s ease; }
+html.js .vitrine:not(.allume) .point--vitrine { background: #5C5140; }
+html.js .vitrine:not(.allume) .point--vitrine .point__halo { opacity: 0; }
+@keyframes etincelle { from { transform: scale(0); opacity: 0; } 60% { transform: scale(1.35); opacity: 1; } to { transform: scale(1); } }
+@keyframes pulsation { 0%, 100% { transform: scale(0.85); opacity: 0.75; } 50% { transform: scale(1.2); opacity: 1; } }
+
+/* ——— Fil de la narration ——— */
+.fil { display: none; }
+@media (min-width: 1100px) {
+  html.js .fil { position: fixed; z-index: 15; right: 22px; top: 50%; display: grid; justify-items: center; gap: 0.9rem; transform: translateY(-50%); pointer-events: none; color: var(--nuit-discret); transition: color 0.6s ease; }
+  html.jour .fil { color: var(--roche); }
+}
+.fil__piste { position: relative; display: block; width: 1px; height: 34vh; background: currentColor; opacity: 0.55; }
+.fil__point { position: absolute; left: -4px; top: 0; width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: var(--aube); box-shadow: 0 0 12px 2px rgba(244, 184, 96, 0.55); }
+.fil__scene { writing-mode: vertical-rl; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+
+/* ——— 01 · L'étincelle ——— */
+.intro { display: grid; place-items: center; min-height: calc(100svh - var(--entete)); padding: var(--s-8) 1rem var(--s-12); color: var(--aurore);
+  background: radial-gradient(ellipse 70% 55% at 50% 48%, #13304C 0%, var(--nuit-profonde) 62%, #050E18 100%); }
+.intro__centre { display: grid; justify-items: center; gap: var(--s-3); text-align: center; }
+.intro__nom { font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.4vw, 3.5rem); letter-spacing: 0.42em; padding-left: 0.42em; line-height: 1; color: var(--aurore); animation: devoile 1.2s cubic-bezier(.2, .7, .2, 1) 0.45s both; }
+.intro__phrase { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); font-weight: 500; color: var(--nuit-texte); animation: monte 0.9s ease-out 0.85s both; }
+.intro__bas { position: absolute; left: 0; right: 0; bottom: var(--s-3); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); padding-inline: max(1rem, env(safe-area-inset-left, 0px)); }
+@media (min-width: 720px) { .intro__bas { padding-inline: max(2rem, env(safe-area-inset-left, 0px)); } }
+.intro__passer { color: var(--aurore); font-weight: 600; font-size: 0.95rem; padding-block: 0.6rem; }
+.intro__passer:hover { color: var(--aube); }
+@media (max-width: 719px) { .intro__defiler { display: none; } }
+.intro__defiler { position: absolute; left: 50%; bottom: calc(var(--s-3) + 3.25rem); width: 1px; height: 48px; overflow: hidden; background: rgba(250, 249, 246, 0.18); }
+.intro__defiler span { position: absolute; left: 0; top: 0; width: 1px; height: 16px; background: var(--aube); animation: defile 2.2s ease-in-out 1.6s infinite; }
+@keyframes devoile { from { clip-path: inset(0 50% 0 50%); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes monte { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes defile { from { transform: translateY(-16px); } to { transform: translateY(48px); } }
+
+/* ——— 02 · La rue ——— */
+.rue .scene__cadre { background: #050E18; }
+.rue__camera { position: absolute; inset: 0; transform-origin: 51% 60%; }
+.rue .media__img, .rue .media__video { object-position: 51% 60%; }
+.rue__brume { position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+  background: radial-gradient(ellipse 45% 30% at 51% 60%, rgba(196, 214, 226, 0.22), rgba(196, 214, 226, 0) 70%); }
+.scene__voile { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 14, 24, 0.55) 0%, rgba(5, 14, 24, 0.05) 30%, rgba(5, 14, 24, 0.25) 55%, rgba(5, 14, 24, 0.9) 100%); }
+.rue__texte { position: relative; z-index: 2; align-self: end; display: grid; gap: var(--s-2); padding-bottom: clamp(2rem, 9vh, 5.5rem); padding-top: var(--s-8); }
+.rue h1 { text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5); }
+.rue__sous { font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.65rem); font-weight: 600; color: #EEF3F6; max-width: 30ch; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6); }
+.rue__meta { font-size: var(--t-small); font-weight: 600; color: var(--aube); }
+
+/* ——— Trois vitrines ——— */
+.vitrines-intro { padding-block: var(--s-12) var(--s-6); }
+.vitrines-intro .container { display: grid; gap: var(--s-3); }
+.vitrines-intro p { font-size: 1.125rem; max-width: 46rem; }
+.vitrine { background: var(--minuit); color: var(--aurore); }
+.vitrine__cadre { align-items: center; }
+.vitrine__lueur { position: absolute; inset: 0; pointer-events: none; opacity: 0.4;
+  background: radial-gradient(ellipse 50% 45% at 30% 55%, rgba(244, 184, 96, 0.22), rgba(244, 184, 96, 0) 70%); }
+.vitrine--inverse .vitrine__lueur { background: radial-gradient(ellipse 50% 45% at 70% 55%, rgba(244, 184, 96, 0.22), rgba(244, 184, 96, 0) 70%); }
+html.js .vitrine__lueur { opacity: 0; }
+html.js:not(.cine) .vitrine__lueur { transition: opacity 1.6s ease; }
+html.js:not(.cine) .vitrine.allume .vitrine__lueur { opacity: 0.4; }
+.vitrine__grille { position: relative; display: grid; gap: var(--s-3); align-items: center; justify-items: center; padding-block: var(--s-6); }
+.vitrine__media { width: min(100%, 26rem); border-radius: 6px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(250, 249, 246, 0.06); }
+.vitrine__texte { display: grid; gap: var(--s-2); justify-items: start; width: 100%; }
+.vitrine__phrase { font-size: clamp(1.6rem, 1rem + 2.6vw, 3.25rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; color: var(--aurore); max-width: 16ch; }
+.vitrine__demo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--nuit-texte); }
+.vitrine__badge { display: inline-block; padding: 0.2rem 0.6rem; border: 1px solid rgba(244, 184, 96, 0.6); border-radius: 999px; font-size: var(--t-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aube); }
+.vitrine__bientot { font-size: var(--t-small); color: var(--nuit-discret); }
+html.cine .vitrine__grille { padding-block: var(--s-3); gap: var(--s-2); }
+html.cine .vitrine__media { width: min(100%, 44svh); }
+@media (min-width: 960px) {
+  .vitrine__grille { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); justify-items: stretch; }
+  .vitrine__media { justify-self: center; }
+  .vitrine--inverse .vitrine__media { order: 2; }
+  html.cine .vitrine__grille { gap: var(--s-8); }
+  html.cine .vitrine__media { width: min(100%, calc((100svh - var(--entete) - 4rem) * 0.8)); }
+}
+
+/* ——— 06 · Le savoir-faire ——— */
+.savoir { padding-block: var(--s-12); }
+.savoir__tete { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+.savoir__liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--nuit-ligne); }
+.savoir__liste li { display: grid; gap: var(--s-1); padding-block: var(--s-4); border-bottom: 1px solid var(--nuit-ligne); }
+.savoir__n { font-weight: 800; color: var(--aube); font-variant-numeric: tabular-nums; }
+.savoir__liste h3 { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.25rem); letter-spacing: -0.02em; color: var(--aurore); }
+@media (min-width: 768px) {
+  .savoir__liste li { grid-template-columns: 4rem 5fr 6fr; gap: var(--s-4); align-items: baseline; }
+}
+.savoir__note { margin-top: var(--s-3); font-size: var(--t-small); color: var(--nuit-discret); }
+.savoir__facon { margin-top: var(--s-12); }
+.savoir__sous { font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--aube); margin-bottom: var(--s-4); }
+.facon { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+@media (min-width: 720px) { .facon { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .facon { grid-template-columns: repeat(3, 1fr); } }
+.facon li { padding-top: var(--s-2); border-top: 1px solid var(--nuit-ligne); }
+.facon h4 { margin: 0 0 0.4rem; font-size: 1.0625rem; color: var(--aurore); }
+.facon p { font-size: 0.975rem; }
+
+/* ——— 07 · Le diagnostic ——— */
+.diagnostic { padding-block: var(--s-8) var(--s-12); background: linear-gradient(180deg, var(--minuit), #0C2238); }
+.diagnostic__grille { display: grid; gap: var(--s-6); align-items: center; }
+.diagnostic__tete { display: grid; gap: var(--s-3); }
+.diagnostic__avertissement { font-size: var(--t-small); color: var(--nuit-discret) !important; padding-left: var(--s-2); border-left: 2px solid var(--aube); }
+@media (min-width: 1024px) { .diagnostic__grille { grid-template-columns: 5fr 6fr; gap: var(--s-8); } }
+.console { margin: 0; border: 1px solid rgba(244, 184, 96, 0.28); border-radius: 12px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(5, 14, 24, 0.75), rgba(5, 14, 24, 0.55)), repeating-linear-gradient(0deg, transparent 0 31px, rgba(250, 249, 246, 0.035) 31px 32px);
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.9); font-variant-numeric: tabular-nums; }
+.console__barre { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--nuit-ligne); font-size: var(--t-label); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nuit-texte); }
+.console__voyant { width: 8px; height: 8px; border-radius: 50%; background: var(--aube); animation: pulsation 2.4s ease-in-out infinite; }
+.console__etat { margin-left: auto; color: var(--aube); }
+.console__liste { list-style: none; margin: 0; padding: 0.4rem 0; }
+.console__liste li { display: grid; grid-template-columns: 2.25rem 1fr auto; gap: 0.75rem; align-items: center; padding: 0.8rem 1.1rem; border-bottom: 1px dashed rgba(250, 249, 246, 0.08); }
+.console__liste li:last-child { border-bottom: 0; }
+.console__n { font-size: var(--t-small); font-weight: 700; color: var(--nuit-discret); }
+.console__nom { display: grid; font-weight: 700; color: var(--aurore); }
+.console__detail { font-weight: 400; font-size: var(--t-small); color: var(--nuit-discret); }
+.console__statut { font-size: var(--t-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--aube); padding: 0.25rem 0.55rem; border: 1px dashed rgba(244, 184, 96, 0.55); border-radius: 6px; white-space: nowrap; }
+.console__legende { padding: 0.85rem 1.1rem; border-top: 1px solid var(--nuit-ligne); font-size: var(--t-small); color: var(--nuit-discret); }
+
+/* ——— 08 · L'aube ——— */
+.aube .scene__cadre { background: var(--aurore); }
+.aube .media__img, .aube .media__video { object-position: 50% 55%; }
+.aube__nuit { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #050E18, var(--minuit) 55%, #0C2238); opacity: 0; }
+.aube__media::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, rgba(250, 249, 246, 0), var(--aurore)); }
+.aube__horizon { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.aube__horizon .point { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+.aube__horizon .point__halo { inset: -60px; background: radial-gradient(circle, rgba(244, 184, 96, 0.45), rgba(244, 184, 96, 0) 70%); }
+.aube__clarte { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(250, 249, 246, 0.62) 0%, rgba(250, 249, 246, 0.35) 30%, rgba(250, 249, 246, 0) 52%); }
+.aube__texte { position: relative; z-index: 2; align-self: start; display: grid; gap: var(--s-2); justify-items: start; padding-top: clamp(2rem, 8vh, 5rem); }
+.aube .titre-cine { color: var(--minuit); max-width: 14ch; }
+.aube__signature { font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.65rem); font-weight: 700; color: var(--minuit); }
+.aube .scene-label { color: #7A4E0E; }
+.aube :focus-visible { outline-color: var(--minuit); }
+
+/* ——— Jour : contact final ——— */
+.contact { position: relative; }
+.contact__point { width: 22px; height: 22px; margin-bottom: var(--s-1); }
+.contact__point .point__halo { inset: -36px; animation: pulsation 3.2s ease-in-out infinite; }
+.contact__signature { margin-top: var(--s-2); font-weight: 700; font-size: 1.125rem; color: var(--fleuve); }
+
+/* ——— Apparition au défilement (seulement avec le mouvement) ——— */
+html.cine .reveal { opacity: 0; transform: translateY(28px); }
+
+/* ——— Mouvement réduit : rien ne bouge, tout reste lisible ——— */
+@media (prefers-reduced-motion: reduce) {
+  .point--etincelle, .point__halo, .intro__nom, .intro__phrase, .intro__defiler span, .console__voyant { animation: none !important; }
+  .intro__defiler { display: none; }
+}

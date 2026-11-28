@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const largeurs = [320, 390, 768, 1024, 1440];
+const largeurs = [320, 390, 768, 1024, 1440, 1920];
 const pages = ['/', '/confidentialite'];
 
 for (const chemin of pages) {
@@ -55,13 +55,33 @@ test('le menu mobile s’ouvre et se referme après un clic', async ({ page }) =
   await expect(page).toHaveURL(/#forfaits$/);
 });
 
-test('aucun script ni style en ligne (compatible avec la CSP)', async ({ page }) => {
+test('aucun script ni style en ligne (compatible avec la CSP)', async ({ browser }) => {
+  // On examine le HTML servi (sans JavaScript) : les styles que GSAP pose ensuite
+  // passent par le CSSOM, que la CSP « style-src 'self' » autorise.
+  const contexte = await browser.newContext({ javaScriptEnabled: false });
+  const page = await contexte.newPage();
+  for (const chemin of ['/', '/confidentialite']) {
+    await page.goto(chemin);
+    const enLigne = await page.evaluate(() => ({
+      scripts: [...document.scripts].filter((s) => !s.src && s.type !== 'application/ld+json').length,
+      styles: document.querySelectorAll('style, [style]').length,
+    }));
+    expect(enLigne, chemin).toEqual({ scripts: 0, styles: 0 });
+  }
+  await contexte.close();
+});
+
+test('aucune violation de la CSP pendant tout le parcours animé', async ({ page }) => {
+  const violations: string[] = [];
+  page.on('console', (m) => { if (/Content Security Policy|Refused to/i.test(m.text())) violations.push(m.text()); });
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const enLigne = await page.evaluate(() => ({
-    scripts: [...document.scripts].filter((s) => !s.src && s.type !== 'application/ld+json').length,
-    styles: document.querySelectorAll('style, [style]').length,
-  }));
-  expect(enLigne).toEqual({ scripts: 0, styles: 0 });
+  const hauteur = await page.evaluate(() => document.body.scrollHeight);
+  for (let y = 0; y < hauteur; y += 700) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(60);
+  }
+  expect(violations).toEqual([]);
 });
 
 test('les éléments SEO essentiels sont présents', async ({ page }) => {

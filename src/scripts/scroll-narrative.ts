@@ -1,0 +1,98 @@
+/**
+ * Narration au défilement : travelling dans la rue, lever du jour,
+ * apparitions des textes, fil de progression et passage nuit → jour.
+ * Aucun détournement du défilement : tout suit la barre de défilement native.
+ */
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ecranEtroit } from './motion-preferences';
+
+const html = document.documentElement;
+
+/** Passage nuit → jour de l'en-tête et du fil, après l'aube. Fonctionne aussi sans mouvement. */
+export function initAmbiance(): void {
+  const aube = document.querySelector<HTMLElement>('[data-aube]');
+  if (!aube) return;
+  ScrollTrigger.create({
+    trigger: aube,
+    start: 'top+=30% top',
+    onEnter: () => html.classList.add('jour'),
+    onLeaveBack: () => html.classList.remove('jour'),
+  });
+}
+
+/** Fil de progression : le point doré descend avec la lecture, la scène courante s'affiche. */
+export function initFil(): void {
+  const point = document.querySelector<HTMLElement>('[data-fil-point]');
+  const etiquette = document.querySelector<HTMLElement>('[data-fil-scene]');
+  const piste = point?.parentElement;
+  if (!point || !etiquette || !piste) return;
+  ScrollTrigger.create({
+    start: 0,
+    end: 'max',
+    onUpdate: (st) => { point.style.transform = `translateY(${(st.progress * piste.clientHeight).toFixed(1)}px)`; },
+  });
+  for (const scene of document.querySelectorAll<HTMLElement>('[data-scene]')) {
+    ScrollTrigger.create({
+      trigger: scene,
+      start: 'top center',
+      end: 'bottom center',
+      onToggle: (st) => { if (st.isActive) etiquette.textContent = scene.dataset['scene'] ?? ''; },
+    });
+  }
+}
+
+export function initRecit(): void {
+  const etroit = ecranEtroit();
+
+  // 01 · L'étincelle : en quittant l'intro, le point et le nom s'éloignent doucement.
+  const intro = document.querySelector<HTMLElement>('[data-intro]');
+  if (intro) {
+    gsap.to(intro, {
+      opacity: 0, y: -60, ease: 'none',
+      scrollTrigger: { trigger: intro.parentElement, start: 'top top', end: 'bottom 30%', scrub: true },
+    });
+  }
+
+  // 02 · La rue : travelling avant vers le point de fuite, puis les phrases apparaissent.
+  const rue = document.querySelector<HTMLElement>('[data-rue]');
+  const camera = rue?.querySelector<HTMLElement>('[data-rue-camera]');
+  if (rue && camera) {
+    camera.style.transformOrigin = camera.dataset['fuite'] ?? '51% 60%';
+    const lignes = rue.querySelectorAll<HTMLElement>('[data-rue-ligne]');
+    const brume = rue.querySelector<HTMLElement>('[data-rue-brume]');
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: rue, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
+    });
+    tl.fromTo(camera, { scale: 1.02 }, { scale: etroit ? 1.28 : 1.5, duration: 1 }, 0);
+    if (brume) tl.fromTo(brume, { opacity: 0.25 }, { opacity: 0.85, duration: 1 }, 0);
+    lignes.forEach((ligne, i) => {
+      tl.fromTo(ligne, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0.1 + i * 0.2);
+    });
+  }
+
+  // 08 · L'aube : la nuit se retire, le soleil (le point doré) se lève, puis les mots.
+  const aube = document.querySelector<HTMLElement>('[data-aube]');
+  if (aube) {
+    const nuit = aube.querySelector<HTMLElement>('[data-aube-nuit]');
+    const soleil = aube.querySelector<HTMLElement>('.aube__horizon');
+    const lignes = aube.querySelectorAll<HTMLElement>('[data-aube-ligne]');
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: aube, start: 'top bottom', end: 'bottom bottom', scrub: 0.8 },
+    });
+    if (nuit) tl.fromTo(nuit, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 0.2);
+    if (soleil) tl.fromTo(soleil, { y: 60, opacity: 0 }, { y: -10, opacity: 1, duration: 0.5, ease: 'power1.out' }, 0.25);
+    lignes.forEach((ligne, i) => {
+      tl.fromTo(ligne, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.52 + i * 0.08);
+    });
+  }
+
+  // Apparitions éditoriales (services, diagnostic, forfaits…).
+  ScrollTrigger.batch('.reveal', {
+    start: 'top 90%',
+    once: true,
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }),
+  });
+}

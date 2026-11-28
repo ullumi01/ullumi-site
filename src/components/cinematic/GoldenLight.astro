@@ -1,0 +1,11 @@
+---
+/**
+ * Le point doré : le personnage principal de l'expérience.
+ * Purement décoratif (aria-hidden), il ne capte jamais le pointeur.
+ * Variantes : etincelle (intro), vitrine (s'allume avec la vitrine),
+ * soleil (l'aube), appel (près d'un appel à l'action).
+ */
+interface Props { variante: 'etincelle' | 'vitrine' | 'soleil' | 'appel'; class?: string; }
+const { variante, class: className } = Astro.props;
+---
+<span class:list={['point', `point--${variante}`, className]} data-point={variante} aria-hidden="true"><span class="point__halo"></span></span>

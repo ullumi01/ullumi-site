@@ -1,0 +1,21 @@
+---
+import SectionHead from '../SectionHead.astro';
+import GoldenLight from '../cinematic/GoldenLight.astro';
+import { site, primaryContact } from '../../config/site';
+const contact = primaryContact(site.contact);
+---
+<section class="section jour contact" data-scene="Le jour · Contact" aria-labelledby="contact">
+  <div class="container contact__inner">
+    <GoldenLight variante="soleil" class="contact__point" />
+    <SectionHead id="contact" eyebrow="Contact" title="Parlons de votre projet." />
+    {contact ? (
+      <>
+        <p class="contact__lede">Dites-moi en quelques mots ce que fait votre commerce et ce que vous attendez de votre site. Je vous réponds avec des questions simples, puis une soumission écrite.</p>
+        <a class="btn" href={contact.href}><GoldenLight variante="appel" />{contact.label} · {contact.detail}</a>
+      </>
+    ) : (
+      <p class="contact__lede">Mes coordonnées seront publiées ici très bientôt. En attendant, vous pouvez parcourir <a href="#forfaits">les forfaits</a> et <a href="#faq">les questions fréquentes</a>.</p>
+    )}
+    <p class="contact__signature">{site.tagline}</p>
+  </div>
+</section>

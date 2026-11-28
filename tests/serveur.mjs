@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const racine = path.resolve('dist');
-const port = Number(process.env['PORT'] ?? 4321);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
+const port = Number(process.env['PORT'] ?? 4701);
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.webp': 'image/webp', '.avif': 'image/avif', '.mp4': 'video/mp4', '.json': 'application/json' };
 
 // Lecture simple de _headers : seules les règles « /* » sont appliquées ici.
 const entetes = {};
