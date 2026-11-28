@@ -264,5 +264,6 @@ test('Golden Light, mouvement réduit : lumière fixe, aucun agrandissement du p
   await expect(page.locator('[data-projecteur]')).not.toHaveClass(/projecteur--suivi/);
   expect(await page.locator('.projecteur__faisceau').getAttribute('style')).toBeNull();
   expect(await page.locator('[data-intro-lumiere]').evaluate((e) => getComputedStyle(e).transform)).toBe('none');
-  expect(await page.locator('.point--etincelle').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+  expect(await page.locator('.intro__logo .logo__point').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+  await expect(page.locator('.intro__halo')).toBeHidden();
 });

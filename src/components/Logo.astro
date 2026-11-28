@@ -1,20 +1,59 @@
 ---
 /**
- * Logo ULLUMI dessiné en tracés géométriques (aucune police requise).
- * Mêmes formes que les fichiers de public/brand/.
+ * Logo officiel ULLUMI « Lucarne II » (validé le 28 novembre 2026).
+ * Tracés repris tels quels des fichiers sources de public/brand/lucarne-ii/
+ * (règles : docs/MARQUE.md). Ne jamais modifier les formes, les proportions
+ * ni la couleur du point, ne jamais recomposer « ULLUMI » dans une police,
+ * aucun effet (ombre, contour, dégradé).
+ *
+ * version : horizontal (principal, 110 px min.), vertical (72 px min.),
+ *           symbole (16 px min.), logotype.
+ * ton     : clair = équerres Minuit sur fond clair ; sombre = équerres Aurore sur fond sombre.
+ * Zone de protection : un module (¼ de la hauteur du symbole) tout autour,
+ * à garantir par la mise en page qui accueille le logo.
  */
-interface Props { variant?: 'dark' | 'light' | 'mono'; width?: number; class?: string; }
-const { variant = 'dark', width = 150, class: className } = Astro.props;
-const ink = variant === 'light' ? '#FAF9F6' : '#102A43';
-const sun = variant === 'mono' ? ink : '#F4B860';
-const height = Math.round((width * 56) / 330);
+interface Props {
+  version?: 'horizontal' | 'vertical' | 'symbole' | 'logotype';
+  ton?: 'clair' | 'sombre';
+  /** Largeur affichée en pixels. */
+  width: number;
+  class?: string;
+  /** Logo décoratif : son nom est déjà donné ailleurs (masqué aux lecteurs d'écran). */
+  decoratif?: boolean;
+}
+const { version = 'horizontal', ton = 'clair', width, class: className, decoratif = false } = Astro.props;
+const encre = ton === 'sombre' ? '#FAF9F6' : '#102A43';
+
+const boites = { horizontal: [215.15, 52], vertical: [115.5, 85], symbole: [52, 52], logotype: [231, 40] } as const;
+const [vw, vh] = boites[version];
+const height = Math.round(((width * vh) / vw) * 100) / 100;
+const lettres = [
+  'M0 0H10V30H26V0H36V40H0Z',
+  'M45 0H55V30H78V0H88V30H116V40H45Z',
+  'M125 0H135V30H151V0H161V40H125Z',
+  'M170 0H181L191 16L201 0H212V40H202V17L191 34L180 17V40H170Z',
+  'M221 0H231V40H221Z',
+];
+const placement = {
+  horizontal: { symbole: 'translate(0 0)', mot: 'translate(65 13) scale(0.65)' },
+  vertical: { symbole: 'translate(31.75 0)', mot: 'translate(0 65) scale(0.5)' },
+  symbole: { symbole: 'translate(0 0)', mot: null },
+  logotype: { symbole: null, mot: 'translate(0 0)' },
+}[version];
 ---
-<svg class={className} viewBox="0 0 330 56" width={width} height={height} role="img" aria-label="ULLUMI" focusable="false">
-  <path d="M10 34A22 22 0 0 1 54 34Z" fill={sun} />
-  <path d="M2 38C12 33 22 43 32 38S52 33 62 38" fill="none" stroke={ink} stroke-width="4" stroke-linecap="round" />
-  <path d="M12 49C18 46 26 52 32 49S46 46 52 49" fill="none" stroke={ink} stroke-opacity=".5" stroke-width="3" stroke-linecap="round" />
-  <g transform="translate(92 8)" fill="none" stroke={ink} stroke-width="8" stroke-miterlimit="10">
-    <path d="M4 0V22A14 14 0 0 0 32 22V0" /><path d="M50 0V36H74" /><path d="M92 0V36H116" />
-    <path d="M134 0V22A14 14 0 0 0 162 22V0" /><path d="M180 40V6L196 26L212 6V40" /><path d="M230 0V40" />
-  </g>
+<svg class:list={['logo', `logo--${version}`, className]} viewBox={`0 0 ${vw} ${vh}`} width={width} height={height}
+  role={decoratif ? undefined : 'img'} aria-label={decoratif ? undefined : 'ULLUMI'}
+  aria-hidden={decoratif ? 'true' : undefined} focusable="false">
+  {placement.symbole && (
+    <g transform={placement.symbole} class="logo__symbole">
+      <path class="logo__equerre logo__equerre--bas" d="M0 14H13V39H38V52H0Z" fill={encre} />
+      <path class="logo__equerre logo__equerre--haut" d="M14 0H52V38H39V13H14Z" fill={encre} />
+      <circle class="logo__point" cx="26" cy="26" r="6.5" fill="#F4B860" />
+    </g>
+  )}
+  {placement.mot && (
+    <g transform={placement.mot} fill={encre} class="logo__mot">
+      {lettres.map((d) => <path d={d} />)}
+    </g>
+  )}
 </svg>

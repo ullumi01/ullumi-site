@@ -67,7 +67,8 @@ html { scroll-padding-top: 84px; }
 .section--minuit h2, .section--minuit h3 { color: var(--aurore); }
 .section--minuit p { color: #D7E1E8; }
 
-/* Repère d'horizon : demi-soleil posé sur une ligne (fil conducteur du site) */
-.mark { display: inline-block; position: relative; width: 22px; height: 11px; margin-right: 0.6rem; vertical-align: -1px; border-bottom: 2px solid currentColor; }
-.mark::before { content: ''; position: absolute; left: 4px; bottom: 0; width: 14px; height: 7px; background: var(--aube); border-radius: 14px 14px 0 0; }
+/* Repère de section : le point doré du récit, suivi d'un trait (remplace le demi-soleil de l'ancien logo). */
+.mark { display: inline-block; position: relative; width: 2.25rem; height: 7px; margin-right: 0.6rem; vertical-align: 1px; }
+.mark::before { content: ''; position: absolute; left: 0; top: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--aube); }
+.mark::after { content: ''; position: absolute; left: 13px; right: 0; top: 3px; height: 1px; background: currentColor; opacity: 0.6; }
 .section--minuit .eyebrow { color: var(--aube); }

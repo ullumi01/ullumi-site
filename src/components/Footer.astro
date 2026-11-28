@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__brand">
-      <Logo variant="light" width={150} />
+      <Logo version="vertical" ton="sombre" width={96} class="footer__logo" />
       <p class="footer__tag">{site.tagline}</p>
       <p>Studio web indépendant · {site.city} (Québec)</p>
     </div>
@@ -37,7 +37,9 @@ const year = new Date().getFullYear();
   .footer a:hover { color: var(--aube); }
   .footer :focus-visible { outline-color: var(--aube); }
   .footer__grid { display: grid; gap: var(--s-6); grid-template-columns: 1fr; }
-  .footer__brand { display: grid; gap: var(--s-2); align-content: start; }
+  .footer__brand { display: grid; gap: var(--s-2); align-content: start; justify-items: start; }
+  /* Zone de protection du logo vertical : un module (¼ du symbole ≈ 11 px) sous le logo, en plus de l'espacement. */
+  .footer__brand :global(.footer__logo) { margin-bottom: 12px; }
   .footer__tag { color: var(--aurore); font-weight: 600; font-size: 1.05rem; }
   .footer__title { font-size: var(--t-label); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--aube); margin-bottom: var(--s-2); }
   .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }

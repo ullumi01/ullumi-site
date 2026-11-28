@@ -6,14 +6,14 @@ import { site } from '../config/site';
 interface Props { title?: string; description?: string; noindex?: boolean; /** Accueil narratif : ambiance de nuit au départ et script d'initialisation du mouvement. */ cinematique?: boolean; }
 const { title = site.title, description = site.description, noindex = false, cinematique = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL('/brand/ullumi-partage.png', site.url).href;
+const ogImage = new URL('/brand/lucarne-ii/ullumi-partage.png', site.url).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: site.legalName,
   url: site.url,
-  logo: new URL('/brand/ullumi-icone-512.png', site.url).href,
+  logo: new URL('/brand/lucarne-ii/icone-app-512.png', site.url).href,
   image: ogImage,
   description: site.description,
   slogan: site.tagline,
@@ -48,7 +48,7 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ULLUMI, studio web indépendant à Longueuil : un soleil se lève sur le fleuve." />
+    <meta property="og:image:alt" content="Logo ULLUMI : un point doré entre deux équerres ouvertes, sur fond bleu nuit." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

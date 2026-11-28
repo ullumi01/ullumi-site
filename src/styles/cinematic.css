@@ -106,9 +106,24 @@ html.jour .projecteur { opacity: 0; }
 /* ——— 01 · L'étincelle ——— */
 .intro { display: grid; place-items: center; min-height: calc(100svh - var(--entete)); padding: var(--s-8) 1rem var(--s-12); color: var(--aurore);
   background: radial-gradient(ellipse 70% 55% at 50% 48%, #13304C 0%, var(--nuit-profonde) 62%, #050E18 100%); }
-.intro__centre { display: grid; justify-items: center; gap: var(--s-3); text-align: center; }
-.intro__nom { font-weight: 800; font-size: clamp(2rem, 1.2rem + 3.4vw, 3.5rem); letter-spacing: 0.42em; padding-left: 0.42em; line-height: 1; color: var(--aurore); animation: devoile 1.2s cubic-bezier(.2, .7, .2, 1) 0.45s both; }
-.intro__phrase { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); font-weight: 500; color: var(--nuit-texte); animation: monte 0.9s ease-out 0.85s both; }
+/* Espacement ≥ un module du logo (¼ de la hauteur du symbole, 27 px au plus) : zone de protection. */
+.intro__centre { display: grid; justify-items: center; gap: var(--s-4); text-align: center; }
+/* Logo vertical officiel, composé en trois temps autour du point doré.
+ * Seuls l'opacité et des transformations sont animées : l'état final est le fichier fourni. */
+.intro__lumiere { position: relative; }
+.intro__logo { display: block; width: clamp(168px, 120px + 10vw, 240px); height: auto; overflow: visible; }
+.intro__logo .logo__point { transform-box: fill-box; transform-origin: center; animation: etincelle 1s cubic-bezier(.2, .7, .2, 1) 0.1s both; }
+.intro__logo .logo__equerre--haut { animation: equerre-haut 0.9s cubic-bezier(.2, .7, .2, 1) 0.6s both; }
+.intro__logo .logo__equerre--bas { animation: equerre-bas 0.9s cubic-bezier(.2, .7, .2, 1) 0.6s both; }
+.intro__logo .logo__mot { animation: mot-revele 1s cubic-bezier(.2, .7, .2, 1) 1.05s both; }
+/* Halo du point (le personnage du récit) : il s'éteint dès que le logo est formé, le logo reste sans effet. */
+.intro__halo { position: absolute; left: 50%; top: 30.6%; width: 46%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(circle, rgba(244, 184, 96, 0.5), rgba(244, 184, 96, 0) 70%); animation: halo-intro 2.2s ease-out 0.1s both; }
+@keyframes equerre-haut { from { opacity: 0; transform: translate(6px, -6px); } to { opacity: 1; transform: none; } }
+@keyframes equerre-bas { from { opacity: 0; transform: translate(-6px, 6px); } to { opacity: 1; transform: none; } }
+@keyframes mot-revele { from { opacity: 0; } to { opacity: 1; } }
+@keyframes halo-intro { 0% { opacity: 0; } 25% { opacity: 1; } 55% { opacity: 1; } 100% { opacity: 0; } }
+.intro__phrase { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); font-weight: 500; color: var(--nuit-texte); animation: monte 0.9s ease-out 1.35s both; }
 .intro__bas { position: absolute; left: 0; right: 0; bottom: var(--s-3); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); padding-inline: max(1rem, env(safe-area-inset-left, 0px)); }
 @media (min-width: 720px) { .intro__bas { padding-inline: max(2rem, env(safe-area-inset-left, 0px)); } }
 .intro__passer { color: var(--aurore); font-weight: 600; font-size: 0.95rem; padding-block: 0.6rem; }
@@ -229,6 +244,6 @@ html.cine .reveal { opacity: 0; transform: translateY(28px); }
 
 /* ——— Mouvement réduit : rien ne bouge, tout reste lisible ——— */
 @media (prefers-reduced-motion: reduce) {
-  .point--etincelle, .point__halo, .intro__nom, .intro__phrase, .intro__defiler span, .console__voyant { animation: none !important; }
-  .intro__defiler { display: none; }
+  .point--etincelle, .point__halo, .intro__logo *, .intro__phrase, .intro__defiler span, .console__voyant { animation: none !important; }
+  .intro__defiler, .intro__halo { display: none; }
 }

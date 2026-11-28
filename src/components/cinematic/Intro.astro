@@ -1,12 +1,20 @@
 ---
-import GoldenLight from './GoldenLight.astro';
+/**
+ * 01 · L'étincelle. Le point doré apparaît seul, puis le logo officiel
+ * Lucarne II (version verticale, inversée) se compose autour de lui :
+ * les équerres, puis le logotype. L'état final est exactement le logo
+ * fourni, sans halo ni effet (règles de docs/MARQUE.md).
+ */
+import Logo from '../Logo.astro';
 import SceneLabel from './SceneLabel.astro';
 import { intro } from '../../config/scenes';
 ---
 <section class="scene intro" data-scene={`${intro.numero} · ${intro.titre}`} aria-label="Introduction">
   <div class="intro__centre" data-intro>
-    <span class="intro__lumiere" data-intro-lumiere><GoldenLight variante="etincelle" /></span>
-    <p class="intro__nom" aria-hidden="true">ULLUMI</p>
+    <span class="intro__lumiere" data-intro-lumiere>
+      <span class="intro__halo" aria-hidden="true"></span>
+      <Logo version="vertical" ton="sombre" width={200} class="intro__logo" decoratif />
+    </span>
     <p class="intro__phrase">{intro.phrase}</p>
   </div>
   <div class="intro__bas">

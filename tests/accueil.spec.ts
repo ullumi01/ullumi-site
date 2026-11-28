@@ -91,3 +91,29 @@ test('les éléments SEO essentiels sont présents', async ({ page }) => {
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ullumi.com/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CA');
 });
+
+test("identité Lucarne II : logos officiels, favicon, icônes et image de partage", async ({ page, request }) => {
+  const equerre = "M0 14H13V39H38V52H0Z";
+  for (const chemin of ["/", "/confidentialite"]) {
+    await page.goto(chemin);
+    // En-tête : logo horizontal (symbole + logotype), au-dessus de la taille minimale de 110 px.
+    const entete = page.locator(".header__brand svg.logo--horizontal:visible");
+    await expect(entete).toHaveCount(1);
+    expect(await entete.locator(`path[d="${equerre}"]`).count()).toBe(1);
+    expect(await entete.locator("circle").getAttribute("fill")).toBe("#F4B860");
+    expect((await entete.boundingBox())!.width).toBeGreaterThanOrEqual(110);
+    // Pied de page : version verticale inversée, au-dessus de 72 px.
+    const pied = page.locator("footer svg.logo--vertical");
+    expect((await pied.boundingBox())!.width).toBeGreaterThanOrEqual(72);
+  }
+  // Intro : le logo officiel, jamais « ULLUMI » recomposé en texte.
+  await page.goto("/");
+  await expect(page.locator(".intro svg.logo--vertical")).toHaveCount(1);
+  expect(await page.locator(".intro").evaluate((e) => /ULLUMI/.test(e.textContent ?? ""))).toBe(false);
+  // Fichiers dérivés.
+  expect(await (await request.get("/favicon.svg")).text()).toContain("M4 0H16V12H12V4H4Z");
+  for (const f of ["/apple-touch-icon.png", "/brand/lucarne-ii/icone-app-512.png", "/brand/lucarne-ii/ullumi-partage.png"]) {
+    expect((await request.get(f)).status(), f).toBe(200);
+  }
+  await expect(page.locator("meta[property=\"og:image\"]")).toHaveAttribute("content", /lucarne-ii\/ullumi-partage\.png$/);
+});
