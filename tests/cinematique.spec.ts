@@ -512,3 +512,17 @@ test('mobile : la rangée « Ma façon de travailler » garde la marge du conten
   await page.waitForTimeout(300);
   expect(await marge()).toBeGreaterThanOrEqual(15);
 });
+
+test('téléphone : la vidéo de la rue n’est téléchargée qu’au premier défilement', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const videos: string[] = [];
+  page.on('request', (r) => { if (r.url().endsWith('.mp4')) videos.push(r.url()); });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/cine-pret/);
+  await page.waitForTimeout(1500);
+  expect(videos).toEqual([]);
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => videos.some((u) => u.includes('vid-01-rue-mobile')), { timeout: 5000 }).toBe(true);
+  // L'affiche reste en place jusqu'à ce que la vidéo soit prête : jamais d'écran vide.
+  await expect(page.locator('.rue .media__img').first()).toBeVisible();
+});

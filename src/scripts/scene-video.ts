@@ -77,8 +77,15 @@ function initDefilement(v: HTMLVideoElement): void {
     onToggle: (st) => { active = st.isActive; relancer(); },
   });
 
+  // Une vidéo au défilement n'a rien à montrer tant que la page n'a pas bougé : l'affiche
+  // est exactement sa première image. On attend donc le premier défilement avant de la
+  // télécharger (la rue : ~1 Mo épargné à qui repart sans défiler, surtout au téléphone).
+  let visible = false;
+  let defile = window.scrollY > 0;
+  const tenter = () => { if (visible && defile) charger(); };
+  if (!defile) window.addEventListener('scroll', () => { defile = true; tenter(); }, { once: true, passive: true });
   const io = new IntersectionObserver((entrees) => {
-    if (entrees.some((e) => e.isIntersecting)) { charger(); io.disconnect(); }
+    if (entrees.some((e) => e.isIntersecting)) { visible = true; tenter(); io.disconnect(); }
   }, proche);
   io.observe(v);
 }

@@ -23,7 +23,7 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 | 01 Médias | Vitrines 16:9 plein écran OFF/ON, cadrage du garage, travelling 1080p, point culminant, optimisation | Vitrines plein cadre, OFF/ON alignés, poids maîtrisé | Fait et vérifié | voir journal |
 | 02 Moteur | Raccords, réversibilité, nettoyage des ScrollTriggers, resize | Aller-retour sans saut ni écran vide | Fait et vérifié | voir journal |
 | 03 Direction artistique | Compositions, typographie, espaces vides, sections commerciales | Aucun vide injustifié aux 8 résolutions | Fait et vérifié | voir journal |
-| 04 Mobile | Cadrages, durées, tactile, poids | 430, 390, 360 sans régression | À faire | |
+| 04 Mobile | Cadrages, durées, tactile, poids | 430, 390, 360 sans régression | Fait et vérifié | voir journal |
 | 05 Portfolio et conversion | Démos, CTA, coordonnées | Parcours Découvrir → Contacter | Bloqué partiellement : coordonnées réelles | |
 | 06 Qualité et sécurité | Tests, perf, a11y, SEO, CSP, secrets | Rapports documentés | À faire | |
 | 07 Final cut | Visionnage complet, avant/après | Film cohérent | À faire | |
@@ -86,6 +86,15 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 - Écrans signalés « quasi vides » à 1920×1080 : vérifiés à l'œil, ce sont des pages de texte sobres (savoir-faire, forfaits), pas des vides.
 - `scripts/capture-sections.mjs` capture désormais en mouvement réduit : la mise en page complète, sans apparitions en attente.
 
+## Sprint 04 — détail
+
+- Travail déplacé dans une copie séparée (`~/Projects/ullumi-site-v6`, branche locale `v6-sprints`) : Ali travaille lui-même dans le dossier principal. Fusion proposée à la fin de chaque sprint, jamais faite d'office.
+- Tests : port du serveur configurable (`PORT`, 4701 par défaut). Sans cela, deux copies côte à côte se testaient l'une l'autre. Aucune assertion changée.
+- **Poids au chargement sur téléphone : 2,2 Mo → 1,0 Mo.** La vidéo de la rue (1,2 Mo) partait dès l'ouverture, alors que l'affiche est exactement sa première image. Elle se télécharge maintenant au premier défilement. Test de régression.
+- Ré-encodage plus léger de la vidéo de la rue évalué : 15 à 25 % de gain seulement, au prix de la netteté. Non retenu.
+- `scripts/audit-mobile.mjs` (430, 390, 360) : 0 cible tactile sous 24 px ; parcours de 20 à 23 écrans ; 3,7 Mo pour le parcours complet (médias chargés à l'approche de chaque scène).
+- Cadrages téléphone vérifiés en Sprint 01 à 03 (vitrines, rue verticale, éveil en panoramique, rangée « Ma façon de travailler »).
+
 ## Blocages
 
 - Coordonnées professionnelles réelles (téléphone, courriel ou LinkedIn) : non fournies ; les boutons de contact restent masqués.
@@ -103,4 +112,6 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 | 02 | `eb22eb7` | Aube au défilement, reconstruction au changement de format, audit aller-retour |
 | 02-03 (autre agent) | `c2f6aec` | Ouverture plein écran, raccord ouverture → rue, plan vertical natif |
 | reprise | `12b3623` | Ancres de retour fiables, forfaits éditoriaux |
-| 03 | (ce commit) | Processus lisible, numérotation 00-10, rangée mobile, test de contraste |
+| 03 | `60c6e0c` | Processus lisible, numérotation 00-10, rangée mobile, test de contraste |
+| outillage | `95b1103` | Port des tests configurable |
+| 04 | (ce commit, branche v6-sprints) | Vidéo de la rue au premier défilement, audit mobile |
