@@ -369,3 +369,18 @@ html:not(.js) .contact__soleil { display: none; }
 .contact__offre li { padding: 0.4rem 0.8rem; border: 1px solid rgba(16, 42, 67, 0.25); border-radius: 999px; background: rgba(250, 249, 246, 0.85); font-size: var(--t-small); color: var(--minuit); }
 .contact__actions { display: flex; flex-wrap: wrap; gap: var(--s-1); }
 .contact .contact__signature { margin-top: var(--s-3); font-size: clamp(1.35rem, 1rem + 1.4vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; color: var(--minuit); }
+
+/* Point culminant : la rue de la scène 01, allumée. Même cadre que la rue. */
+.eveil .scene__cadre { background: #050E18; }
+.eveil__plan { position: absolute; inset: 0; transform-origin: 51% 60%; }
+.eveil__plan picture { display: contents; }
+.eveil__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 51% 60%; }
+html.js .eveil__on { opacity: 0; }
+html.js:not(.cine) .eveil__on { transition: opacity 2s ease; }
+html.js:not(.cine) .eveil.allume .eveil__on { opacity: 1; }
+.eveil__texte { position: relative; z-index: 2; align-self: end; display: grid; gap: var(--s-2); padding-bottom: clamp(2rem, 9vh, 5.5rem); }
+.eveil .titre-cine span { color: var(--aube); }
+.eveil__sous { font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.5rem); font-weight: 600; color: #EEF3F6; max-width: 32ch; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6); }
+html.cine .eveil { height: 170vh; }
+@media (min-width: 960px) { html.cine .eveil { height: 220vh; } }
+@media (max-width: 767px) { .eveil__img { object-position: 50% 60%; } }

@@ -7,7 +7,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { mouvementPermis, surReductionDemandee } from './motion-preferences';
 import { initAmbiance, initFil, initRecit } from './scroll-narrative';
-import { initVitrines } from './storefront-light';
+import { initEveil, initVitrines } from './storefront-light';
 import { arreterVideos, initVideos } from './scene-video';
 import { arreterProjecteur, initProjecteur } from './golden-light';
 import { initRaccords, initSoleils } from './raccords';
@@ -22,6 +22,7 @@ if (html.classList.contains('js')) {
   initAmbiance();
   initFil();
   initVitrines(mouvement);
+  initEveil(mouvement);
   initProjecteur(mouvement);
   initSoleils();
   if (mouvement) {
@@ -33,7 +34,7 @@ if (html.classList.contains('js')) {
   surReductionDemandee(() => {
     ScrollTrigger.getAll().forEach((t) => t.kill());
     gsap.set(
-      '[data-intro], [data-rue-camera], [data-rue-brume], [data-rue-ligne], [data-aube-nuit], .aube__horizon, [data-aube-ligne], [data-allumage], [data-lueur], [data-vitrine-phrase], [data-vitrine-profondeur], [data-intro-lumiere], .vitrine .media__img, [data-contact-voile], [data-soleil] .point__halo, [data-signature-point], .signature .logo__point, .reveal',
+      '[data-intro], [data-rue-camera], [data-rue-brume], [data-rue-ligne], [data-aube-nuit], .aube__horizon, [data-aube-ligne], [data-allumage], [data-lueur], [data-vitrine-phrase], [data-vitrine-profondeur], [data-intro-lumiere], .vitrine .media__img, [data-contact-voile], [data-soleil] .point__halo, [data-signature-point], .signature .logo__point, [data-eveil-on], [data-eveil-plan], [data-eveil-ligne], .reveal',
       { clearProps: 'all' },
     );
     document.querySelectorAll('[data-vitrine]').forEach((v) => v.classList.add('allume'));

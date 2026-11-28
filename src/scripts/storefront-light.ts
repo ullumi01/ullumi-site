@@ -71,3 +71,31 @@ export function initVitrines(mouvement: boolean): void {
     }
   }
 }
+
+/**
+ * Point culminant : la rue de la scène 01 s'allume d'un bout à l'autre.
+ * Même plan que l'ouverture (même point de fuite) : la caméra revient
+ * légèrement en avant, puis les deux phrases.
+ */
+export function initEveil(mouvement: boolean): void {
+  const scene = document.querySelector<HTMLElement>('[data-eveil]');
+  const on = scene?.querySelector<HTMLElement>('[data-eveil-on]');
+  const plan = scene?.querySelector<HTMLElement>('[data-eveil-plan]');
+  if (!scene || !on || !plan) return;
+  ScrollTrigger.create({
+    trigger: scene,
+    start: mouvement ? 'top+=25% top' : 'top 55%',
+    onEnter: () => scene.classList.add('allume'),
+    onLeaveBack: () => scene.classList.remove('allume'),
+  });
+  if (!mouvement) return;
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
+  });
+  tl.fromTo(plan, { scale: 1.02 }, { scale: ecranEtroit() ? 1.08 : 1.14, duration: 1 }, 0);
+  tl.fromTo(on, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, 0.08);
+  scene.querySelectorAll<HTMLElement>('[data-eveil-ligne]').forEach((ligne, i) => {
+    tl.fromTo(ligne, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0.5 + i * 0.14);
+  });
+}

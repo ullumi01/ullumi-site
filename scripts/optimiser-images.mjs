@@ -14,14 +14,23 @@ const sortie = path.resolve('public/media/images');
 const largeurs = { paysage: [640, 1024], portrait: [480, 800] };
 const MAX = 1920;
 /** Images à décliner en portrait pour les téléphones : centre horizontal de la bande, en fraction. */
-const recadrages = { 'rue-01': 0.51, 'rue-02-matin': 0.495 };
+const recadrages = { 'rue-01': 0.51, 'rue-01-allumee': 0.51, 'rue-02-matin': 0.495 };
+/**
+ * Images qui doivent se superposer exactement à une autre (fondu OFF → ON) :
+ * ramenées aux dimensions de leur référence avant toute déclinaison.
+ */
+const superpositions = { 'rue-01-allumee': 'rue-01.png' };
 const noms = process.argv.slice(2);
 
 fs.mkdirSync(sortie, { recursive: true });
 for (const fichier of fs.readdirSync(source).filter((f) => f.endsWith('.png')).sort()) {
   const nom = path.basename(fichier, '.png');
   if (noms.length && !noms.includes(nom)) continue;
-  const img = sharp(path.join(source, fichier));
+  let img = sharp(path.join(source, fichier));
+  if (nom in superpositions) {
+    const ref = await sharp(path.join(source, superpositions[nom])).metadata();
+    img = sharp(await img.resize(ref.width, ref.height, { fit: 'fill' }).png().toBuffer());
+  }
   const { width = 0, height = 0 } = await img.metadata();
   const liste = width > height ? largeurs.paysage : largeurs.portrait;
   await img.clone().resize({ width: Math.min(width, MAX), withoutEnlargement: true }).webp({ quality: 78, effort: 6 }).toFile(path.join(sortie, `${nom}.webp`));

@@ -12,6 +12,7 @@ import Intro from '../components/cinematic/Intro.astro';
 import Street from '../components/cinematic/Street.astro';
 import Storefront from '../components/cinematic/Storefront.astro';
 import Sunrise from '../components/cinematic/Sunrise.astro';
+import Eveil from '../components/cinematic/Eveil.astro';
 import ScrollProgress from '../components/cinematic/ScrollProgress.astro';
 import GoldenSpotlight from '../components/cinematic/GoldenSpotlight.astro';
 import Services from '../components/commercial/Services.astro';
@@ -40,6 +41,8 @@ import '../styles/cinematic.css';
       </div>
     </section>
     {vitrines.map((v, i) => <Storefront vitrine={v} inverse={i % 2 === 1} />)}
+    {/* Point culminant : la rue de la scène 01, enfin allumée. */}
+    <Eveil />
 
     {/* 05 · Le savoir-faire : celui qui accompagne le commerçant. */}
     <Services />
