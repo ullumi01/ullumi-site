@@ -206,7 +206,7 @@ html.cine .vitrine__media { width: min(100%, 44svh); }
 /* ——— 08 · L'aube ——— */
 .aube .scene__cadre { background: var(--aurore); }
 .aube .media__img, .aube .media__video { object-position: 50% 55%; }
-.aube__nuit { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #050E18, var(--minuit) 55%, #0C2238); opacity: 0; }
+.aube__nuit { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #0C2238, #050E18 30%, var(--minuit) 65%, #0C2238); opacity: 0; }
 .aube__media::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, rgba(250, 249, 246, 0), var(--aurore)); }
 .aube__horizon { position: absolute; left: 50%; top: 50%; pointer-events: none; }
 .aube__horizon .point { width: 16px; height: 16px; margin: -8px 0 0 -8px; }

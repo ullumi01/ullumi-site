@@ -22,6 +22,8 @@ test('les huit images de scène sont servies et les paires OFF/ON se superposent
     const imgs = page.locator(`#${id} .media__img`);
     await expect(imgs).toHaveCount(2);
     await imgs.first().scrollIntoViewIfNeeded();
+    // Images en chargement différé : on attend qu'elles soient décodées avant de comparer.
+    await expect.poll(() => imgs.evaluateAll((els) => els.every((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
     const [off, on] = await imgs.evaluateAll((els) => els.map((e) => {
       const i = e as HTMLImageElement; const r = i.getBoundingClientRect();
       return { x: r.x, y: r.y, w: r.width, h: r.height, nw: i.naturalWidth, nh: i.naturalHeight };
