@@ -13,11 +13,24 @@ const profils = [
 ];
 const navigateur = await chromium.launch(process.env['PW_CHROMIUM_PATH'] ? { executablePath: process.env['PW_CHROMIUM_PATH'] } : {});
 for (const profil of profils) {
+  console.log(`${profil.nom} : démarrage de la mesure`);
   const page = await navigateur.newPage({ viewport: profil.viewport });
+  page.setDefaultTimeout(10000);
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Network.enable');
-  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 170, downloadThroughput: (9 * 1024 * 1024) / 8, uploadThroughput: (1.5 * 1024 * 1024) / 8 });
-  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const appliquerProfil = async (methode, parametres) => {
+    const resultat = cdp.send(methode, parametres);
+    await Promise.race([
+      resultat,
+      new Promise((_, reject) => setTimeout(() => reject(new Error(`${methode} timed out`)), 5000)),
+    ]);
+  };
+  try {
+    await appliquerProfil('Network.emulateNetworkConditions', { offline: false, latency: 170, downloadThroughput: (9 * 1024 * 1024) / 8, uploadThroughput: (1.5 * 1024 * 1024) / 8 });
+    await appliquerProfil('Emulation.setCPUThrottlingRate', { rate: 4 });
+  } catch (error) {
+    console.warn(`${profil.nom} : profil réseau/CPU non appliqué (${error.message}), mesure non ralentie`);
+  }
   await page.addInitScript(() => {
     window.__mesures = { lcp: 0, cls: 0, lcpElement: '' };
     new PerformanceObserver((l) => { for (const e of l.getEntries()) { window.__mesures.lcp = e.startTime; window.__mesures.lcpElement = e.element?.className || e.element?.tagName || ''; } }).observe({ type: 'largest-contentful-paint', buffered: true });
@@ -25,6 +38,7 @@ for (const profil of profils) {
   });
   await page.goto(base + '/', { waitUntil: 'load' });
   await page.waitForTimeout(2500);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
   // Un parcours complet pour mesurer aussi les décalages pendant le défilement.
   const hauteur = await page.evaluate(() => document.body.scrollHeight);
   for (let y = 0; y < hauteur; y += 600) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(80); }
