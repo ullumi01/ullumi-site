@@ -1,0 +1,41 @@
+---
+/** Planificateur d'entretien : calcul local, intervalles fictifs, rien n'est envoyé. */
+import Gabarit from '../../../demos/garage/Gabarit.astro';
+import { base, intervalles } from '../../../demos/garage/contenu';
+---
+<Gabarit page="entretien" title="Planificateur d’entretien automobile · Atelier Mécanique 132 (démo)"
+  description="Démonstration ULLUMI : un planificateur d’entretien qui estime vos prochaines interventions selon votre kilométrage (intervalles fictifs).">
+  <section class="am-section" aria-labelledby="am-titre">
+    <div class="am-cadre am-planif">
+      <header class="am-entete">
+        <p class="am-etiquette">Planificateur</p>
+        <h1 id="am-titre" class="am-titre-1 am-titre-1--sombre">Votre prochain <span>entretien</span></h1>
+        <p class="am-chapeau am-chapeau--sombre">Entrez votre kilométrage : le tableau se met à jour. Intervalles fictifs et indicatifs ; le carnet de votre fabricant fait foi.</p>
+      </header>
+      <form class="am-planif__form" data-am-planif data-intervalles={JSON.stringify(intervalles)}>
+        <div class="am-champ">
+          <label for="am-km">Kilométrage actuel</label>
+          <input id="am-km" name="km" type="number" inputmode="numeric" min="0" max="500000" step="500" value="62000" />
+        </div>
+        <div class="am-champ">
+          <label for="am-annee">Kilomètres par année</label>
+          <select id="am-annee" name="annee">
+            <option value="10000">Environ 10 000 km</option>
+            <option value="20000" selected>Environ 20 000 km</option>
+            <option value="30000">Environ 30 000 km</option>
+          </select>
+        </div>
+      </form>
+      <ol class="am-jauges" data-am-jauges role="list" aria-live="polite">
+        {intervalles.map((it) => (
+          <li class="am-jauge" data-id={it.id}>
+            <span class="am-jauge__nom">{it.nom}</span>
+            <span class="am-jauge__barre" aria-hidden="true"><span class="am-jauge__niveau"></span></span>
+            <span class="am-jauge__texte am-mono">Tous les {it.km.toLocaleString('fr-CA')} km</span>
+          </li>
+        ))}
+      </ol>
+      <a class="am-bouton" href={`${base}/rendez-vous/`}>Prendre rendez-vous</a>
+    </div>
+  </section>
+</Gabarit>

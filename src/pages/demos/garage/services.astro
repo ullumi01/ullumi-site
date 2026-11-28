@@ -1,0 +1,31 @@
+---
+import Gabarit from '../../../demos/garage/Gabarit.astro';
+import { base, services } from '../../../demos/garage/contenu';
+---
+<Gabarit page="services" title="Services : freins, vidange, pneus, diagnostic · Atelier Mécanique 132 (démo)"
+  description="Démonstration ULLUMI : les services d’un garage automobile fictif à Longueuil, avec durées et prix de départ fictifs.">
+  <section class="am-section" aria-labelledby="am-titre">
+    <div class="am-cadre">
+      <header class="am-entete">
+        <p class="am-etiquette">Services</p>
+        <h1 id="am-titre" class="am-titre-1 am-titre-1--sombre">Tarifs <span>d’atelier</span></h1>
+        <p class="am-chapeau am-chapeau--sombre">Prix de départ fictifs, taxes et pièces en sus selon le véhicule. Démonstration.</p>
+      </header>
+      <table class="am-tableau">
+        <caption class="am-cache">Services, durées et prix de départ (fictifs)</caption>
+        <thead><tr><th scope="col">Code</th><th scope="col">Service</th><th scope="col">Durée</th><th scope="col">À partir de</th><th scope="col"><span class="am-cache">Action</span></th></tr></thead>
+        <tbody>
+          {services.map((s) => (
+            <tr id={s.id}>
+              <td class="am-mono">{s.code}</td>
+              <th scope="row"><span class="am-tableau__nom">{s.nom}</span><span class="am-tableau__detail">{s.detail}</span></th>
+              <td class="am-mono">{s.duree}</td>
+              <td class="am-mono am-prix">{s.prix} $</td>
+              <td><a class="am-lien" href={`${base}/rendez-vous/?service=${s.id}`}>Réserver<span class="am-cache"> : {s.nom}</span></a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Gabarit>

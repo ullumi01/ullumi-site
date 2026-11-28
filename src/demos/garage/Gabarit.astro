@@ -1,0 +1,63 @@
+---
+/**
+ * Gabarit de la démo « Atelier Mécanique 132 » (garage, fictif).
+ * Direction industrielle : Archivo étroit en capitales, asphalte, acier,
+ * orange de signalisation, chiffres à chasse fixe, numéros de baie.
+ */
+import '@fontsource-variable/archivo/wdth.css';
+import './garage.css';
+import Demo from '../../layouts/Demo.astro';
+import { base, garage, navigation } from './contenu';
+
+interface Props { title: string; description: string; page: string; }
+const { title, description, page } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: `${garage.nom} (entreprise fictive, démonstration ULLUMI)`,
+  description: 'Démonstration : garage automobile fictif créé par ULLUMI.',
+  address: { '@type': 'PostalAddress', addressLocality: garage.ville, addressRegion: 'QC', addressCountry: 'CA' },
+  openingHours: ['Mo-Fr 07:30-18:00', 'Sa 08:00-13:00'],
+};
+const actif = (href: string) => (href === `${base}/` ? page === 'atelier' : href.includes(`/${page}/`));
+---
+<Demo title={title} description={description} entreprise={garage.nom} themeColor="#16181A" jsonLd={jsonLd} bodyClass="am">
+  <header class="am-tete">
+    <div class="am-cadre am-tete__inner">
+      <a class="am-marque" href={`${base}/`} aria-label={`${garage.nom}, accueil`}>
+        <span class="am-marque__plaque" aria-hidden="true">132</span>
+        <span class="am-marque__nom">Atelier<br />Mécanique</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="am-nav">
+          {navigation.map((l, i) => (
+            <li><a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}><span class="am-nav__n" aria-hidden="true">0{i + 1}</span>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <slot />
+  </main>
+
+  <footer class="am-pied">
+    <div class="am-cadre am-pied__grille">
+      <div>
+        <p class="am-pied__nom">{garage.nom}</p>
+        <p>Garage automobile · {garage.ville} (adresse fictive)</p>
+        <p class="am-mono">Tél. (fictif) {garage.telephone}</p>
+      </div>
+      <div>
+        <h2 class="am-pied__titre">Heures</h2>
+        <dl class="am-heures">{garage.heures.map((h) => <><dt>{h.jours}</dt><dd class="am-mono">{h.heures}</dd></>)}</dl>
+      </div>
+      <p class="am-pied__fictif">Garage fictif, créé pour une démonstration : coordonnées, prix et intervalles fictifs. Site conçu par <a href="/">ULLUMI</a>, studio web à Longueuil.</p>
+    </div>
+  </footer>
+</Demo>
+
+<script>
+  import './garage';
+</script>

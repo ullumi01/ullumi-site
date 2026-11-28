@@ -5,6 +5,7 @@ const wcag = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 const pages = [
   '/demos/renovation/', '/demos/renovation/services/', '/demos/renovation/projets/', '/demos/renovation/soumission/',
   '/demos/barbier/', '/demos/barbier/tarifs/', '/demos/barbier/galerie/', '/demos/barbier/reservation/',
+  '/demos/garage/', '/demos/garage/services/', '/demos/garage/entretien/', '/demos/garage/rendez-vous/',
 ];
 
 for (const chemin of pages) {
@@ -128,5 +129,35 @@ test('démo barbier : galerie au clavier et réservation simulée sans aucun env
   await confirmer.click();
   await expect(page.locator('[data-mb-confirmation]')).toBeVisible();
   await expect(page.locator('[data-mb-confirmation]')).toContainText('Aucune donnée n’a été envoyée');
+  expect(envois).toEqual([]);
+});
+
+test('démo garage : la vitrine mène à la démonstration', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#garage [data-demo-lien="garage"]')).toHaveAttribute('href', '/demos/garage/');
+});
+
+test('démo garage : planificateur et rendez-vous simulés sans aucun envoi', async ({ page }) => {
+  const envois: string[] = [];
+  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith('http://localhost:4701/')) envois.push(`${r.method()} ${r.url()}`); });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/demos/garage/entretien/');
+  const huile = page.locator('[data-id="huile"] .am-jauge__texte');
+  await expect(huile).toContainText('Dans');
+  const avant = await huile.textContent();
+  await page.locator('#am-km').fill('63500');
+  await expect(huile).not.toHaveText(avant ?? '');
+
+  await page.goto('/demos/garage/rendez-vous/?service=freins');
+  await expect(page.locator('input[name="service"][value="freins"]')).toBeChecked();
+  const envoyer = page.locator('[data-am-envoyer]');
+  await envoyer.click();
+  await expect(page.locator('[data-am-erreur]')).toContainText('marque');
+  await page.locator('#am-marque').fill('Exemple');
+  await expect(page.locator('[data-am-bon="vehicule"]')).toHaveText('Exemple');
+  await expect(page.locator('[data-am-bon="travaux"]')).toContainText('Freins');
+  await envoyer.click();
+  await expect(page.locator('[data-am-statut]')).toBeVisible();
+  await expect(page.locator('[data-am-numero]')).toContainText('SIM-');
   expect(envois).toEqual([]);
 });

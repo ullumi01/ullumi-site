@@ -1,0 +1,48 @@
+---
+import Gabarit from '../../../demos/garage/Gabarit.astro';
+import { base, services, engagements } from '../../../demos/garage/contenu';
+---
+<Gabarit page="atelier" title="Garage et mécanique automobile à Longueuil · Atelier Mécanique 132 (démo)"
+  description="Démonstration ULLUMI : Atelier Mécanique 132, garage fictif à Longueuil. Freins, vidanges, pneus, diagnostic et rendez-vous en ligne simulé.">
+  <section class="am-une" aria-labelledby="am-titre">
+    <img class="am-une__fond" src="/media/images/vit-03-on-800.webp" srcset="/media/images/vit-03-on-480.webp 480w, /media/images/vit-03-on-800.webp 800w, /media/images/vit-03-on.webp 1122w"
+      sizes="100vw" width="1122" height="1402" alt="" fetchpriority="high" />
+    <div class="am-cadre am-une__inner">
+      <p class="am-etiquette">Baie 01 · Ouvert du lundi au samedi</p>
+      <h1 id="am-titre" class="am-titre-1">Réparé correctement.<br /><span>Expliqué clairement.</span></h1>
+      <p class="am-chapeau">Mécanique générale pour les autos et camions légers à Longueuil. Un prix avant de commencer, un bon de travail que vous comprenez.</p>
+      <div class="am-actions">
+        <a class="am-bouton" href={`${base}/rendez-vous/`}>Prendre rendez-vous</a>
+        <a class="am-bouton am-bouton--contour" href={`${base}/entretien/`}>Planifier mon entretien</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="am-section" aria-labelledby="am-services">
+    <div class="am-cadre">
+      <header class="am-entete"><p class="am-etiquette">Services</p><h2 id="am-services" class="am-titre-2">Ce qui passe sur nos ponts</h2></header>
+      <ul class="am-grille-services" role="list">
+        {services.map((s) => (
+          <li class="am-apparait">
+            <a href={`${base}/services/#${s.id}`}>
+              <span class="am-code am-mono">{s.code}</span>
+              <h3>{s.nom}</h3>
+              <span class="am-mono am-duree">{s.duree}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="am-section am-section--acier" aria-labelledby="am-engagements">
+    <div class="am-cadre am-engagements">
+      <h2 id="am-engagements" class="am-titre-2">Trois règles<br />d’atelier</h2>
+      <ol class="am-regles" role="list">
+        {engagements.map((e, i) => (
+          <li class="am-apparait"><span class="am-mono">R-0{i + 1}</span><div><h3>{e.titre}</h3><p>{e.texte}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Gabarit>

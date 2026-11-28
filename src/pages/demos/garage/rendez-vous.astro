@@ -1,0 +1,70 @@
+---
+/** Rendez-vous SIMULÉ : un bon de travail se remplit en direct, rien n'est envoyé. */
+import Gabarit from '../../../demos/garage/Gabarit.astro';
+import { services } from '../../../demos/garage/contenu';
+---
+<Gabarit page="rendez-vous" title="Prendre rendez-vous au garage · Atelier Mécanique 132 (démo)"
+  description="Démonstration ULLUMI : prise de rendez-vous simulée pour un garage automobile fictif à Longueuil.">
+  <section class="am-section" aria-labelledby="am-titre">
+    <div class="am-cadre">
+      <header class="am-entete">
+        <p class="am-etiquette">Rendez-vous</p>
+        <h1 id="am-titre" class="am-titre-1 am-titre-1--sombre">Réserver <span>une baie</span></h1>
+        <p class="am-chapeau am-chapeau--sombre">Le bon de travail se remplit pendant que vous répondez. Démonstration : rien n’est envoyé.</p>
+      </header>
+      <div class="am-rdv">
+        <form class="am-rdv__form" data-am-rdv novalidate>
+          <fieldset>
+            <legend><span class="am-mono">01</span> Votre véhicule</legend>
+            <div class="am-rdv__ligne">
+              <div class="am-champ"><label for="am-marque">Marque</label><input id="am-marque" name="marque" type="text" autocomplete="off" required /></div>
+              <div class="am-champ"><label for="am-modele">Modèle</label><input id="am-modele" name="modele" type="text" autocomplete="off" /></div>
+              <div class="am-champ"><label for="am-an">Année</label><input id="am-an" name="annee" type="number" inputmode="numeric" min="1990" max="2027" /></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="am-mono">02</span> Les travaux</legend>
+            <div class="am-rdv__cases">
+              {services.map((s) => (
+                <label class="am-case"><input type="checkbox" name="service" value={s.id} data-nom={s.nom} /> <span class="am-mono">{s.code}</span> {s.nom}</label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="am-mono">03</span> Le moment</legend>
+            <div class="am-rdv__ligne">
+              <div class="am-champ">
+                <label for="am-jour">Jour</label>
+                <select id="am-jour" name="jour" data-am-jours><option value="">Activez JavaScript</option></select>
+              </div>
+              <div class="am-champ">
+                <label for="am-heure">Heure de dépôt</label>
+                <select id="am-heure" name="heure">
+                  <option>7 h 30</option><option>8 h 30</option><option>10 h 00</option><option>13 h 00</option><option>15 h 00</option>
+                </select>
+              </div>
+            </div>
+            <div class="am-rdv__options" role="radiogroup" aria-label="Pendant les travaux">
+              <label class="am-case"><input type="radio" name="attente" value="sur place" checked /> J’attends sur place</label>
+              <label class="am-case"><input type="radio" name="attente" value="laisse la voiture" /> Je laisse la voiture</label>
+            </div>
+          </fieldset>
+          <p class="am-erreur" data-am-erreur role="alert"></p>
+          <button class="am-bouton" type="button" data-am-envoyer disabled>Confirmer (simulation)</button>
+        </form>
+
+        <aside class="am-bon" aria-labelledby="am-bon-titre" aria-live="polite">
+          <p class="am-bon__entete"><span id="am-bon-titre">Bon de travail</span><span class="am-mono" data-am-numero>N° —</span></p>
+          <dl class="am-bon__lignes">
+            <dt>Véhicule</dt><dd data-am-bon="vehicule">—</dd>
+            <dt>Travaux</dt><dd data-am-bon="travaux">—</dd>
+            <dt>Dépôt</dt><dd data-am-bon="moment">—</dd>
+            <dt>Pendant</dt><dd data-am-bon="attente">—</dd>
+          </dl>
+          <p class="am-bon__pied">Simulation : aucune donnée n’est enregistrée ni transmise.</p>
+          <p class="am-bon__statut" data-am-statut hidden tabindex="-1">Rendez-vous simulé confirmé. Aucune donnée n’a été envoyée.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Gabarit>
