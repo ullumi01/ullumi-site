@@ -325,3 +325,47 @@ html.js:not(.cine) .vitrine.allume .media__apercu { opacity: 1; }
 .contact__soleil .point__halo { inset: -40px; background: radial-gradient(circle, rgba(244, 184, 96, 0.6), rgba(244, 184, 96, 0) 70%); }
 html:not(.js) .contact__soleil { display: none; }
 .contact__intertitre { font-size: var(--t-small); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7A4E0E; }
+
+/* ——— Final Cut : 06 · La solution, à l’heure bleue ———
+ * Avant l’aube, la nuit pâlit (Minuit → Fleuve). Tout reste lisible sans animation. */
+.heure-bleue { background: linear-gradient(180deg, #102A43 0%, #13385A 100%); color: var(--aurore); }
+.heure-bleue + .heure-bleue { background: linear-gradient(180deg, #13385A 0%, #164E63 100%); }
+.heure-bleue h2, .heure-bleue h3 { color: var(--aurore); }
+.heure-bleue p, .heure-bleue .muted, .heure-bleue .shead__lede { color: #D3DEE6; }
+.heure-bleue .eyebrow, .heure-bleue .scene-label, .scene-nuit .eyebrow { color: var(--aube); }
+.heure-bleue a { color: var(--aube); }
+.heure-bleue :focus-visible { outline-color: var(--aube); }
+.heure-bleue .shead h2 { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3rem); line-height: 1.06; letter-spacing: -0.03em; font-weight: 800; }
+.heure-bleue .forfait, .heure-bleue .maint { background: rgba(250, 249, 246, 0.04); border-color: rgba(250, 249, 246, 0.18); border-radius: 6px; }
+.heure-bleue .forfait--vedette { border: 2px solid var(--aube); box-shadow: none; }
+.heure-bleue .forfait__tag { background: var(--aube); color: var(--minuit); }
+.heure-bleue .forfait__prix small { color: #C9D6DF; }
+.heure-bleue .checks li::before { border-color: var(--aube); }
+.heure-bleue .maint__prix { color: var(--aube); }
+.heure-bleue .forfait__delai, .heure-bleue .maint__tiers { border-color: rgba(250, 249, 246, 0.18); }
+.heure-bleue .etape__soleil { border-bottom-color: var(--aurore); }
+.heure-bleue .etape__n { color: var(--aube); }
+.heure-bleue .faq { border-top-color: var(--aurore); }
+.heure-bleue .faq details { border-bottom-color: rgba(250, 249, 246, 0.16); }
+.heure-bleue .faq summary::after { border-color: var(--aube); }
+.heure-bleue.diagnostic { background: linear-gradient(180deg, #13385A 0%, #154660 100%); }
+.heure-bleue .diagnostic__tete p { color: #D3DEE6; }
+.heure-bleue .diagnostic__avertissement { color: #C9D6DF !important; }
+.apropos-nuit .apropos p { color: var(--nuit-texte); }
+
+/* 01 · La question, puis la réponse, puis l’offre : trois temps du travelling. */
+.rue__question { font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.5rem); font-weight: 600; color: #EEF3F6; max-width: 26ch; margin-bottom: var(--s-2); text-shadow: 0 1px 18px rgba(0, 0, 0, 0.7); }
+.rue__offre { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin-top: var(--s-1); padding-top: var(--s-2); border-top: 1px solid rgba(250, 249, 246, 0.2); font-size: var(--t-small); color: #E2E9EE; max-width: none; }
+.rue__offre strong { color: var(--aurore); }
+.rue__offre a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--aube); }
+/* Écrans peu hauts : le h1 se resserre pour que la scène tienne dans le cadre. */
+@media (max-height: 720px) {
+  .rue .titre-cine { font-size: clamp(2rem, 1rem + 4vw, 3.5rem); }
+  .rue__texte { gap: var(--s-1); padding-bottom: var(--s-3); }
+}
+
+/* 08 · Le dernier plan : l’offre en une ligne, un geste, le message final. */
+.contact__offre { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.contact__offre li { padding: 0.4rem 0.8rem; border: 1px solid rgba(16, 42, 67, 0.25); border-radius: 999px; background: rgba(250, 249, 246, 0.85); font-size: var(--t-small); color: var(--minuit); }
+.contact__actions { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.contact .contact__signature { margin-top: var(--s-3); font-size: clamp(1.35rem, 1rem + 1.4vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; color: var(--minuit); }

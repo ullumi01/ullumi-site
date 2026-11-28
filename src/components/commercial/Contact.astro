@@ -8,10 +8,11 @@
 import SectionHead from '../SectionHead.astro';
 import GoldenLight from '../cinematic/GoldenLight.astro';
 import { site, primaryContact } from '../../config/site';
+import { forfaits, maintenance, money } from '../../config/offre';
 const contact = primaryContact(site.contact);
 const img = (l: number | '') => `/media/images/rue-02-matin${l ? `-${l}` : ''}.webp`;
 ---
-<section class="section jour contact" data-scene="Matin · Un nouveau départ" aria-labelledby="contact">
+<section class="section jour contact" data-scene="08 · Un nouveau départ" aria-labelledby="contact">
   {/* Raccord de lumière 07 → 08 : la scène s'ouvre sur le soleil de l'aube (voile aux
       couleurs du fleuve), qui se resserre sur le soleil au bout de la même rue. */}
   <div class="contact__matin" data-contact-matin data-soleil-cadre aria-hidden="true">
@@ -26,13 +27,22 @@ const img = (l: number | '') => `/media/images/rue-02-matin${l ? `-${l}` : ''}.w
   <div class="container contact__inner">
     <p class="contact__intertitre">Le lendemain matin, la même rue.</p>
     <SectionHead id="contact" eyebrow="Contact" title="Parlons de votre projet." />
+    {/* Le dernier plan : l'offre en une ligne, puis un seul geste. */}
+    <ul class="contact__offre" role="list" aria-label="L’offre en bref">
+      {forfaits.map((f) => <li><strong>{f.nom}</strong> {money(f.prix)}</li>)}
+      <li><strong>Maintenance</strong> {money(maintenance.prixMensuel)} / mois</li>
+      <li>Prix fixes, soumission écrite</li>
+    </ul>
     {contact ? (
       <>
         <p class="contact__lede">Dites-moi en quelques mots ce que fait votre commerce et ce que vous attendez de votre site. Je vous réponds avec des questions simples, puis une soumission écrite.</p>
         <a class="btn" href={contact.href}><GoldenLight variante="appel" />{contact.label} · {contact.detail}</a>
       </>
     ) : (
-      <p class="contact__lede">Mes coordonnées seront publiées ici très bientôt. En attendant, vous pouvez parcourir <a href="#forfaits">les forfaits</a> et <a href="#faq">les questions fréquentes</a>.</p>
+      <>
+        <p class="contact__lede">Mes coordonnées seront publiées ici très bientôt. En attendant, comparez les forfaits ou lisez les questions fréquentes.</p>
+        <p class="contact__actions"><a class="btn" href="#forfaits">Revoir les forfaits</a> <a class="btn btn--ghost" href="#faq">Questions fréquentes</a></p>
+      </>
     )}
     <p class="contact__signature">{site.tagline}</p>
   </div>

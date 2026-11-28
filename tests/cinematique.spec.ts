@@ -106,7 +106,10 @@ test('l’aube fait passer l’en-tête au jour', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
   await page.goto('/');
   await expect(page.locator('html')).not.toHaveClass(/jour/);
+  // Nouveau montage : les forfaits sont avant l’aube (nuit), la rue au matin après (jour).
   await page.locator('#forfaits').scrollIntoViewIfNeeded();
+  await expect(page.locator('html')).not.toHaveClass(/jour/);
+  await page.locator('#contact').scrollIntoViewIfNeeded();
   await expect(page.locator('html')).toHaveClass(/jour/);
 });
 
@@ -303,4 +306,15 @@ test("raccords en mouvement réduit : logo de signature complet, aucun point ani
   await page.locator("#renovation").scrollIntoViewIfNeeded();
   await expect(page.locator("#renovation")).toHaveClass(/allume/);
   await expect.poll(() => page.locator("#renovation [data-apercu]").evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBeGreaterThan(0.95);
+});
+
+test("montage : la solution avant l’aube, puis l’aube enchaîne directement sur la rue au matin", async ({ page }) => {
+  await page.goto("/");
+  const ordre = await page.evaluate(() => [...document.querySelectorAll("main > *")].map((e) => e.id || e.querySelector("[id]")?.id || e.className));
+  const i = (id: string) => ordre.findIndex((x) => x.includes(id));
+  expect(i("forfaits")).toBeLessThan(i("aube"));
+  expect(i("faq")).toBeLessThan(i("aube"));
+  expect(await page.evaluate(() => document.querySelector("#aube")!.nextElementSibling!.classList.contains("contact"))).toBe(true);
+  await expect(page.getByText("Votre commerce existe. Mais est‑il vraiment visible ?")).toHaveCount(1);
+  await expect(page.locator(".rue__offre a[href=\"#forfaits\"]")).toHaveCount(1);
 });

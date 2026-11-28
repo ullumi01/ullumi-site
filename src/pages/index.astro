@@ -19,7 +19,7 @@ import DiagnosticPreview from '../components/commercial/DiagnosticPreview.astro'
 import Pricing from '../components/commercial/Pricing.astro';
 import Contact from '../components/commercial/Contact.astro';
 import { vitrines } from '../config/scenes';
-import { etapes, faq, forfaits, money } from '../config/offre';
+import { etapes, faq } from '../config/offre';
 import '../styles/home.css';
 import '../styles/cinematic.css';
 ---
@@ -28,35 +28,35 @@ import '../styles/cinematic.css';
   <ScrollProgress />
   <GoldenSpotlight />
   <main id="contenu" class="recit">
+    {/* Acte I : la mise en place. Une rue qui dort, un problème. */}
     <Intro />
     <Street />
 
-    {/* L'essentiel de l'offre, dès la sortie de la rue, pour les commerçants pressés. */}
-    <aside class="scene-nuit offre-bande" aria-label="L’offre en bref">
-      <div class="container offre-bande__inner">
-        <p><strong>À partir de {money(forfaits[0]!.prix)}</strong> <span>Prix fixe, taxes en sus</span></p>
-        <p><strong>En ligne en {forfaits[0]!.delai.split(" après")[0]}</strong> <span>Après réception de vos textes et photos</span></p>
-        <p><strong>Soumission écrite</strong> <span>Avant de commencer</span></p>
-        <a class="offre-bande__lien" href="#forfaits">Voir les forfaits</a>
-      </div>
-    </aside>
-
+    {/* Acte II : la montée. Trois vitrines s’allument, chacune révèle son site. */}
     <section class="scene-nuit vitrines-intro" aria-labelledby="realisations">
       <div class="container">
         <h2 id="realisations" class="titre-editorial reveal">Trois commerces, trois vitrines à allumer.</h2>
-        <p class="reveal">Ces commerces sont <strong>fictifs</strong>. Ce sont des concepts qui me servent à montrer ce que je peux faire, pas des clients. Les démonstrations de sites seront présentées ici dès qu’elles seront prêtes.</p>
+        <p class="reveal">Ces commerces sont <strong>fictifs</strong>. Ce sont des concepts qui me servent à montrer ce que je peux faire, pas des clients. Chacun a son site de démonstration.</p>
       </div>
     </section>
     {vitrines.map((v, i) => <Storefront vitrine={v} inverse={i % 2 === 1} />)}
 
+    {/* 05 · Le savoir-faire : celui qui accompagne le commerçant. */}
     <Services />
-    <Sunrise />
+    <section class="scene-nuit section apropos-nuit" aria-labelledby="apropos">
+      <div class="container split">
+        <SectionHead id="apropos" eyebrow="À propos" title="Je m’appelle Ali, et ULLUMI, c’est moi." />
+        <div class="stack-lg apropos">
+          <p>J’habite Longueuil. J’ai fondé ULLUMI pour aider les petites entreprises d’ici à avoir un site dont elles sont fières, sans jargon et sans surprise sur la facture.</p>
+          <p>Je viens du monde de l’informatique et de la cybersécurité. J’en garde une façon de travailler : de la rigueur, des choses bien configurées et des explications claires. Je ne vends pas de services de cybersécurité; je fais des sites web, avec soin.</p>
+          <p>Quand vous travaillez avec ULLUMI, c’est à moi que vous parlez, du premier appel jusqu’après la mise en ligne.</p>
+        </div>
+      </div>
+    </section>
 
+    {/* 06 · La solution, à l’heure bleue : tout est lisible sans animation obligatoire. */}
     <Pricing />
-    {/* Le diagnostic est à venir : il passe après les prix, en format court. */}
-    <DiagnosticPreview />
-
-    <section class="section jour section--brume" aria-labelledby="processus">
+    <section class="section heure-bleue" aria-labelledby="processus">
       <div class="container">
         <SectionHead id="processus" eyebrow="Comment ça marche" title="Quatre étapes, du premier appel à la mise en ligne." />
         <ol class="etapes" role="list">
@@ -71,19 +71,8 @@ import '../styles/cinematic.css';
         </ol>
       </div>
     </section>
-
-    <section class="section jour" aria-labelledby="apropos">
-      <div class="container split">
-        <SectionHead id="apropos" eyebrow="À propos" title="Je m’appelle Ali, et ULLUMI, c’est moi." />
-        <div class="stack-lg apropos">
-          <p>J’habite Longueuil. J’ai fondé ULLUMI pour aider les petites entreprises d’ici à avoir un site dont elles sont fières, sans jargon et sans surprise sur la facture.</p>
-          <p>Je viens du monde de l’informatique et de la cybersécurité. J’en garde une façon de travailler : de la rigueur, des choses bien configurées et des explications claires. Je ne vends pas de services de cybersécurité; je fais des sites web, avec soin.</p>
-          <p>Quand vous travaillez avec ULLUMI, c’est à moi que vous parlez, du premier appel jusqu’après la mise en ligne.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section jour section--brume" aria-labelledby="faq">
+    <DiagnosticPreview />
+    <section class="section heure-bleue" aria-labelledby="faq">
       <div class="container split">
         <SectionHead id="faq" eyebrow="Questions fréquentes" title="Ce qu’on me demande souvent." />
         <div class="faq">
@@ -97,6 +86,8 @@ import '../styles/cinematic.css';
       </div>
     </section>
 
+    {/* Acte III : la résolution. L’aube, puis la même rue au matin, sans interruption. */}
+    <Sunrise />
     <Contact />
   </main>
   <Footer signature />

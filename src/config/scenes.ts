@@ -16,19 +16,21 @@ export const formats: Record<Format, { w: number; h: number; tailles: number[] }
 };
 
 export const intro = {
-  numero: '01',
+  numero: '00',
   titre: 'L’étincelle',
   phrase: 'Tout commence par une lumière.',
 };
 
 export const rue = {
-  numero: '02',
-  titre: 'La rue',
+  numero: '01',
+  titre: 'La ville endormie',
   image: 'rue-01',
   video: 'vid-01-rue',
   alt: 'Une rue commerçante la nuit, sous la pluie : les réverbères sont allumés, mais toutes les vitrines sont éteintes.',
   /** Point de fuite de l'image, en % : le travelling avance vers ce point. */
   fuite: { x: 51, y: 60 },
+  /** Le problème du commerçant, posé en premier dans le travelling. */
+  question: 'Votre commerce existe. Mais est‑il vraiment visible ?',
   titrePrincipal: 'Votre commerce mérite d’être vu.',
   /** Seconde ligne du h1, plus discrète : le lieu, pour le référencement local. */
   lieu: 'Sites web à Longueuil et sur la Rive-Sud',
@@ -52,7 +54,7 @@ export interface Vitrine {
 export const vitrines: Vitrine[] = [
   {
     id: 'renovation',
-    numero: '03',
+    numero: '02',
     titre: 'La rénovation',
     image: 'vit-01',
     video: 'vid-02-renovation',
@@ -63,7 +65,7 @@ export const vitrines: Vitrine[] = [
   },
   {
     id: 'barbier',
-    numero: '04',
+    numero: '03',
     titre: 'Le barbier',
     image: 'vit-02',
     video: 'vid-03-barbier',
@@ -74,7 +76,7 @@ export const vitrines: Vitrine[] = [
   },
   {
     id: 'garage',
-    numero: '05',
+    numero: '04',
     titre: 'Le garage',
     image: 'vit-03',
     video: 'vid-04-garage',
@@ -85,8 +87,8 @@ export const vitrines: Vitrine[] = [
   },
 ];
 
-export const savoirFaire = { numero: '06', titre: 'Le savoir-faire' };
-export const diagnostic = { numero: '08', titre: 'Le diagnostic' };
+export const savoirFaire = { numero: '05', titre: 'Le savoir-faire' };
+export const diagnostic = { numero: '06', titre: 'Le diagnostic' };
 
 export const aube = {
   numero: '07',
