@@ -1,6 +1,7 @@
 ---
 import SceneMedia from './SceneMedia.astro';
 import SceneLabel from './SceneLabel.astro';
+import GoldenLight from './GoldenLight.astro';
 import { rue } from '../../config/scenes';
 import { site } from '../../config/site';
 ---
@@ -8,6 +9,9 @@ import { site } from '../../config/site';
   <div class="scene__cadre">
     <div class="rue__camera" data-rue-camera data-fuite={`${rue.fuite.x}% ${rue.fuite.y}%`}>
       <SceneMedia image={rue.image} format="paysage" alt={rue.alt} video={rue.video} defilement sizes="100vw" prioritaire class="media--plein" />
+      {/* Le Point de fuite (principe de mouvement, jamais un logo) : le point doré
+          de l'intro se pose au fond de la rue, et la caméra avance vers lui. */}
+      <span class="rue__fuite" data-rue-fuite aria-hidden="true"><GoldenLight variante="soleil" /></span>
     </div>
     <span class="rue__brume" data-rue-brume aria-hidden="true"></span>
     <span class="scene__voile" aria-hidden="true"></span>

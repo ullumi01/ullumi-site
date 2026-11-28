@@ -86,6 +86,16 @@ export function initRecit(): void {
     });
     tl.fromTo(camera, { scale: 1.02 }, { scale: etroit ? 1.28 : 1.5, duration: 1 }, 0);
     if (brume) tl.fromTo(brume, { opacity: 0.25 }, { opacity: 0.85, duration: 1 }, 0);
+    // Point de fuite : le point doré se pose au fond de la rue pendant que l'intro
+    // s'efface, puis se fond dans la lumière des réverbères quand la caméra l'atteint.
+    const fuite = rue.querySelector<HTMLElement>('[data-rue-fuite]');
+    if (fuite) {
+      gsap.fromTo(fuite, { opacity: 0, scale: 0.4 }, {
+        opacity: 1, scale: 1, ease: 'power1.out',
+        scrollTrigger: { trigger: rue, start: 'top 85%', end: 'top top', scrub: 0.6 },
+      });
+      tl.to(fuite, { opacity: 0, duration: 0.3, ease: 'power1.in' }, 0.5);
+    }
     lignes.forEach((ligne, i) => {
       tl.fromTo(ligne, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0.1 + i * 0.2);
     });

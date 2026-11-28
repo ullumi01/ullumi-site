@@ -140,6 +140,11 @@ html.jour .projecteur { opacity: 0; }
 /* ——— 02 · La rue ——— */
 .rue .scene__cadre { background: #050E18; }
 .rue__camera { position: absolute; inset: 0; transform-origin: 51% 60%; }
+/* Point de fuite : posé exactement sur le point de fuite de l'image (même pourcentage que object-position). */
+.rue__fuite { position: absolute; left: 51%; top: 60%; z-index: 1; opacity: 0; pointer-events: none; }
+.rue__fuite .point { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+.rue__fuite .point__halo { inset: -34px; }
+html:not(.cine) .rue__fuite { display: none; }
 .rue .media__img, .rue .media__video { object-position: 51% 60%; }
 .rue__brume { position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
   background: radial-gradient(ellipse 45% 30% at 51% 60%, rgba(196, 214, 226, 0.22), rgba(196, 214, 226, 0) 70%); }
