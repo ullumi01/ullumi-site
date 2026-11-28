@@ -18,7 +18,8 @@ export const formats: Record<Format, { w: number; h: number; tailles: number[] }
 export const intro = {
   numero: '00',
   titre: 'L’étincelle',
-  phrase: 'Tout commence par une lumière.',
+  /** Slogan officiel (docs/MARQUE.md), au-dessus de la promesse. */
+  slogan: 'L’avenir se crée aujourd’hui.',
 };
 
 export const rue = {
@@ -29,6 +30,8 @@ export const rue = {
   alt: 'Une rue commerçante la nuit, sous la pluie : les réverbères sont allumés, mais toutes les vitrines sont éteintes.',
   /** Point de fuite de l'image, en % : le travelling avance vers ce point. */
   fuite: { x: 51, y: 60 },
+  /** Téléphone : plan vertical natif (vid-01-rue-mobile, affiche rue-01-vertical), son propre point de fuite. */
+  fuiteVerticale: { x: 57, y: 51 },
   /** Le problème du commerçant, posé en premier dans le travelling. */
   question: 'Votre commerce existe. Mais est‑il vraiment visible ?',
   titrePrincipal: 'Votre commerce mérite d’être vu.',

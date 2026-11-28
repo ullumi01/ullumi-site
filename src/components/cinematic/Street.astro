@@ -1,8 +1,10 @@
 ---
 /**
- * 01 · La ville endormie. Le travelling avance dans la rue éteinte :
- * d'abord la question (le problème du commerçant), puis la réponse
- * (ce que fait ULLUMI), et enfin l'offre en bref, dernier plan de la scène.
+ * 01 · La ville endormie. Le travelling avance dans la rue éteinte. La promesse
+ * (h1) est déjà posée par l'ouverture ; ici, le problème du commerçant, puis la
+ * réponse et l'offre en bref, dernier plan de la scène.
+ * Avec mouvement, l'ouverture (Intro.astro) est posée sur ce cadre épinglé : le
+ * premier plan du travelling est exactement l'image du premier écran.
  */
 import SceneMedia from './SceneMedia.astro';
 import SceneLabel from './SceneLabel.astro';
@@ -11,21 +13,20 @@ import { rue } from '../../config/scenes';
 import { forfaits, money } from '../../config/offre';
 const delai = forfaits[0]!.delai.split(' après')[0];
 ---
-<section class="scene scene--longue rue" data-scene={`${rue.numero} · ${rue.titre}`} data-rue aria-labelledby="rue-titre">
+<section class="scene scene--longue rue" data-scene={`${rue.numero} · ${rue.titre}`} data-rue aria-labelledby="rue-question">
   <div class="scene__cadre">
-    <div class="rue__camera" data-rue-camera data-fuite={`${rue.fuite.x}% ${rue.fuite.y}%`}>
+    <div class="rue__camera" data-rue-camera data-fuite={`${rue.fuite.x}% ${rue.fuite.y}%`} data-fuite-verticale={`${rue.fuiteVerticale.x}% ${rue.fuiteVerticale.y}%`}>
       <SceneMedia image={rue.image} format="paysage" alt={rue.alt} video={rue.video} defilement sizes="100vw" prioritaire class="media--plein"
-        portrait="/media/images/rue-01-portrait-480.webp 480w, /media/images/rue-01-portrait-720.webp 529w" />
+        portrait="/media/images/rue-01-vertical-480.webp 480w, /media/images/rue-01-vertical-720.webp 720w" />
       {/* Le Point de fuite (principe de mouvement, jamais un logo) : le point doré
-          de l'intro se pose au fond de la rue, et la caméra avance vers lui. */}
+          de l'ouverture se pose au fond de la rue, et la caméra avance vers lui. */}
       <span class="rue__fuite" data-rue-fuite aria-hidden="true"><GoldenLight variante="soleil" /></span>
     </div>
     <span class="rue__brume" data-rue-brume aria-hidden="true"></span>
     <span class="scene__voile" aria-hidden="true"></span>
     <div class="container rue__texte">
-      <p class="rue__question" data-rue-ligne>{rue.question}</p>
       <SceneLabel numero={rue.numero} titre={rue.titre} />
-      <h1 id="rue-titre" class="titre-cine" data-rue-ligne>{rue.titrePrincipal}<span class="rue__lieu">{rue.lieu}</span></h1>
+      <h2 id="rue-question" class="titre-cine rue__question" data-rue-ligne>{rue.question}</h2>
       <p class="rue__sous" data-rue-ligne>{rue.sousTitre}</p>
       <p class="rue__offre" data-rue-ligne>
         <span><strong>À partir de {money(forfaits[0]!.prix)}</strong> · en ligne en {delai} · soumission écrite</span>

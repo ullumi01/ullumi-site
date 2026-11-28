@@ -24,6 +24,9 @@ const r = v.realisation;
 ---
 <section class:list={['scene scene--longue vitrine', `vitrine--${v.id}`, `vitrine--texte-${r.texte}`, { 'vitrine--apercu': apercuExiste }]} id={v.id}
   data-scene={`${v.numero} · ${v.titre}`} data-vitrine data-demo={v.id} aria-labelledby={`${v.id}-titre`}>
+  {/* Retour depuis la démo (/#<id>-demo) : l'ancre est posée au moment où le site
+      apparaît derrière la vitre ; le défilement natif suffit, aucun script. */}
+  <span class="vitrine__ancre" id={`${v.id}-demo`} aria-hidden="true"></span>
   <div class="scene__cadre vitrine__cadre">
     <div class="media vitrine__plan" data-vitrine-profondeur>
       <div class="vitrine__camera" data-vitrine-camera data-cadrage={r.cadrage} data-centre={r.centre.join(',')} data-derive={r.derive}>

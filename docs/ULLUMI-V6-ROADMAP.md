@@ -21,7 +21,7 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 |---|---|---|---|---|
 | 00 Reprise | Inspection, Git, médias, tests, point de restauration, backlog | Tests verts, état documenté, étiquette créée | Fait | voir journal |
 | 01 Médias | Vitrines 16:9 plein écran OFF/ON, cadrage du garage, travelling 1080p, point culminant, optimisation | Vitrines plein cadre, OFF/ON alignés, poids maîtrisé | Fait et vérifié | voir journal |
-| 02 Moteur | Raccords, réversibilité, nettoyage des ScrollTriggers, resize | Aller-retour sans saut ni écran vide | À faire | |
+| 02 Moteur | Raccords, réversibilité, nettoyage des ScrollTriggers, resize | Aller-retour sans saut ni écran vide | Fait et vérifié | voir journal |
 | 03 Direction artistique | Compositions, typographie, espaces vides, sections commerciales | Aucun vide injustifié aux 8 résolutions | À faire | |
 | 04 Mobile | Cadrages, durées, tactile, poids | 430, 390, 360 sans régression | À faire | |
 | 05 Portfolio et conversion | Démos, CTA, coordonnées | Parcours Découvrir → Contacter | Bloqué partiellement : coordonnées réelles | |
@@ -61,6 +61,14 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 - Poids : 18 fichiers vit-0x-large (640, 1024, 1920 px), 2,2 Mo au total, tous en chargement différé ; ~25 à 95 ko servis par image au téléphone et en tablette.
 - Vérifié : 103 tests Playwright (100 + 3 nouveaux), astro check 0 erreur, `scripts/captures-vitrines.mjs` : 96 mesures aux 8 résolutions (1920×1080 à 360×800), 0 bord découvert, texte toujours dans l'écran.
 
+## Sprint 02 — détail
+
+- Réversibilité mesurée : `scripts/audit-defilement.mjs` revoit chaque position en remontant et compare l'image à celle de l'aller (seuil 6/255). Avant : 8 positions différentes, toutes dans l'aube. Après : **0 aux 8 résolutions**, 0 erreur JS, 0 échec média, 0 débordement.
+- Cause : la vidéo de l'aube (un lever de soleil de 5 s) tournait en boucle ; le soleil disparaissait à chaque reprise et l'image dépendait de l'heure, pas du défilement. Elle suit maintenant la barre de défilement, comme le travelling de la rue : le soleil se lève en descendant, se couche en remontant. Ré-encodée pour la recherche d'image (une image clé toutes les 6), plus une version téléphone 540×720. Ancienne boucle sauvegardée dans `media-originaux/sauvegarde-v6/`.
+- Changement de format en cours de visite (rotation d'un téléphone, fenêtre redimensionnée de part et d'autre de 768 px) : les montages dépendant du format (vitrines, rue, intro, aube, éveil) sont reconstruits par `gsap.matchMedia`, qui annule tweens et ScrollTriggers et rend les styles d'origine ; les écouteurs de placement des aperçus sont retirés. Les apparitions éditoriales, jouées une seule fois, sont sorties de ce bloc pour ne jamais redevenir invisibles.
+- Nouveau test : passage 1440 → 390 → 844×390 → 1280 au milieu des vitrines, sans erreur, aperçus et extinctions corrects (104 tests).
+- Les 2 « écrans quasi vides » à 1920×1080 sont des pages de texte sobres (savoir-faire, forfaits), pas des écrans noirs : traités en Sprint 03 (densité).
+
 ## Blocages
 
 - Coordonnées professionnelles réelles (téléphone, courriel ou LinkedIn) : non fournies ; les boutons de contact restent masqués.
@@ -74,4 +82,5 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 | Sprint | Commit | Résumé |
 |---|---|---|
 | 00 | `ea5db1a` | Reprise, feuille de route, script de performance |
-| 01 | (ce commit) | Vitrines plein écran, garage recadré, fondu enchaîné, 3 tests de régression |
+| 01 | `bf0242e` | Vitrines plein écran, garage recadré, fondu enchaîné, 3 tests de régression |
+| 02 | (ce commit) | Aube au défilement, reconstruction au changement de format, audit aller-retour |

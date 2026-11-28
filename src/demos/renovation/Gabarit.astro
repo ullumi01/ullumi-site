@@ -21,7 +21,7 @@ const jsonLd = {
 };
 const actif = (href: string) => (href === `${base}/` ? page === 'accueil' : href.includes(`/${page}/`));
 ---
-<Demo title={title} description={description} entreprise={entreprise.nom} themeColor="#F3EFE7" jsonLd={jsonLd} bodyClass="ars">
+<Demo scene="renovation" title={title} description={description} entreprise={entreprise.nom} themeColor="#F3EFE7" jsonLd={jsonLd} bodyClass="ars">
   <header class="ars-entete">
     <div class="ars-cadre ars-entete__inner">
       <a class="ars-marque" href={`${base}/`} aria-label={`${entreprise.nom}, accueil`}>

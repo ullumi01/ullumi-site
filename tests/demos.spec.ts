@@ -32,7 +32,9 @@ test('démo : identifiée comme fictive, jamais indexée, lien de retour vers UL
     await page.goto(chemin);
     await expect(page.locator('.bandeau-demo')).toContainText('entreprise fictive');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-    await expect(page.locator('.bandeau-demo a')).toHaveAttribute('href', '/#realisations');
+    // Le retour ramène à la vitrine du commerce, démo révélée (brief V6 5.2).
+    const scene = chemin.split('/')[2];
+    await expect(page.locator('.bandeau-demo a')).toHaveAttribute('href', `/#${scene}-demo`);
   }
 });
 

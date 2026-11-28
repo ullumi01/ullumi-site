@@ -386,3 +386,87 @@ for (const [largeur, hauteur] of [[1920, 1080], [1024, 768], [390, 844]] as cons
     }
   });
 }
+
+test('changement de format en cours de visite (rotation, fenêtre) : montages reconstruits sans erreur', async ({ page }) => {
+  test.setTimeout(90_000);
+  const erreurs: string[] = [];
+  page.on('pageerror', (e) => erreurs.push(e.message));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/cine-pret/);
+  await allerDans(page, '#barbier', 0.6);
+  await page.waitForTimeout(600);
+  for (const [l, h] of [[390, 844], [844, 390], [1280, 800]] as const) {
+    await page.setViewportSize({ width: l, height: h });
+    await page.waitForTimeout(800);
+    for (const id of ['renovation', 'garage']) {
+      await allerDans(page, `#${id}`, 0.97);
+      await expect.poll(() => page.locator(`#${id} [data-apercu]`).evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBeGreaterThan(0.95);
+      const couvre = await page.locator(`#${id}`).evaluate((s) => {
+        const c = s.querySelector('.scene__cadre')!.getBoundingClientRect();
+        const k = s.querySelector('[data-vitrine-camera]')!.getBoundingClientRect();
+        return k.left <= c.left + 1 && k.right >= c.right - 1 && k.top <= c.top + 1 && k.bottom >= c.bottom - 1;
+      });
+      expect(couvre, `${id} à ${l}×${h}`).toBe(true);
+      // Retour : la vitrine s'éteint de nouveau.
+      await allerDans(page, `#${id}`, 0.02);
+      await expect.poll(() => page.locator(`#${id} [data-allumage]`).evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBeLessThan(0.1);
+    }
+  }
+  // Les apparitions éditoriales déjà jouées restent visibles.
+  await page.locator('.forfaits-section').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1200);
+  expect(Number(await page.locator('.forfaits-section .reveal').first().evaluate((e) => getComputedStyle(e).opacity))).toBeGreaterThan(0.95);
+  expect(erreurs).toEqual([]);
+});
+
+// Sprint 02 (V6 maître) : robustesse du moteur.
+for (const [largeur, hauteur] of [[1440, 900], [390, 844]] as const) {
+  test(`retour depuis la démo (/#barbier-demo) à ${largeur} px : la vitrine est allumée et le site révélé`, async ({ page }) => {
+    const erreurs: string[] = [];
+    page.on('pageerror', (e) => erreurs.push(e.message));
+    await page.setViewportSize({ width: largeur, height: hauteur });
+    await page.goto('/#barbier-demo');
+    await expect(page.locator('html')).toHaveClass(/cine-pret/);
+    await expect.poll(() => page.locator('#barbier [data-apercu]').evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 8000 }).toBeGreaterThan(0.9);
+    await expect(page.locator('#barbier [data-demo-lien]')).toBeInViewport();
+    expect(erreurs).toEqual([]);
+  });
+}
+
+test('rechargement au milieu du parcours : la scène reprend à la même position, sans saut ni erreur', async ({ page }) => {
+  const erreurs: string[] = [];
+  page.on('pageerror', (e) => erreurs.push(e.message));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/cine-pret/);
+  await allerDans(page, '#garage', 0.9);
+  // Défilement doux (scroll-behavior: smooth) : on attend que la position soit stable.
+  const stable = async () => {
+    let y = -1;
+    await expect.poll(async () => { const n = await page.evaluate(() => window.scrollY); const ok = n === y; y = n; return ok; }, { intervals: [250] }).toBe(true);
+    return y;
+  };
+  const avant = await stable();
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/cine-pret/);
+  expect(Math.abs((await stable()) - avant)).toBeLessThan(40);
+  await expect.poll(() => page.locator('#garage [data-allumage]').evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBeGreaterThan(0.95);
+  expect(erreurs).toEqual([]);
+});
+
+test('aller vers une démo puis retour arrière du navigateur : la vitrine est intacte', async ({ page }) => {
+  const erreurs: string[] = [];
+  page.on('pageerror', (e) => erreurs.push(e.message));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/cine-pret/);
+  await allerDans(page, '#renovation', 0.95);
+  await page.waitForTimeout(800);
+  await page.locator('#renovation [data-demo-lien]').click();
+  await expect(page).toHaveURL(/\/demos\/renovation\/$/);
+  await page.goBack();
+  await expect(page.locator('html')).toHaveClass(/cine-pret/);
+  await expect.poll(() => page.locator('#renovation [data-apercu]').evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 6000 }).toBeGreaterThan(0.9);
+  expect(erreurs).toEqual([]);
+});

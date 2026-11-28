@@ -159,7 +159,11 @@ html:not(.cine) .rue__fuite { display: none; }
 .vitrines-intro { padding-block: var(--s-12) var(--s-6); }
 .vitrines-intro .container { display: grid; gap: var(--s-3); }
 .vitrines-intro p { font-size: 1.125rem; max-width: 46rem; }
-.vitrine { background: var(--minuit); color: var(--aurore); }
+.vitrine { position: relative; background: var(--minuit); color: var(--aurore); }
+/* Ancre de retour depuis la démo : au moment où le site est révélé derrière la vitre
+ * (86 % de la course du montage). Sans mouvement, simple début de section. */
+.vitrine__ancre { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
+html.cine .vitrine__ancre { top: calc((100% - 100svh) * 0.86); scroll-margin-top: 0; }
 /* V6 : vitrines en plein écran. Le plan déborde du cadre (haut et bas) pour que la
  * profondeur verticale ne montre jamais de bord ; la caméra porte le recadrage et le
  * rapprochement ; OFF, ON et l'aperçu partagent exactement la même boîte. */
@@ -302,8 +306,9 @@ html.cine .reveal { opacity: 0; transform: translateY(28px); }
  * Sous 768 px, l’image et la vidéo sont des recadrages verticaux centrés sur le point de fuite. */
 .media picture { display: contents; }
 @media (max-width: 767px) {
-  .rue .media__img, .rue .media__video { object-position: 50% 60%; }
-  .rue__fuite { left: 50%; }
+  /* Téléphone : plan vertical natif (9:16), point de fuite propre (config/scenes.ts). */
+  .rue .media__img, .rue .media__video { object-position: 57% 51%; }
+  .rue__fuite { left: 57%; top: 51%; }
 }
 
 /* Contact : la rue au matin. Téléphone : image en tête, texte sur fond Aurore.

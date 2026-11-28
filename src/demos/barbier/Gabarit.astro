@@ -22,7 +22,7 @@ const jsonLd = {
 };
 const actif = (href: string) => (href === `${base}/` ? page === 'salon' : href.includes(`/${page}/`));
 ---
-<Demo title={title} description={description} entreprise={salon.nom} themeColor="#1E3A2F" jsonLd={jsonLd} bodyClass="mb">
+<Demo scene="barbier" title={title} description={description} entreprise={salon.nom} themeColor="#1E3A2F" jsonLd={jsonLd} bodyClass="mb">
   <header class="mb-tete">
     <div class="mb-cadre mb-tete__haut">
       <p class="mb-tete__numero">N° 01 · {salon.quartier}</p>

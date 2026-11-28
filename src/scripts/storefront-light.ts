@@ -53,7 +53,9 @@ const borne = (valeur: number, echelle: number, taille: number) => {
   return Math.max(-max, Math.min(max, valeur));
 };
 
-export function initVitrines(mouvement: boolean): void {
+/** Construit le montage des vitrines ; renvoie le nettoyage (changement de format d'écran). */
+export function initVitrines(mouvement: boolean): () => void {
+  const placements: Array<() => void> = [];
   for (const scene of document.querySelectorAll<HTMLElement>('[data-vitrine]')) {
     const on = scene.querySelector<HTMLElement>('[data-allumage]');
     const camera = scene.querySelector<HTMLElement>('[data-vitrine-camera]');
@@ -66,6 +68,7 @@ export function initVitrines(mouvement: boolean): void {
     if (apercu) {
       const placer = () => placerApercu(camera, apercu);
       ScrollTrigger.addEventListener('refresh', placer);
+      placements.push(placer);
       placer();
     }
 
@@ -169,6 +172,7 @@ export function initVitrines(mouvement: boolean): void {
       tl.fromTo(plan, { y: amplitude }, { y: -amplitude, duration: tl.duration(), ease: 'none' }, 0);
     }
   }
+  return () => placements.forEach((p) => ScrollTrigger.removeEventListener('refresh', p));
 }
 
 

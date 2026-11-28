@@ -18,8 +18,10 @@ interface Props {
   /** Données structurées démonstratives (jamais indexées : noindex). */
   jsonLd?: Record<string, unknown>;
   bodyClass?: string;
+  /** Vitrine de l'accueil correspondante : le lien de retour y ramène, démo révélée. */
+  scene: 'renovation' | 'barbier' | 'garage';
 }
-const { title, description, entreprise, themeColor, jsonLd, bodyClass } = Astro.props;
+const { title, description, entreprise, themeColor, jsonLd, bodyClass, scene } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
 <!doctype html>
@@ -43,7 +45,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
   </head>
   <body class={bodyClass}>
     <a class="demo-saut" href="#contenu">Aller au contenu</a>
-    <BandeauDemo entreprise={entreprise} />
+    <BandeauDemo entreprise={entreprise} scene={scene} />
     <slot />
   </body>
 </html>

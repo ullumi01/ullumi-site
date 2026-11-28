@@ -5,12 +5,12 @@
  * (aucune dépendance au thème de la démo).
  */
 import '@fontsource-variable/manrope';
-interface Props { entreprise: string; }
-const { entreprise } = Astro.props;
+interface Props { entreprise: string; scene: string; }
+const { entreprise, scene } = Astro.props;
 ---
 <aside class="bandeau-demo" aria-label="Démonstration ULLUMI">
   <p><strong>Démonstration ULLUMI.</strong> {entreprise} est une entreprise fictive : aucune donnée n’est envoyée ni conservée.</p>
-  <a href="/#realisations">Retour à ULLUMI</a>
+  <a href={`/#${scene}-demo`} data-retour-scene={scene}>Retour à la vitrine sur ULLUMI</a>
 </aside>
 
 <style>

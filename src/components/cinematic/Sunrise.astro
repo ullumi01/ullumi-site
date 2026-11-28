@@ -8,7 +8,7 @@ const contact = primaryContact(site.contact);
 ---
 <section class="scene scene--longue aube" id="aube" data-scene={`${aube.numero} · ${aube.titre}`} data-aube aria-labelledby="aube-titre">
   <div class="scene__cadre" data-soleil-cadre>
-    <SceneMedia image={aube.image} format="paysage" alt={aube.alt} video={aube.video} sizes="100vw" class="media--plein aube__media" />
+    <SceneMedia image={aube.image} format="paysage" alt={aube.alt} video={aube.video} defilement sizes="100vw" class="media--plein aube__media" />
     <span class="aube__clarte" aria-hidden="true"></span>
     <span class="aube__nuit" data-aube-nuit aria-hidden="true"></span>
     <span class="aube__horizon" data-soleil="44,47" aria-hidden="true"><GoldenLight variante="soleil" /></span>

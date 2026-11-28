@@ -77,14 +77,22 @@ export function initRecit(): void {
   const rue = document.querySelector<HTMLElement>('[data-rue]');
   const camera = rue?.querySelector<HTMLElement>('[data-rue-camera]');
   if (rue && camera) {
-    camera.style.transformOrigin = camera.dataset['fuite'] ?? '51% 60%';
+    camera.style.transformOrigin = (etroit ? camera.dataset['fuiteVerticale'] : camera.dataset['fuite']) ?? '51% 60%';
     const lignes = rue.querySelectorAll<HTMLElement>('[data-rue-ligne]');
     const brume = rue.querySelector<HTMLElement>('[data-rue-brume]');
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: rue, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
     });
-    tl.fromTo(camera, { scale: 1.02 }, { scale: etroit ? 1.15 : 1.5, duration: 1 }, 0);
+    // Avec la vidéo (un vrai travelling filmé), la caméra CSS n'ajoute presque rien :
+    // empiler un zoom numérique sur un travelling physique trahit l'effet. Sans vidéo
+    // (fichier absent), le recadrage progressif reste le travelling.
+    const filme = !!camera.querySelector('video[data-defilement]');
+    const fin = filme ? (etroit ? 1.04 : 1.07) : (etroit ? 1.15 : 1.5);
+    tl.fromTo(camera, { scale: 1.0 }, { scale: fin, duration: 1, ease: 'power1.inOut' }, 0);
+    // Profondeur : le texte (premier plan) monte un peu plus vite que la rue.
+    const texte = rue.querySelector<HTMLElement>('.rue__texte');
+    if (texte) tl.fromTo(texte, { y: etroit ? 12 : 28 }, { y: etroit ? -12 : -28, duration: 1 }, 0);
     if (brume) tl.fromTo(brume, { opacity: 0.25 }, { opacity: 0.85, duration: 1 }, 0);
     // Point de fuite : le point doré se pose au fond de la rue pendant que l'intro
     // s'efface, puis se fond dans la lumière des réverbères quand la caméra l'atteint.
@@ -119,7 +127,10 @@ export function initRecit(): void {
     });
   }
 
-  // Apparitions éditoriales (services, diagnostic, forfaits…).
+}
+
+/** Apparitions éditoriales (services, diagnostic, forfaits…) : une seule fois, quel que soit l'écran. */
+export function initApparitions(): void {
   ScrollTrigger.batch('.reveal', {
     start: 'top 90%',
     once: true,
