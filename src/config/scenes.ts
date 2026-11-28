@@ -46,8 +46,23 @@ export interface Vitrine {
   phrase: string;
   altEteinte: string;
   demo: (typeof demos)[number];
-  /** Vitre de la devanture, en % de l'image (x, y, largeur, hauteur) : là où le site se révèle. */
+  /** Vitre de la devanture, en % de l'image portrait (x, y, largeur, hauteur) : téléphone. */
   fenetre: [number, number, number, number];
+  /** Plan large 16:9 (ordinateur et tablette), version allumée et éteinte alignées au pixel. */
+  large: string;
+  /** Vitre dans le plan large, en % de l'image. */
+  fenetreLarge: [number, number, number, number];
+  /** Réalisation propre à chaque commerce (aucune composition copiée d'une scène à l'autre). */
+  realisation: {
+    /** Côté du texte : la vitre est poussée de l'autre côté pendant le rapprochement. */
+    texte: 'gauche' | 'droite';
+    /** Recadrage de départ du plan large (1 = image entière), sans déformation. */
+    cadrage: number;
+    /** Point visé par le recadrage, en % de l'image. */
+    centre: [number, number];
+    /** Dérive latérale de la caméra pendant l'allumage, en % de la largeur (0 = plan fixe). */
+    derive: number;
+  };
 }
 
 /** Trois commerces fictifs : des concepts de démonstration, pas des clients. */
@@ -62,6 +77,10 @@ export const vitrines: Vitrine[] = [
     altEteinte: 'La devanture d’un atelier de rénovation, en brique, avec des planches et des outils derrière la vitre.',
     demo: demos[0],
     fenetre: [15.3, 33.5, 56.5, 28],
+    large: 'vit-01-large',
+    fenetreLarge: [32.2, 34.9, 27.6, 27.4],
+    // Plan frontal fixe, texte en bas à gauche : l'atelier, solide et posé.
+    realisation: { texte: 'gauche', cadrage: 1.08, centre: [46, 50], derive: 0 },
   },
   {
     id: 'barbier',
@@ -73,6 +92,10 @@ export const vitrines: Vitrine[] = [
     altEteinte: 'La devanture d’un salon de barbier en pierre, avec un auvent vert et un fauteuil devant un miroir.',
     demo: demos[1],
     fenetre: [15.6, 38.5, 54.8, 24.2],
+    large: 'vit-02-large',
+    fenetreLarge: [32.5, 34.5, 27.5, 28.3],
+    // Éditorial : texte en haut à droite, la caméra glisse le long de la façade comme un passant.
+    realisation: { texte: 'droite', cadrage: 1.16, centre: [42, 52], derive: 6 },
   },
   {
     id: 'garage',
@@ -84,6 +107,10 @@ export const vitrines: Vitrine[] = [
     altEteinte: 'Un garage automobile entre deux immeubles de brique, avec une grande porte vitrée et une voiture sur un pont élévateur.',
     demo: demos[2],
     fenetre: [25.1, 42.8, 52, 28.5],
+    large: 'vit-03-large',
+    fenetreLarge: [38.2, 43, 26, 28.7],
+    // Le plan large montrait le garage trop petit : recadrage resserré sur la porte de baie.
+    realisation: { texte: 'gauche', cadrage: 1.42, centre: [52, 56], derive: 0 },
   },
 ];
 

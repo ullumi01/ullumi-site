@@ -20,7 +20,7 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 | Sprint | Tâches | Critères d'acceptation | Statut | Commit |
 |---|---|---|---|---|
 | 00 Reprise | Inspection, Git, médias, tests, point de restauration, backlog | Tests verts, état documenté, étiquette créée | Fait | voir journal |
-| 01 Médias | Vitrines 16:9 plein écran OFF/ON, cadrage du garage, travelling 1080p, point culminant, optimisation | Vitrines plein cadre, OFF/ON alignés, poids maîtrisé | À faire | |
+| 01 Médias | Vitrines 16:9 plein écran OFF/ON, cadrage du garage, travelling 1080p, point culminant, optimisation | Vitrines plein cadre, OFF/ON alignés, poids maîtrisé | Fait et vérifié | voir journal |
 | 02 Moteur | Raccords, réversibilité, nettoyage des ScrollTriggers, resize | Aller-retour sans saut ni écran vide | À faire | |
 | 03 Direction artistique | Compositions, typographie, espaces vides, sections commerciales | Aucun vide injustifié aux 8 résolutions | À faire | |
 | 04 Mobile | Cadrages, durées, tactile, poids | 430, 390, 360 sans régression | À faire | |
@@ -38,7 +38,10 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 
 | Bug | Statut |
 |---|---|
-| Fondu enchaîné incomplet entre vitrines (chevauchement 0,35) | Ouvert (Sprint 01-02) |
+| Fondu enchaîné incomplet entre vitrines (chevauchement 0,35) | Corrigé (Sprint 01) : chevauchement 1,15 cadre, fondu de 0,1 cadre, montage précédent terminé juste avant |
+| Deux phrases superposées pendant le fondu enchaîné | Corrigé (Sprint 01) : texte sortant masqué en premier, texte entrant après ; test de régression |
+| Section suivante transparente captant le pointeur (bouton de démo précédent non cliquable) | Corrigé (Sprint 01) |
+| Garage trop petit dans le plan large | Corrigé (Sprint 01) : recadrage 1,42 sur la porte de baie |
 
 ## Dépenses Higgsfield
 
@@ -49,6 +52,15 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 | D | travelling 1080p | 8,75 |
 | Total V6 | | **24,75 / 60** |
 
+## Sprint 01 — détail
+
+- Vitrines en plein écran : plan large 16:9 (ordinateur, tablette) et plan vertical d'origine (téléphone, < 768 px). OFF, ON et aperçu dans la même « caméra » : alignement au pixel garanti.
+- Trois réalisations distinctes (config/scenes.ts) : atelier frontal, texte en bas à gauche ; barbier éditorial, texte en haut à droite, la caméra glisse le long de la façade ; garage resserré sur la porte de baie.
+- Montage en trois temps, réversible : allumage, rapprochement vers la vitre (poussée du côté opposé au texte), révélation de la démo derrière le verre.
+- Aperçu placé par calcul (ratio connu du plan, object-fit cover) : juste même avant le chargement différé des images.
+- Poids : 18 fichiers vit-0x-large (640, 1024, 1920 px), 2,2 Mo au total, tous en chargement différé ; ~25 à 95 ko servis par image au téléphone et en tablette.
+- Vérifié : 103 tests Playwright (100 + 3 nouveaux), astro check 0 erreur, `scripts/captures-vitrines.mjs` : 96 mesures aux 8 résolutions (1920×1080 à 360×800), 0 bord découvert, texte toujours dans l'écran.
+
 ## Blocages
 
 - Coordonnées professionnelles réelles (téléphone, courriel ou LinkedIn) : non fournies ; les boutons de contact restent masqués.
@@ -58,3 +70,8 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 ## Journal des commits V6 maître
 
 (rempli à chaque sprint)
+
+| Sprint | Commit | Résumé |
+|---|---|---|
+| 00 | `ea5db1a` | Reprise, feuille de route, script de performance |
+| 01 | (ce commit) | Vitrines plein écran, garage recadré, fondu enchaîné, 3 tests de régression |

@@ -52,7 +52,7 @@ html.js:not(.cine) .media__on { transition: opacity 1.6s ease; }
 html.cine .scene--longue .scene__cadre { position: sticky; top: var(--entete); height: calc(100svh - var(--entete)); min-height: 0; }
 /* Mobile : scènes plus courtes, les forfaits arrivent plus vite (audit P1). */
 html.cine .rue { height: 180vh; }
-html.cine .vitrine { height: 150vh; }
+html.cine .vitrine { height: 180vh; }
 html.cine .aube { height: 170vh; }
 @media (min-width: 960px) {
   html.cine .rue { height: 290vh; }
@@ -160,28 +160,38 @@ html:not(.cine) .rue__fuite { display: none; }
 .vitrines-intro .container { display: grid; gap: var(--s-3); }
 .vitrines-intro p { font-size: 1.125rem; max-width: 46rem; }
 .vitrine { background: var(--minuit); color: var(--aurore); }
-.vitrine__cadre { align-items: center; }
-.vitrine__lueur { position: absolute; inset: 0; pointer-events: none; opacity: 0.4;
-  background: radial-gradient(ellipse 50% 45% at 30% 55%, rgba(244, 184, 96, 0.22), rgba(244, 184, 96, 0) 70%); }
-.vitrine--inverse .vitrine__lueur { background: radial-gradient(ellipse 50% 45% at 70% 55%, rgba(244, 184, 96, 0.22), rgba(244, 184, 96, 0) 70%); }
+/* V6 : vitrines en plein écran. Le plan déborde du cadre (haut et bas) pour que la
+ * profondeur verticale ne montre jamais de bord ; la caméra porte le recadrage et le
+ * rapprochement ; OFF, ON et l'aperçu partagent exactement la même boîte. */
+.vitrine__cadre { isolation: isolate; }
+.vitrine__plan { position: absolute; inset: -5% 0; overflow: hidden; z-index: 0; }
+.vitrine__camera { position: absolute; inset: 0; will-change: transform; }
+.vitrine__camera picture { position: absolute; inset: 0; }
+.vitrine__camera .media__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.vitrine__lueur { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.4; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 40% 38% at 50% 52%, rgba(244, 184, 96, 0.2), rgba(244, 184, 96, 0) 70%); }
 html.js .vitrine__lueur { opacity: 0; }
 html.js:not(.cine) .vitrine__lueur { transition: opacity 1.6s ease; }
 html.js:not(.cine) .vitrine.allume .vitrine__lueur { opacity: 0.4; }
-.vitrine__grille { position: relative; display: grid; gap: var(--s-3); align-items: center; justify-items: center; padding-block: var(--s-6); }
-.vitrine__media { width: min(100%, 26rem); border-radius: 6px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(250, 249, 246, 0.06); }
-.vitrine__texte { display: grid; gap: var(--s-2); justify-items: start; width: 100%; }
-.vitrine__phrase { font-size: clamp(1.6rem, 1rem + 2.6vw, 3.25rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; color: var(--aurore); max-width: 16ch; }
+/* Voile de lecture, du côté du texte uniquement : la vitrine reste lumineuse ailleurs. */
+.vitrine__voile { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(5, 14, 24, 0.92) 0%, rgba(5, 14, 24, 0.7) 34%, rgba(5, 14, 24, 0) 62%); }
+.vitrine__grille { position: relative; z-index: 2; display: grid; align-content: end; min-height: 100%; padding-block: var(--s-6); }
+.vitrine__texte { display: grid; gap: var(--s-2); justify-items: start; max-width: 34rem; }
+.vitrine__phrase { font-size: clamp(1.6rem, 1rem + 2.6vw, 3.25rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; color: var(--aurore); max-width: 16ch; text-shadow: 0 2px 24px rgba(5, 14, 24, 0.55); }
 .vitrine__demo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--nuit-texte); }
-.vitrine__badge { display: inline-block; padding: 0.2rem 0.6rem; border: 1px solid rgba(244, 184, 96, 0.6); border-radius: 999px; font-size: var(--t-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aube); }
+.vitrine__badge { display: inline-block; padding: 0.2rem 0.6rem; border: 1px solid rgba(244, 184, 96, 0.6); border-radius: 999px; font-size: var(--t-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aube); background: rgba(5, 14, 24, 0.45); }
 .vitrine__bientot { font-size: var(--t-small); color: var(--nuit-discret); }
-html.cine .vitrine__grille { padding-block: var(--s-3); gap: var(--s-2); }
-html.cine .vitrine__media { width: min(100%, 44svh); }
-@media (min-width: 960px) {
-  .vitrine__grille { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); justify-items: stretch; }
-  .vitrine__media { justify-self: center; }
-  .vitrine--inverse .vitrine__media { order: 2; }
-  html.cine .vitrine__grille { gap: var(--s-8); }
-  html.cine .vitrine__media { width: min(100%, calc((100svh - var(--entete) - 4rem) * 0.8)); }
+html.cine .vitrine__grille { padding-block: var(--s-4) var(--s-6); }
+@media (min-width: 768px) {
+  .vitrine--texte-gauche .vitrine__voile { background: linear-gradient(90deg, rgba(5, 14, 24, 0.9) 0%, rgba(5, 14, 24, 0.62) 30%, rgba(5, 14, 24, 0) 55%), linear-gradient(0deg, rgba(5, 14, 24, 0.55) 0%, rgba(5, 14, 24, 0) 40%); }
+  .vitrine--texte-droite .vitrine__voile { background: linear-gradient(270deg, rgba(5, 14, 24, 0.9) 0%, rgba(5, 14, 24, 0.62) 30%, rgba(5, 14, 24, 0) 55%), linear-gradient(180deg, rgba(5, 14, 24, 0.5) 0%, rgba(5, 14, 24, 0) 40%); }
+  .vitrine__texte { max-width: min(34rem, 40%); }
+  /* Atelier et garage : texte posé en bas à gauche. Barbier : éditorial, en haut à droite. */
+  .vitrine--texte-droite .vitrine__grille { align-content: start; justify-items: end; }
+  .vitrine--texte-droite .vitrine__texte { justify-items: end; text-align: right; }
+  .vitrine--texte-droite .vitrine__demo { justify-content: flex-end; }
+  html.cine .vitrine__grille { padding-block: var(--s-8); }
 }
 
 /* ——— 06 · Le savoir-faire ——— */
@@ -387,14 +397,19 @@ html.cine .eveil { height: 170vh; }
 @media (max-width: 767px) { .eveil__img { object-position: 12% 60%; } }
 
 /* ——— V6.0 : corrections de montage ———
- * Fondu enchaîné entre vitrines : la suivante se pose sur la précédente pendant que
- * celle-ci est encore épinglée. Le chevauchement reste volontairement court : le
- * texte de la scène active doit rester au premier plan jusqu'à sa révélation finale,
- * y compris sur téléphone. */
+ * Fondu enchaîné entre vitrines : la suivante glisse, invisible (autoAlpha), sur la
+ * précédente encore épinglée, s'épingle à son tour puis apparaît en 0,15 cadre ; la
+ * précédente se décroche juste après. Le texte de la scène active reste au premier plan
+ * jusqu'à la fin de son montage (storefront-light.ts). */
 html.cine .vitrine { background: transparent; }
 html.cine .vitrine .scene__cadre { background: var(--minuit); }
-html.cine .vitrine + .vitrine { margin-top: calc(-0.35 * (100svh - var(--entete))); z-index: 1; }
+html.cine .vitrine + .vitrine { margin-top: calc(-1.15 * (100svh - var(--entete))); z-index: 1; }
 html.cine .vitrine + .vitrine + .vitrine { z-index: 2; }
+/* La section suivante, transparente, chevauche la précédente : elle ne doit pas capter
+ * le pointeur (le bouton de la démo précédente reste cliquable). Seul son cadre, une fois
+ * visible, reçoit les clics. */
+html.cine .vitrine + .vitrine { pointer-events: none; }
+html.cine .vitrine + .vitrine .scene__cadre { pointer-events: auto; }
 
 /* Mobile : « Ma façon de travailler » devient une rangée qu’on fait glisser au doigt
  * (la scène 05 passait à plus de 3 écrans de hauteur). */

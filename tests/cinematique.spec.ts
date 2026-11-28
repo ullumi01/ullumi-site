@@ -349,3 +349,40 @@ test("point culminant : la rue de la scène 01 s’allume, dans les deux sens", 
   await allerDans(page, "#eveil", 0.02);
   await expect.poll(opacite, { timeout: 4000 }).toBeLessThan(0.1);
 });
+
+for (const [largeur, hauteur] of [[1920, 1080], [1024, 768], [390, 844]] as const) {
+  test(`vitrines plein écran : la caméra couvre toujours le cadre et un seul texte à la fois (${largeur} px)`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: hauteur });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/cine-pret/);
+    // Plan plein cadre : à chaque étape du montage, aller puis retour, aucun bord d'image découvert.
+    for (const id of ['renovation', 'barbier', 'garage']) {
+      for (const f of [0.03, 0.3, 0.6, 0.97, 0.3]) {
+        await allerDans(page, `#${id}`, f);
+        await page.waitForTimeout(700);
+        const couvre = await page.locator(`#${id}`).evaluate((s) => {
+          const c = s.querySelector('.scene__cadre')!.getBoundingClientRect();
+          const k = s.querySelector('[data-vitrine-camera]')!.getBoundingClientRect();
+          return k.left <= c.left + 1 && k.right >= c.right - 1 && k.top <= c.top + 1 && k.bottom >= c.bottom - 1;
+        });
+        expect(couvre, `${id} à ${f}`).toBe(true);
+      }
+    }
+    // Fondu enchaîné : à mi-fondu, le texte sortant est déjà masqué (jamais deux phrases superposées).
+    for (const [avant, apres] of [['renovation', 'barbier'], ['barbier', 'garage']]) {
+      await page.locator(`#${apres}`).evaluate((s) => {
+        const cadre = s.querySelector<HTMLElement>('.scene__cadre')!;
+        const haut = s.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(cadre).top);
+        window.scrollTo(0, haut + cadre.offsetHeight * 0.06);
+      });
+      await page.waitForTimeout(700);
+      const visibles = await page.evaluate(([a, b]) => [a, b].map((id) => {
+        const g = document.querySelector(`#${id} .vitrine__grille`)!;
+        const cadre = document.querySelector(`#${id} .scene__cadre`)!;
+        const o = Number(getComputedStyle(g).opacity) * Number(getComputedStyle(cadre).opacity);
+        return getComputedStyle(g).visibility === 'hidden' || getComputedStyle(cadre).visibility === 'hidden' ? 0 : o;
+      }), [avant, apres]);
+      expect(Math.min(...visibles), `${avant} → ${apres}`).toBeLessThan(0.3);
+    }
+  });
+}

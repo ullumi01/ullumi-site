@@ -1,37 +1,53 @@
 ---
 /**
- * Une vitrine : elle s'allume (OFF → ON), puis la caméra s'approche de la
- * vitre et le site de démonstration du commerce apparaît derrière le verre
- * (raccord vitrine → site web). L'aperçu n'existe que si la démo et sa capture
- * existent (scripts/apercus-demos.mjs) ; sinon la vitrine reste allumée.
+ * Une vitrine en plein écran. Le plan remplit tout le cadre :
+ *  - ordinateur et tablette : plan large 16:9 (vit-0x-large-off / -on) ;
+ *  - téléphone : plan vertical d'origine (vit-0x-off / -on), mieux cadré pour l'écran.
+ * Trois temps de montage (src/scripts/storefront-light.ts) : la vitrine s'allume,
+ * la caméra s'approche de la vitre, le site de démonstration apparaît derrière le verre.
+ * Les images OFF et ON partagent exactement le même cadre et la même transformation.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import SceneMedia from './SceneMedia.astro';
 import SceneLabel from './SceneLabel.astro';
 import GoldenLight from './GoldenLight.astro';
 import type { Vitrine } from '../../config/scenes';
 
-interface Props { vitrine: Vitrine; inverse?: boolean; }
-const { vitrine: v, inverse = false } = Astro.props;
+interface Props { vitrine: Vitrine; }
+const { vitrine: v } = Astro.props;
 const demoEnLigne = v.demo.url.startsWith('/demos/') || v.demo.url.startsWith('https://');
 const apercu = (l: number) => `/media/images/apercu-${v.id}-${l}.webp`;
 const apercuExiste = demoEnLigne && fs.existsSync(path.join(process.cwd(), 'public', apercu(960)));
+const large = (etat: 'on' | 'off') => `/media/images/${v.large}-${etat}-640.webp 640w, /media/images/${v.large}-${etat}-1024.webp 1024w, /media/images/${v.large}-${etat}.webp 1920w`;
+const portrait = (etat: 'on' | 'off') => `/media/images/${v.image}-${etat}-480.webp 480w, /media/images/${v.image}-${etat}-800.webp 800w, /media/images/${v.image}-${etat}.webp 1122w`;
+const r = v.realisation;
 ---
-<section class:list={['scene scene--longue vitrine', { 'vitrine--inverse': inverse, 'vitrine--apercu': apercuExiste }]} id={v.id}
+<section class:list={['scene scene--longue vitrine', `vitrine--${v.id}`, `vitrine--texte-${r.texte}`, { 'vitrine--apercu': apercuExiste }]} id={v.id}
   data-scene={`${v.numero} · ${v.titre}`} data-vitrine data-demo={v.id} aria-labelledby={`${v.id}-titre`}>
   <div class="scene__cadre vitrine__cadre">
-    <span class="vitrine__lueur" data-lueur aria-hidden="true"></span>
-    <div class="container vitrine__grille">
-      <SceneMedia image={v.image} format="portrait" paire alt={v.altEteinte}
-        sizes="(min-width: 960px) 42vw, (min-width: 600px) 60vw, 82vw" class="vitrine__media" profondeur>
+    <div class="media vitrine__plan" data-vitrine-profondeur>
+      <div class="vitrine__camera" data-vitrine-camera data-cadrage={r.cadrage} data-centre={r.centre.join(',')} data-derive={r.derive}>
+        <picture>
+          <source media="(max-width: 767px)" srcset={portrait('off')} sizes="100vw" />
+          <img class="media__img" src={`/media/images/${v.large}-off-1024.webp`} srcset={large('off')} sizes="100vw"
+            width="1920" height="1086" alt={v.altEteinte} loading="lazy" decoding="async" />
+        </picture>
+        <picture>
+          <source media="(max-width: 767px)" srcset={portrait('on')} sizes="100vw" />
+          <img class="media__img media__on" data-allumage src={`/media/images/${v.large}-on-1024.webp`} srcset={large('on')} sizes="100vw"
+            width="1920" height="1086" alt="" loading="lazy" decoding="async" />
+        </picture>
         {apercuExiste && (
-          <div class="media__apercu" data-apercu data-fenetre={v.fenetre.join(',')} aria-hidden="true">
-            <img src={apercu(640)} srcset={`${apercu(640)} 640w, ${apercu(960)} 960w`} sizes="(min-width: 960px) 25vw, 50vw"
+          <div class="media__apercu" data-apercu data-fenetre={v.fenetreLarge.join(',')} data-fenetre-portrait={v.fenetre.join(',')} aria-hidden="true">
+            <img src={apercu(640)} srcset={`${apercu(640)} 640w, ${apercu(960)} 960w`} sizes="(min-width: 768px) 60vw, 90vw"
               width="960" height="603" alt="" loading="lazy" decoding="async" />
           </div>
         )}
-      </SceneMedia>
+      </div>
+    </div>
+    <span class="vitrine__voile" aria-hidden="true"></span>
+    <span class="vitrine__lueur" data-lueur aria-hidden="true"></span>
+    <div class="container vitrine__grille">
       <div class="vitrine__texte">
         <SceneLabel numero={v.numero} titre={v.titre} />
         <h3 id={`${v.id}-titre`} class="vitrine__phrase" data-vitrine-phrase>
