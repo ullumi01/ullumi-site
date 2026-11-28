@@ -1,0 +1,62 @@
+---
+/**
+ * Gabarit de la démo « Maison Barber » (salon de barbier, fictif).
+ * Direction éditoriale : une revue imprimée. Playfair Display en grand,
+ * vert auvent, crème, laiton ; filets, colonnes, numéros de rubrique.
+ */
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import './barbier.css';
+import Demo from '../../layouts/Demo.astro';
+import { base, salon, navigation } from './contenu';
+
+interface Props { title: string; description: string; page: string; }
+const { title, description, page } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BarberShop',
+  name: `${salon.nom} (entreprise fictive, démonstration ULLUMI)`,
+  description: 'Démonstration : salon de barbier fictif créé par ULLUMI.',
+  address: { '@type': 'PostalAddress', addressLocality: salon.ville, addressRegion: 'QC', addressCountry: 'CA' },
+  openingHours: ['Tu-Fr 10:00-20:00', 'Sa 09:00-17:00'],
+};
+const actif = (href: string) => (href === `${base}/` ? page === 'salon' : href.includes(`/${page}/`));
+---
+<Demo title={title} description={description} entreprise={salon.nom} themeColor="#1E3A2F" jsonLd={jsonLd} bodyClass="mb">
+  <header class="mb-tete">
+    <div class="mb-cadre mb-tete__haut">
+      <p class="mb-tete__numero">N° 01 · {salon.quartier}</p>
+      <a class="mb-tete__titre" href={`${base}/`} aria-label={`${salon.nom}, accueil`}>Maison <em>Barber</em></a>
+      <a class="mb-tete__reserver" href={`${base}/reservation/`}>Réserver</a>
+    </div>
+    <nav class="mb-cadre mb-nav" aria-label="Navigation principale">
+      <ul>
+        {navigation.map((l) => <li><a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <slot />
+  </main>
+
+  <footer class="mb-pied">
+    <div class="mb-cadre mb-pied__grille">
+      <p class="mb-pied__titre">Maison <em>Barber</em></p>
+      <div>
+        <h2 class="mb-pied__rubrique">Heures</h2>
+        <dl>{salon.heures.map((h) => <><dt>{h.jours}</dt><dd>{h.heures}</dd></>)}</dl>
+      </div>
+      <div>
+        <h2 class="mb-pied__rubrique">Le salon</h2>
+        <p>{salon.quartier}, {salon.ville} (adresse fictive)</p>
+        <p>Téléphone (fictif) : {salon.telephone}</p>
+      </div>
+    </div>
+    <p class="mb-cadre mb-pied__ullumi">Salon fictif, créé pour une démonstration : coordonnées, tarifs et barbiers fictifs. Site conçu par <a href="/">ULLUMI</a>, studio web à Longueuil.</p>
+  </footer>
+</Demo>
+
+<script>
+  import './barbier';
+</script>

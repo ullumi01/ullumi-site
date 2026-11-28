@@ -34,7 +34,7 @@ export const services = [
  */
 export const demos = [
   { nom: 'Atelier Rive-Sud', secteur: 'Rénovation résidentielle', url: '/demos/renovation/' },
-  { nom: 'Maison Barber', secteur: 'Salon de barbier', url: '' },
+  { nom: 'Maison Barber', secteur: 'Salon de barbier', url: '/demos/barbier/' },
   { nom: 'Atelier Mécanique 132', secteur: 'Garage automobile', url: '' },
 ] as const;
 

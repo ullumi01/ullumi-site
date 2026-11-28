@@ -1,0 +1,50 @@
+---
+import Gabarit from '../../../demos/barbier/Gabarit.astro';
+import { base, carte, salon } from '../../../demos/barbier/contenu';
+import { prix } from '../../../demos/barbier/format';
+const vedettes = [carte[0]!.soins[0]!, carte[1]!.soins[1]!, carte[2]!.soins[0]!];
+---
+<Gabarit page="salon" title="Barbier à Longueuil · Maison Barber (démo)"
+  description="Démonstration ULLUMI : Maison Barber, salon de barbier fictif du Vieux-Longueuil. Coupes, barbe, rasage à la serviette chaude et réservation en ligne simulée.">
+  <article class="mb-une" aria-labelledby="mb-titre">
+    <div class="mb-cadre mb-une__grille">
+      <figure class="mb-une__photo">
+        <img src="/media/images/vit-02-on-800.webp" srcset="/media/images/vit-02-on-480.webp 480w, /media/images/vit-02-on-800.webp 800w, /media/images/vit-02-on.webp 1122w"
+          sizes="(min-width: 960px) 38vw, 92vw" width="1122" height="1402" fetchpriority="high"
+          alt="La vitrine du salon le soir : un fauteuil de barbier en cuir devant un miroir doré, sous des suspensions chaudes." />
+        <figcaption>Le salon, un soir d’automne. Image de démonstration.</figcaption>
+      </figure>
+      <div class="mb-une__texte">
+        <p class="mb-rubrique">À la une</p>
+        <h1 id="mb-titre" class="mb-titre-1">L’art du <em>geste juste.</em></h1>
+        <p class="mb-chapeau">Coupes, barbes et rasages à la serviette chaude, au cœur du {salon.quartier}. Un seul fauteuil, aucune précipitation.</p>
+        <div class="mb-colonnes">
+          <p>On vient chez Maison Barber pour une coupe nette et pour une demi-heure à soi. Le rendez-vous se prend en ligne en moins d’une minute ; l’attente, elle, n’existe pas.</p>
+          <p>Chaque visite commence par une question : qu’est-ce qui ne vous plaît plus ? Le reste suit, au ciseau, à la tondeuse ou au rasoir droit.</p>
+        </div>
+        <a class="mb-bouton" href={`${base}/reservation/`}>Réserver un fauteuil</a>
+      </div>
+    </div>
+  </article>
+
+  <aside class="mb-citation" aria-label="La philosophie du salon">
+    <blockquote class="mb-cadre"><p>« Une coupe, ça s’écoute avant de se faire. »</p><footer>La règle de la maison</footer></blockquote>
+  </aside>
+
+  <section class="mb-section" aria-labelledby="mb-carte">
+    <div class="mb-cadre">
+      <header class="mb-entete"><p class="mb-rubrique">La carte</p><h2 id="mb-carte" class="mb-titre-2">Trois rendez-vous <em>de la maison</em></h2></header>
+      <ol class="mb-trois" role="list">
+        {vedettes.map((s, i) => (
+          <li class="mb-apparait">
+            <span class="mb-trois__n" aria-hidden="true">{['I', 'II', 'III'][i]}</span>
+            <h3>{s.nom}</h3>
+            <p>{s.detail}</p>
+            <p class="mb-trois__prix">{prix(s.prix)} · {s.duree} min</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mb-suite"><a href={`${base}/tarifs/`}>Toute la carte et les tarifs</a></p>
+    </div>
+  </section>
+</Gabarit>

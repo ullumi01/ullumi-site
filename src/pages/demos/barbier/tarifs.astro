@@ -1,0 +1,31 @@
+---
+import Gabarit from '../../../demos/barbier/Gabarit.astro';
+import { base, carte } from '../../../demos/barbier/contenu';
+import { prix } from '../../../demos/barbier/format';
+---
+<Gabarit page="tarifs" title="Tarifs : coupe, barbe, rasage · Maison Barber (démo)"
+  description="Démonstration ULLUMI : la carte et les tarifs fictifs de Maison Barber, salon de barbier à Longueuil.">
+  <section class="mb-section mb-section--carte" aria-labelledby="mb-titre">
+    <div class="mb-cadre mb-carte">
+      <header class="mb-entete">
+        <p class="mb-rubrique">Tarifs</p>
+        <h1 id="mb-titre" class="mb-titre-1">La <em>carte.</em></h1>
+        <p class="mb-chapeau">Taxes en sus. Tarifs fictifs, à titre de démonstration.</p>
+      </header>
+      {carte.map((r) => (
+        <section class="mb-rubrique-carte mb-apparait" aria-labelledby={`r-${r.rubrique}`}>
+          <h2 id={`r-${r.rubrique}`} class="mb-titre-3">{r.rubrique}</h2>
+          <ul class="mb-menu" role="list">
+            {r.soins.map((s) => (
+              <li>
+                <p class="mb-menu__ligne"><span class="mb-menu__nom">{s.nom}</span><span class="mb-menu__points" aria-hidden="true"></span><span class="mb-menu__prix">{prix(s.prix)}</span></p>
+                <p class="mb-menu__detail">{s.detail} <span>{s.duree} min</span></p>
+                <a class="mb-menu__lien" href={`${base}/reservation/?soin=${s.id}`}>Réserver<span class="mb-cache"> : {s.nom}</span></a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Gabarit>

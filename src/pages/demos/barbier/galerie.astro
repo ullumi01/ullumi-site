@@ -1,0 +1,42 @@
+---
+/** Galerie : des détails du salon, recadrés dans la photographie de démonstration (aucune image inventée). */
+import Gabarit from '../../../demos/barbier/Gabarit.astro';
+import { galerie } from '../../../demos/barbier/contenu';
+const src = '/media/images/vit-02-on-800.webp';
+const srcset = '/media/images/vit-02-on-800.webp 800w, /media/images/vit-02-on.webp 1122w';
+---
+<Gabarit page="galerie" title="Galerie du salon · Maison Barber (démo)"
+  description="Démonstration ULLUMI : la galerie éditoriale de Maison Barber, salon de barbier fictif à Longueuil.">
+  <section class="mb-section" aria-labelledby="mb-titre">
+    <div class="mb-cadre">
+      <header class="mb-entete">
+        <p class="mb-rubrique">Galerie</p>
+        <h1 id="mb-titre" class="mb-titre-1">Le salon, <em>en détails.</em></h1>
+        <p class="mb-chapeau">Cinq regards sur le même lieu. Touchez une image pour l’agrandir.</p>
+      </header>
+      <ul class="mb-galerie" role="list">
+        {galerie.map((g, i) => (
+          <li class={`mb-galerie__item mb-galerie__item--${i + 1} mb-apparait`}>
+            <button type="button" class="mb-galerie__bouton" data-mb-agrandir={i} aria-label={`Agrandir : ${g.titre}`}>
+              <span class={`mb-cadrage mb-cadrage--${g.cadre}`}><img src={src} srcset={srcset} sizes="(min-width: 960px) 45vw, 92vw" width="1122" height="1402" alt="" loading="lazy" decoding="async" /></span>
+            </button>
+            <p class="mb-galerie__legende"><strong>{g.titre}.</strong> {g.texte}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mb-note">Ces vues sont des recadrages d’une seule image de démonstration : le salon n’existe pas.</p>
+    </div>
+  </section>
+
+  <dialog class="mb-visionneuse" data-mb-visionneuse aria-label="Image agrandie">
+    <figure>
+      <span class="mb-cadrage mb-cadrage--grand" data-mb-cadrage><img src={src} srcset={srcset} sizes="90vw" width="1122" height="1402" alt="" /></span>
+      <figcaption data-mb-legende></figcaption>
+    </figure>
+    <div class="mb-visionneuse__actions">
+      <button type="button" data-mb-precedente>Précédente</button>
+      <button type="button" data-mb-suivante>Suivante</button>
+      <button type="button" data-mb-fermer>Fermer</button>
+    </div>
+  </dialog>
+</Gabarit>

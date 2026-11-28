@@ -1,0 +1,76 @@
+---
+/**
+ * Réservation SIMULÉE : soin, barbier, jour, heure, puis confirmation.
+ * Aucune donnée envoyée ni conservée ; sans JavaScript, la réservation est
+ * désactivée et la carte reste consultable.
+ */
+import Gabarit from '../../../demos/barbier/Gabarit.astro';
+import { carte, barbiers } from '../../../demos/barbier/contenu';
+import { prix } from '../../../demos/barbier/format';
+const soins = carte.flatMap((r) => r.soins);
+---
+<Gabarit page="reservation" title="Réserver en ligne · Maison Barber (démo)"
+  description="Démonstration ULLUMI : réservation en ligne simulée pour un salon de barbier fictif à Longueuil.">
+  <section class="mb-section" aria-labelledby="mb-titre">
+    <div class="mb-cadre mb-resa">
+      <header class="mb-entete">
+        <p class="mb-rubrique">Réserver</p>
+        <h1 id="mb-titre" class="mb-titre-1">Votre <em>fauteuil.</em></h1>
+        <p class="mb-chapeau">Quatre choix, une confirmation. Démonstration : aucune réservation n’est enregistrée.</p>
+      </header>
+
+      <form class="mb-resa__form" data-mb-resa novalidate>
+        <fieldset class="mb-resa__etape">
+          <legend><span>I.</span> Le soin</legend>
+          <div class="mb-resa__soins">
+            {soins.map((s, i) => (
+              <label class="mb-carte-choix">
+                <input type="radio" name="soin" value={s.id} data-duree={s.duree} data-prix={s.prix} checked={i === 0} />
+                <span class="mb-carte-choix__nom">{s.nom}</span>
+                <span class="mb-carte-choix__meta">{s.duree} min · {prix(s.prix)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="mb-resa__etape">
+          <legend><span>II.</span> Le barbier</legend>
+          <div class="mb-resa__ligne">
+            {barbiers.map((b, i) => (
+              <label class="mb-pastille"><input type="radio" name="barbier" value={b.id} checked={i === 0} /> <span>{b.nom}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="mb-resa__etape">
+          <legend><span>III.</span> Le jour</legend>
+          <div class="mb-resa__jours" data-mb-jours><p class="mb-note">Activez JavaScript pour voir les disponibilités simulées.</p></div>
+        </fieldset>
+
+        <fieldset class="mb-resa__etape">
+          <legend><span>IV.</span> L’heure</legend>
+          <div class="mb-resa__heures" data-mb-heures aria-live="polite"><p class="mb-note">Choisissez d’abord un jour.</p></div>
+        </fieldset>
+
+        <div class="mb-resa__recap" aria-live="polite">
+          <p class="mb-rubrique">Votre rendez-vous</p>
+          <p class="mb-resa__recap-texte" data-mb-recap>Choisissez un jour et une heure.</p>
+          <div class="mb-champ">
+            <label for="mb-prenom">Prénom (fictif)</label>
+            <input id="mb-prenom" name="prenom" type="text" autocomplete="off" required />
+          </div>
+          <p class="mb-erreur" data-mb-erreur role="alert"></p>
+          <button class="mb-bouton" type="button" data-mb-confirmer disabled>Confirmer (simulation)</button>
+          <p class="mb-note">N’entrez pas de vraies informations. Rien n’est envoyé.</p>
+        </div>
+      </form>
+
+      <div class="mb-resa__confirmation" data-mb-confirmation hidden tabindex="-1">
+        <p class="mb-rubrique">Réservation simulée</p>
+        <h2 class="mb-titre-2">À <em>bientôt</em>, dans un salon qui n’existe pas.</h2>
+        <p data-mb-confirmation-texte></p>
+        <p>Aucune donnée n’a été envoyée. Sur un vrai site, Maison Barber recevrait la réservation et vous enverrait un rappel.</p>
+      </div>
+    </div>
+  </section>
+</Gabarit>

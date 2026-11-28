@@ -2,7 +2,10 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
-const pages = ['/demos/renovation/', '/demos/renovation/services/', '/demos/renovation/projets/', '/demos/renovation/soumission/'];
+const pages = [
+  '/demos/renovation/', '/demos/renovation/services/', '/demos/renovation/projets/', '/demos/renovation/soumission/',
+  '/demos/barbier/', '/demos/barbier/tarifs/', '/demos/barbier/galerie/', '/demos/barbier/reservation/',
+];
 
 for (const chemin of pages) {
   for (const largeur of [320, 390, 768, 1440]) {
@@ -92,4 +95,38 @@ test("démo rénovation : une seule étape de la soumission visible à la fois",
   await expect(page.locator("[data-ars-etape]:visible")).toHaveCount(1);
   await expect(page.locator("[data-ars-confirmation]")).toBeHidden();
   await expect(page.locator("[data-ars-precedent]")).toBeHidden();
+});
+
+test('démo barbier : la vitrine mène à la démonstration', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#barbier [data-demo-lien="barbier"]')).toHaveAttribute('href', '/demos/barbier/');
+});
+
+test('démo barbier : galerie au clavier et réservation simulée sans aucun envoi', async ({ page }) => {
+  const envois: string[] = [];
+  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith('http://localhost:4701/')) envois.push(`${r.method()} ${r.url()}`); });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/demos/barbier/galerie/');
+  await page.locator('[data-mb-agrandir="0"]').click();
+  const visionneuse = page.locator('[data-mb-visionneuse]');
+  await expect(visionneuse).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(visionneuse.locator('[data-mb-legende]')).toContainText('Le miroir');
+  await page.keyboard.press('Escape');
+  await expect(visionneuse).toBeHidden();
+
+  await page.goto('/demos/barbier/reservation/?soin=rasage');
+  await expect(page.locator('input[name="soin"][value="rasage"]')).toBeChecked();
+  const confirmer = page.locator('[data-mb-confirmer]');
+  await expect(confirmer).toBeDisabled();
+  await page.locator('.mb-jour').first().click();
+  await page.locator('.mb-heure:not(:has(input:disabled))').first().click();
+  await expect(page.locator('[data-mb-recap]')).toContainText('Rasage à la serviette chaude');
+  await confirmer.click();
+  await expect(page.locator('[data-mb-erreur]')).toContainText('prénom');
+  await page.locator('#mb-prenom').fill('Test');
+  await confirmer.click();
+  await expect(page.locator('[data-mb-confirmation]')).toBeVisible();
+  await expect(page.locator('[data-mb-confirmation]')).toContainText('Aucune donnée n’a été envoyée');
+  expect(envois).toEqual([]);
 });

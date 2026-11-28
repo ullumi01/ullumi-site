@@ -113,3 +113,4 @@ if (demande) {
   demande.addEventListener('submit', (e) => e.preventDefault());
   afficher();
 }
+export {};
