@@ -40,7 +40,7 @@ import '../styles/cinematic.css';
         <p class="reveal">Ces commerces sont <strong>fictifs</strong>. Ce sont des concepts qui me servent à montrer ce que je peux faire, pas des clients. Chacun a son site de démonstration.</p>
       </div>
     </section>
-    {vitrines.map((v) => <Storefront vitrine={v} />)}
+    {vitrines.map((v, i) => <Storefront vitrine={v} suivie={i < vitrines.length - 1} />)}
     {/* Point culminant : la rue de la scène 01, enfin allumée. */}
     <Eveil />
 

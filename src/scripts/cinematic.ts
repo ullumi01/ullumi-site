@@ -53,7 +53,24 @@ if (html.classList.contains('js')) {
   });
 
   // Les images différées peuvent changer les hauteurs : on recalcule une fois tout chargé.
-  window.addEventListener('load', () => ScrollTrigger.refresh());
+  // Arrivée par une ancre (/#barbier-demo…) : le saut initial du navigateur est doux
+  // (scroll-behavior: smooth) et, sur un appareil chargé, il est interrompu par les
+  // recalculs de mise en page : la page s'arrêtait avant la vitre révélée. Une fois tout
+  // mesuré, on se pose exactement sur l'ancre, sans animation. Pas au retour arrière :
+  // le navigateur y restaure lui-même la position.
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  const surAncre = () => {
+    if (navigation?.type === 'back_forward') return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    const cible = id ? document.getElementById(id) : null;
+    cible?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  };
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+    surAncre();
+    // Défilement doux (liens du menu) seulement maintenant : global.css le retient jusque-là.
+    requestAnimationFrame(() => html.classList.add('defilement-doux'));
+  });
   // Retour arrière (cache de navigation) ou retour d'un onglet en arrière-plan :
   // la page reprend où elle était, les montages sont remesurés à la position courante.
   window.addEventListener('pageshow', (e) => { if (e.persisted) ScrollTrigger.refresh(); });

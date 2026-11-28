@@ -13,8 +13,8 @@ import SceneLabel from './SceneLabel.astro';
 import GoldenLight from './GoldenLight.astro';
 import type { Vitrine } from '../../config/scenes';
 
-interface Props { vitrine: Vitrine; }
-const { vitrine: v } = Astro.props;
+interface Props { vitrine: Vitrine; /** Une autre vitrine suit (fondu enchaîné) : la course du montage est plus courte. */ suivie?: boolean; }
+const { vitrine: v, suivie = false } = Astro.props;
 const demoEnLigne = v.demo.url.startsWith('/demos/') || v.demo.url.startsWith('https://');
 const apercu = (l: number) => `/media/images/apercu-${v.id}-${l}.webp`;
 const apercuExiste = demoEnLigne && fs.existsSync(path.join(process.cwd(), 'public', apercu(960)));
@@ -22,7 +22,7 @@ const large = (etat: 'on' | 'off') => `/media/images/${v.large}-${etat}-640.webp
 const portrait = (etat: 'on' | 'off') => `/media/images/${v.image}-${etat}-480.webp 480w, /media/images/${v.image}-${etat}-800.webp 800w, /media/images/${v.image}-${etat}.webp 1122w`;
 const r = v.realisation;
 ---
-<section class:list={['scene scene--longue vitrine', `vitrine--${v.id}`, `vitrine--texte-${r.texte}`, { 'vitrine--apercu': apercuExiste }]} id={v.id}
+<section class:list={['scene scene--longue vitrine', `vitrine--${v.id}`, `vitrine--texte-${r.texte}`, { 'vitrine--apercu': apercuExiste, 'vitrine--suivie': suivie }]} id={v.id}
   data-scene={`${v.numero} · ${v.titre}`} data-vitrine data-demo={v.id} aria-labelledby={`${v.id}-titre`}>
   {/* Retour depuis la démo (/#<id>-demo) : l'ancre est posée au moment où le site
       apparaît derrière la vitre ; le défilement natif suffit, aucun script. */}

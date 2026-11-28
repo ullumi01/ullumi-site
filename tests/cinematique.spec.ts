@@ -8,7 +8,8 @@ async function allerDans(page: import('@playwright/test').Page, selecteur: strin
   await page.evaluate(([s, f]) => {
     const el = document.querySelector<HTMLElement>(s as string)!;
     const haut = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo(0, haut + (f as number) * (el.offsetHeight - window.innerHeight));
+    // Saut instantané : le défilement doux du site rendrait la position dépendante du temps.
+    window.scrollTo({ top: haut + (f as number) * (el.offsetHeight - window.innerHeight), behavior: 'instant' });
   }, [selecteur, fraction]);
 }
 
@@ -423,17 +424,23 @@ test('changement de format en cours de visite (rotation, fenêtre) : montages re
 });
 
 // Sprint 02 (V6 maître) : robustesse du moteur.
-for (const [largeur, hauteur] of [[1440, 900], [390, 844]] as const) {
-  test(`retour depuis la démo (/#barbier-demo) à ${largeur} px : la vitrine est allumée et le site révélé`, async ({ page }) => {
-    const erreurs: string[] = [];
-    page.on('pageerror', (e) => erreurs.push(e.message));
-    await page.setViewportSize({ width: largeur, height: hauteur });
-    await page.goto('/#barbier-demo');
-    await expect(page.locator('html')).toHaveClass(/cine-pret/);
-    await expect.poll(() => page.locator('#barbier [data-apercu]').evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 8000 }).toBeGreaterThan(0.9);
-    await expect(page.locator('#barbier [data-demo-lien]')).toBeInViewport();
-    expect(erreurs).toEqual([]);
-  });
+for (const [largeur, hauteur] of [[1440, 900], [390, 844], [360, 800], [1920, 1080]] as const) {
+  for (const id of ['renovation', 'barbier', 'garage']) {
+    test(`retour depuis la démo (/#${id}-demo) à ${largeur}×${hauteur} : site révélé, lien visible et cliquable`, async ({ page }) => {
+      const erreurs: string[] = [];
+      page.on('pageerror', (e) => erreurs.push(e.message));
+      await page.setViewportSize({ width: largeur, height: hauteur });
+      await page.goto(`/#${id}-demo`);
+      await expect(page.locator('html')).toHaveClass(/cine-pret/);
+      await expect.poll(() => page.locator(`#${id} [data-apercu]`).evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 8000 }).toBeGreaterThan(0.9);
+      // Visible (pas seulement dans le cadre) : le texte d'une vitrine est masqué pendant le fondu enchaîné.
+      const lien = page.locator(`#${id} [data-demo-lien]`);
+      await expect(lien).toBeInViewport();
+      await expect(lien).toBeVisible();
+      await expect.poll(() => lien.evaluate((e) => Number(getComputedStyle(e.closest('.vitrine__grille')!).opacity))).toBeGreaterThan(0.9);
+      expect(erreurs).toEqual([]);
+    });
+  }
 }
 
 test('rechargement au milieu du parcours : la scène reprend à la même position, sans saut ni erreur', async ({ page }) => {
@@ -463,12 +470,29 @@ test('aller vers une démo puis retour arrière du navigateur : la vitrine est i
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.locator('html')).toHaveClass(/cine-pret/);
-  await allerDans(page, '#renovation', 0.95);
-  await page.waitForTimeout(800);
-  await page.locator('#renovation [data-demo-lien]').click();
+  // Parcours réel : la personne défile jusqu’à la vitre révélée (avant le fondu vers la
+  // vitrine suivante, où le texte se retire), puis ouvre la démo.
+  await allerDans(page, '#renovation', 0.8);
+  const lien = page.locator('#renovation [data-demo-lien]');
+  await expect(lien).toBeInViewport();
+  await expect(lien).toBeVisible();
+  await lien.click();
   await expect(page).toHaveURL(/\/demos\/renovation\/$/);
   await page.goBack();
   await expect(page.locator('html')).toHaveClass(/cine-pret/);
   await expect.poll(() => page.locator('#renovation [data-apercu]').evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 6000 }).toBeGreaterThan(0.9);
   expect(erreurs).toEqual([]);
+});
+
+test("lien de retour d’une démo : on arrive pile sur la vitre révélée (saut immédiat, pas de défilement doux interrompu)", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const id of ["renovation", "barbier", "garage"]) {
+    await page.goto(`/demos/${id}/`);
+    await page.locator(".bandeau-demo a").click();
+    await expect(page).toHaveURL(new RegExp(`/#${id}-demo$`));
+    await expect.poll(() => page.locator(`#${id} [data-apercu]`).evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 8000 }).toBeGreaterThan(0.9);
+    await expect(page.locator(`#${id} [data-demo-lien]`)).toBeVisible();
+  }
+  // Une fois la page mesurée, le défilement doux revient pour les liens du menu.
+  await expect(page.locator("html")).toHaveClass(/defilement-doux/);
 });
