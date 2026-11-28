@@ -2,6 +2,10 @@ import { defineConfig, devices } from '@playwright/test';
 
 // PW_CHROMIUM_PATH : facultatif, pour utiliser un Chromium déjà installé.
 const executablePath = process.env['PW_CHROMIUM_PATH'];
+// PORT : facultatif (4701 par défaut), pour faire tourner deux copies du dépôt côte à côte
+// sans que l'une teste le site de l'autre (reuseExistingServer).
+const port = Number(process.env['PORT'] ?? 4701);
+const base = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: './tests',
@@ -9,14 +13,14 @@ export default defineConfig({
   forbidOnly: !!process.env['CI'],
   reporter: process.env['CI'] ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:4701',
+    baseURL: base,
     trace: 'off',
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'node tests/serveur.mjs',
-    url: 'http://localhost:4701',
+    command: `PORT=${port} node tests/serveur.mjs`,
+    url: base,
     reuseExistingServer: !process.env['CI'],
   },
 });

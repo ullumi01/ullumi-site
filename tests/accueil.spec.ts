@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+const ORIGINE = `http://localhost:${process.env['PORT'] ?? 4701}/`;
 
 const largeurs = [320, 390, 768, 1024, 1440, 1920];
 const pages = ['/', '/confidentialite'];
@@ -125,7 +126,7 @@ for (const [l, h] of [[360, 800], [390, 844], [430, 932], [768, 1024], [1440, 90
     test(`premier écran ${l}×${h}${js ? '' : ' sans JavaScript'} : promesse et deux appels à l'action visibles sans défiler`, async ({ browser }) => {
       const ctx = await browser.newContext({ viewport: { width: l, height: h }, javaScriptEnabled: js });
       const page = await ctx.newPage();
-      await page.goto('http://localhost:4701/');
+      await page.goto(ORIGINE);
       await page.waitForTimeout(js ? 1800 : 300);
       for (const sel of ['h1', '.intro__actions a[href="#realisations"]', '.intro__actions a[href="#forfaits"]']) {
         const box = (await page.locator(sel).boundingBox())!;

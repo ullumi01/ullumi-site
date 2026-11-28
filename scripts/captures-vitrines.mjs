@@ -14,7 +14,7 @@ for (const [l, h] of tailles) {
   const page = await navigateur.newPage({ viewport: { width: l, height: h } });
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(String(e)));
-  await page.goto('http://localhost:4701/', { waitUntil: 'networkidle' });
+  await page.goto((process.env['BASE_URL'] ?? 'http://localhost:4701') + '/', { waitUntil: 'networkidle' });
   await page.waitForFunction(() => document.documentElement.classList.contains('cine-pret'));
   for (const id of ['renovation', 'barbier', 'garage']) {
     for (const f of etapes) {

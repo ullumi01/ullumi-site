@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+const ORIGINE = `http://localhost:${process.env['PORT'] ?? 4701}/`;
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 
@@ -267,7 +268,7 @@ test('Golden Light : le point de l’intro s’ouvre puis passe le relais au fil
 test('Golden Light : éclairage statique sur mobile tactile', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage();
-  await page.goto('http://localhost:4701/');
+  await page.goto(ORIGINE);
   const p = page.locator('[data-projecteur]');
   await expect(page.locator('html')).toHaveClass(/cine-pret/);
   await expect(p).toBeVisible();

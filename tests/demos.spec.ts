@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+const ORIGINE = `http://localhost:${process.env['PORT'] ?? 4701}/`;
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 const pages = [
@@ -46,7 +47,7 @@ test('démo : la vitrine Rénovation mène à la démonstration', async ({ page 
 
 test('démo rénovation : menu mobile, estimateur et soumission simulés sans aucun envoi', async ({ page }) => {
   const envois: string[] = [];
-  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith('http://localhost:4701/')) envois.push(`${r.method()} ${r.url()}`); });
+  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith(ORIGINE)) envois.push(`${r.method()} ${r.url()}`); });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/demos/renovation/soumission/?type=sous-sol');
 
@@ -107,7 +108,7 @@ test('démo barbier : la vitrine mène à la démonstration', async ({ page }) =
 
 test('démo barbier : galerie au clavier et réservation simulée sans aucun envoi', async ({ page }) => {
   const envois: string[] = [];
-  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith('http://localhost:4701/')) envois.push(`${r.method()} ${r.url()}`); });
+  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith(ORIGINE)) envois.push(`${r.method()} ${r.url()}`); });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/demos/barbier/galerie/');
   await page.locator('[data-mb-agrandir="0"]').click();
@@ -141,7 +142,7 @@ test('démo garage : la vitrine mène à la démonstration', async ({ page }) =>
 
 test('démo garage : planificateur et rendez-vous simulés sans aucun envoi', async ({ page }) => {
   const envois: string[] = [];
-  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith('http://localhost:4701/')) envois.push(`${r.method()} ${r.url()}`); });
+  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith(ORIGINE)) envois.push(`${r.method()} ${r.url()}`); });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/demos/garage/entretien/');
   const huile = page.locator('[data-id="huile"] .am-jauge__texte');
