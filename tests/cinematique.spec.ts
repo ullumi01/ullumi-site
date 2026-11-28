@@ -45,6 +45,22 @@ test('la vitrine s’allume au défilement, sans changer de place', async ({ pag
   await expect(page.locator('#renovation')).toHaveClass(/allume/);
 });
 
+test('mobile : chaque scène de vitrine garde son texte au premier plan pendant la révélation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  for (const id of ['renovation', 'barbier', 'garage']) {
+    await allerDans(page, `#${id}`, 0.8);
+    await page.waitForTimeout(800);
+    const sceneAuPremierPlan = await page.locator(`#${id} [data-vitrine-phrase]`).evaluate((element) => {
+      const r = element.getBoundingClientRect();
+      const x = Math.min(window.innerWidth - 2, Math.max(2, r.left + r.width / 2));
+      const y = Math.min(window.innerHeight - 2, Math.max(2, r.top + r.height / 2));
+      return document.elementFromPoint(x, y)?.closest('[data-vitrine]')?.id;
+    });
+    expect(sceneAuPremierPlan, id).toBe(id);
+  }
+});
+
 for (const [largeur, hauteur] of [[1440, 900], [390, 844]] as const) {
   test(`les trois vitrines s’allument puis s’éteignent au retour, sans déformation (${largeur} px)`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: hauteur });
