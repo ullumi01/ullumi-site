@@ -132,11 +132,14 @@ export function initVitrines(mouvement: boolean): () => void {
       if (!apercu) return { scale: cadrage * 1.12, x: depart().x, y: depart().y };
       const v = vitreEnPixels(camera, apercu);
       const cible = etroit ? 0.88 : 0.61;
-      const scale = Math.min(3.4, Math.max(cadrage, (cible * W) / v.l));
       const tx = etroit ? W / 2 : (texteADroite ? 0.335 : 0.665) * W;
       const ty = etroit ? H * 0.31 : H / 2; // téléphone : la vitre au-dessus du texte
       const vx = v.x + v.l / 2;
       const vy = v.y + v.h / 2;
+      // Téléphone : une vitre basse dans l'image (garage) ne peut monter à ty sans découvrir
+      // le bas du plan ; on zoome juste assez pour qu'elle y parvienne, sinon elle couvre le texte.
+      const monter = etroit && vy > ty ? (H - ty) / (H - vy) : 0;
+      const scale = Math.min(3.4, Math.max(cadrage, (cible * W) / v.l, monter));
       return { scale, x: borne(tx - W / 2 - scale * (vx - W / 2), scale, W), y: borne(ty - H / 2 - scale * (vy - H / 2), scale, H) };
     };
 

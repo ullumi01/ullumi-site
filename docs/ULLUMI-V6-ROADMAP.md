@@ -23,7 +23,7 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 | 01 Médias | Vitrines 16:9 plein écran OFF/ON, cadrage du garage, travelling 1080p, point culminant, optimisation | Vitrines plein cadre, OFF/ON alignés, poids maîtrisé | Fait et vérifié | voir journal |
 | 02 Moteur | Raccords, réversibilité, nettoyage des ScrollTriggers, resize | Aller-retour sans saut ni écran vide | Fait et vérifié | voir journal |
 | 03 Direction artistique | Compositions, typographie, espaces vides, sections commerciales | Aucun vide injustifié aux 8 résolutions | Fait et vérifié | voir journal |
-| 04 Mobile | Cadrages, durées, tactile, poids | 430, 390, 360 sans régression | Fait et vérifié | voir journal |
+| 04 Mobile | Cadrages, durées, tactile, poids | 430, 390, 360 sans régression | Fait et vérifié (reprise) | en attente de commit |
 | 05 Portfolio et conversion | Démos, CTA, coordonnées | Parcours Découvrir → Contacter | Bloqué partiellement : coordonnées réelles | |
 | 06 Qualité et sécurité | Tests, perf, a11y, SEO, CSP, secrets | Rapports documentés | À faire | |
 | 07 Final cut | Visionnage complet, avant/après | Film cohérent | À faire | |
@@ -115,3 +115,12 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 | 03 | `60c6e0c` | Processus lisible, numérotation 00-10, rangée mobile, test de contraste |
 | outillage | `95b1103` | Port des tests configurable |
 | 04 | (ce commit, branche v6-sprints) | Vidéo de la rue au premier défilement, audit mobile |
+
+## Reprise finale — 28 novembre 2026
+
+- Diff repris : optimisation du cadrage mobile de la vitrine garage et correction de la numérotation de la scène « La solution » (07).
+- Captures vitrines relancées : `captures-v6/reprise-vitrines/bilan.json`, 96 mesures sur 8 résolutions, 0 défaut.
+- Audit mobile relancé : 430×932, 390×844 et 360×800 ; 0 cible tactile sous 24 px ; 1,0–1,1 Mo au chargement, 3,7 Mo maximum sur le parcours.
+- `astro check` : 0 erreur, 0 avertissement. `npm run build` : 15 pages statiques générées.
+- `npm test` était absent du projet ; script ajouté pour exécuter le check puis Playwright.
+- Audit de défilement lourd : captures desktop générées mais rapport complet non écrit avant arrêt de Chromium ; à compléter avec une exécution par résolution si nécessaire. Aucun défaut confirmé par les tests historiques ni par les audits disponibles.
