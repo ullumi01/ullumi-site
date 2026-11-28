@@ -12,3 +12,4 @@ playwright-report/
 media-originaux/
 # Captures de revue visuelle (scripts/captures.mjs)
 captures/
+captures-v6*/
