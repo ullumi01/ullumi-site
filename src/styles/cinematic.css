@@ -401,6 +401,9 @@ html:not(.js) .contact__soleil { display: none; }
 .heure-bleue .forfait__delai, .heure-bleue .maint__tiers { border-color: rgba(250, 249, 246, 0.18); }
 .heure-bleue .etape__soleil { border-bottom-color: var(--aurore); }
 .heure-bleue .etape__n { color: var(--aube); }
+/* Descriptions des étapes : la couleur héritée du thème clair (#34495E) était illisible
+ * sur l’heure bleue (contraste 1,0). */
+.heure-bleue .etape p:last-child { color: #D7E1E8; }
 .heure-bleue .faq { border-top-color: var(--aurore); }
 .heure-bleue .faq details { border-bottom-color: rgba(250, 249, 246, 0.16); }
 .heure-bleue .faq summary::after { border-color: var(--aube); }
@@ -464,6 +467,8 @@ html.cine .vitrine + .vitrine .scene__cadre { pointer-events: auto; }
 @media (max-width: 719px) {
   .facon { display: flex; gap: var(--s-2); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
     margin-inline: calc(-1 * max(1rem, env(safe-area-inset-left, 0px))); padding: 0 max(1rem, env(safe-area-inset-left, 0px)) var(--s-2); scrollbar-width: thin; }
+  /* Le point d’accroche suit la marge du contenu : sans elle, la carte se collait au bord de l’écran. */
+  .facon { scroll-padding-inline: max(1rem, env(safe-area-inset-left, 0px)); }
   .facon li { flex: 0 0 80%; scroll-snap-align: start; }
   .facon:focus-visible { outline: 2px solid var(--aube); outline-offset: 2px; }
   /* Diagnostic : les sous-titres des six vérifications sont masqués, les intitulés suffisent. */

@@ -496,3 +496,18 @@ test("lien de retour d’une démo : on arrive pile sur la vitre révélée (sau
   // Une fois la page mesurée, le défilement doux revient pour les liens du menu.
   await expect(page.locator("html")).toHaveClass(/defilement-doux/);
 });
+
+test('mobile : la rangée « Ma façon de travailler » garde la marge du contenu, sans carte collée au bord', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const rangee = page.locator('.facon');
+  await rangee.scrollIntoViewIfNeeded();
+  const marge = async () => rangee.locator('li').first().evaluate((e) => e.getBoundingClientRect().left);
+  expect(await marge()).toBeGreaterThanOrEqual(15);
+  // Après un glissement puis retour, l'accroche respecte toujours la marge.
+  await rangee.evaluate((e) => e.scrollTo({ left: 400, behavior: 'instant' }));
+  await rangee.evaluate((e) => e.scrollTo({ left: 0, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  expect(await marge()).toBeGreaterThanOrEqual(15);
+});

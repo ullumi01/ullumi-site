@@ -117,11 +117,14 @@ export const vitrines: Vitrine[] = [
   },
 ];
 
-export const savoirFaire = { numero: '05', titre: 'Le savoir-faire' };
-export const diagnostic = { numero: '06', titre: 'Le diagnostic' };
+/** Storyboard V6 : 05 L'éveil, 06 Le savoir-faire, 07 La solution (forfaits, processus, diagnostic, FAQ), 08 L'aube, 09 Un nouveau départ, 10 La signature. */
+export const eveil = { numero: '05', titre: 'La rue s’éveille' };
+export const savoirFaire = { numero: '06', titre: 'Le savoir-faire' };
+export const solution = { numero: '07', titre: 'La solution' };
+export const diagnostic = { numero: '07', titre: 'Le diagnostic' };
 
 export const aube = {
-  numero: '07',
+  numero: '08',
   titre: 'L’aube',
   image: 'aub-01',
   video: 'vid-05-aube',

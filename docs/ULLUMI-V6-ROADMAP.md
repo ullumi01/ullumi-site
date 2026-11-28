@@ -22,7 +22,7 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 | 00 Reprise | Inspection, Git, médias, tests, point de restauration, backlog | Tests verts, état documenté, étiquette créée | Fait | voir journal |
 | 01 Médias | Vitrines 16:9 plein écran OFF/ON, cadrage du garage, travelling 1080p, point culminant, optimisation | Vitrines plein cadre, OFF/ON alignés, poids maîtrisé | Fait et vérifié | voir journal |
 | 02 Moteur | Raccords, réversibilité, nettoyage des ScrollTriggers, resize | Aller-retour sans saut ni écran vide | Fait et vérifié | voir journal |
-| 03 Direction artistique | Compositions, typographie, espaces vides, sections commerciales | Aucun vide injustifié aux 8 résolutions | À faire | |
+| 03 Direction artistique | Compositions, typographie, espaces vides, sections commerciales | Aucun vide injustifié aux 8 résolutions | Fait et vérifié | voir journal |
 | 04 Mobile | Cadrages, durées, tactile, poids | 430, 390, 360 sans régression | À faire | |
 | 05 Portfolio et conversion | Démos, CTA, coordonnées | Parcours Découvrir → Contacter | Bloqué partiellement : coordonnées réelles | |
 | 06 Qualité et sécurité | Tests, perf, a11y, SEO, CSP, secrets | Rapports documentés | À faire | |
@@ -76,6 +76,16 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
   - Tests : retour `/#barbier-demo` (1440 et 390), rechargement au milieu du parcours, aller-retour navigateur vers une démo.
 - Les 2 « écrans quasi vides » à 1920×1080 sont des pages de texte sobres (savoir-faire, forfaits), pas des écrans noirs : traités en Sprint 03 (densité).
 
+## Sprint 03 — détail
+
+- Reprise de l'autre agent (arrêté à la demande d'Ali) : ouverture plein écran avec Lucarne II, slogan et h1, raccord ouverture → rue, plan vertical natif de la rue sur téléphone, ancres de retour depuis les démos, forfaits en colonnes éditoriales (tarifs inchangés). Relu, testé, commité (`c2f6aec`, `12b3623`).
+- **Bug corrigé — étapes du processus invisibles** : les descriptions des quatre étapes gardaient la couleur du thème clair (#34495E) sur l'heure bleue, contraste 1,0 : l'œil voyait un grand vide sous les titres. axe-core ne le signalait pas (fond en dégradé, résultat « incomplet »). Nouveau test `tests/contraste.spec.ts` : tout le texte des sections sombres contre la teinte la plus claire du dégradé, seuils AA, 1440 et 390 px.
+- **Numérotation des scènes alignée sur le storyboard validé** (00 à 10) : il y avait deux « 04 » (garage, rue qui s'éveille) et deux « 06 ». Désormais 05 L'éveil, 06 Le savoir-faire, 07 La solution (forfaits, processus, diagnostic, FAQ), 08 L'aube, 09 Un nouveau départ, 10 La signature. Les numéros viennent tous de `config/scenes.ts`.
+- **Arrivée par une ancre** : le défilement doux du site, interrompu par les recalculs sur un appareil chargé, posait la page avant ou après la vitre révélée (4 échecs sur 12 en charge). Saut immédiat à l'arrivée, pose exacte une fois la page mesurée, défilement doux rétabli ensuite pour le menu. 0 échec sur 40 essais en charge.
+- **Mobile, « Ma façon de travailler »** : la rangée à faire glisser collait sa première carte au bord de l'écran (point d'accroche sans marge). Test de régression.
+- Écrans signalés « quasi vides » à 1920×1080 : vérifiés à l'œil, ce sont des pages de texte sobres (savoir-faire, forfaits), pas des vides.
+- `scripts/capture-sections.mjs` capture désormais en mouvement réduit : la mise en page complète, sans apparitions en attente.
+
 ## Blocages
 
 - Coordonnées professionnelles réelles (téléphone, courriel ou LinkedIn) : non fournies ; les boutons de contact restent masqués.
@@ -90,4 +100,7 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 |---|---|---|
 | 00 | `ea5db1a` | Reprise, feuille de route, script de performance |
 | 01 | `bf0242e` | Vitrines plein écran, garage recadré, fondu enchaîné, 3 tests de régression |
-| 02 | (ce commit) | Aube au défilement, reconstruction au changement de format, audit aller-retour |
+| 02 | `eb22eb7` | Aube au défilement, reconstruction au changement de format, audit aller-retour |
+| 02-03 (autre agent) | `c2f6aec` | Ouverture plein écran, raccord ouverture → rue, plan vertical natif |
+| reprise | `12b3623` | Ancres de retour fiables, forfaits éditoriaux |
+| 03 | (ce commit) | Processus lisible, numérotation 00-10, rangée mobile, test de contraste |

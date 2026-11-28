@@ -8,11 +8,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import SceneLabel from './SceneLabel.astro';
+import { eveil } from '../../config/scenes';
 const existe = fs.existsSync(path.join(process.cwd(), 'public/media/images/rue-01-allumee.webp'));
 const srcset = (n: string) => `/media/images/${n}-640.webp 640w, /media/images/${n}-1024.webp 1024w, /media/images/${n}.webp 1672w`;
 ---
 {existe && (
-  <section class="scene scene--longue eveil" id="eveil" data-scene="04 · La rue s’éveille" data-eveil aria-labelledby="eveil-titre">
+  <section class="scene scene--longue eveil" id="eveil" data-scene={`${eveil.numero} · ${eveil.titre}`} data-eveil aria-labelledby="eveil-titre">
     <div class="scene__cadre">
       <div class="eveil__plan" data-eveil-plan>
         <picture>
@@ -25,7 +26,7 @@ const srcset = (n: string) => `/media/images/${n}-640.webp 640w, /media/images/$
       </div>
       <span class="scene__voile" aria-hidden="true"></span>
       <div class="container eveil__texte">
-        <SceneLabel numero="04" titre="La rue s’éveille" />
+        <SceneLabel numero={eveil.numero} titre={eveil.titre} />
         <h2 id="eveil-titre" class="titre-cine" data-eveil-ligne>La même rue. <span>Enfin visible.</span></h2>
         <p class="eveil__sous" data-eveil-ligne>Une vitrine allumée en éclaire une autre. C’est ce que je construis pour les commerces d’ici.</p>
       </div>

@@ -5,6 +5,9 @@ import fs from 'node:fs';
 const [dossier, w, h] = process.argv.slice(2);
 fs.mkdirSync(dossier, { recursive: true });
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: +h } });
+// Les apparitions (.reveal) ne se jouent que dans la fenêtre : capturer en mouvement réduit
+// montre la mise en page complète de chaque section.
+await p.emulateMedia({ reducedMotion: 'reduce' });
 await p.goto((process.env.BASE_URL ?? 'http://localhost:4701') + '/'); await p.waitForTimeout(1500);
 await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
 const ids = await p.evaluate(() => [...document.querySelectorAll('main > section:not(.scene--longue):not(.intro)')].map((s, i) => { s.dataset.cap = String(i); return i; }));

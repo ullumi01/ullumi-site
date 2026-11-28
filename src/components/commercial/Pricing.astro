@@ -1,8 +1,9 @@
 ---
 import SectionHead from '../SectionHead.astro';
 import { forfaits, maintenance, money } from '../../config/offre';
+import { solution } from '../../config/scenes';
 ---
-<section class="section heure-bleue forfaits-section" data-scene="06 · La solution" aria-labelledby="forfaits">
+<section class="section heure-bleue forfaits-section" data-scene={`${solution.numero} · ${solution.titre}`} aria-labelledby="forfaits">
   <div class="container">
     <SectionHead id="forfaits" eyebrow="Forfaits" title="Des prix fixes, annoncés d’avance." lede="Prix en dollars canadiens, taxes en sus s’il y a lieu. Chaque projet commence par une soumission écrite." />
     <div class="forfaits">
