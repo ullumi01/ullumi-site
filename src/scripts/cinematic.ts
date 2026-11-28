@@ -10,6 +10,7 @@ import { initAmbiance, initFil, initRecit } from './scroll-narrative';
 import { initVitrines } from './storefront-light';
 import { arreterVideos, initVideos } from './scene-video';
 import { arreterProjecteur, initProjecteur } from './golden-light';
+import { initRaccords, initSoleils } from './raccords';
 
 const html = document.documentElement;
 
@@ -22,15 +23,17 @@ if (html.classList.contains('js')) {
   initFil();
   initVitrines(mouvement);
   initProjecteur(mouvement);
+  initSoleils();
   if (mouvement) {
     initRecit();
     initVideos();
+    initRaccords();
   }
 
   surReductionDemandee(() => {
     ScrollTrigger.getAll().forEach((t) => t.kill());
     gsap.set(
-      '[data-intro], [data-rue-camera], [data-rue-brume], [data-rue-ligne], [data-aube-nuit], .aube__horizon, [data-aube-ligne], [data-allumage], [data-lueur], [data-vitrine-phrase], [data-vitrine-profondeur], [data-intro-lumiere], .reveal',
+      '[data-intro], [data-rue-camera], [data-rue-brume], [data-rue-ligne], [data-aube-nuit], .aube__horizon, [data-aube-ligne], [data-allumage], [data-lueur], [data-vitrine-phrase], [data-vitrine-profondeur], [data-intro-lumiere], .vitrine .media__img, [data-contact-voile], [data-soleil] .point__halo, [data-signature-point], .signature .logo__point, .reveal',
       { clearProps: 'all' },
     );
     document.querySelectorAll('[data-vitrine]').forEach((v) => v.classList.add('allume'));

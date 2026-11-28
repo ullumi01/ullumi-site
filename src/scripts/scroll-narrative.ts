@@ -112,7 +112,7 @@ export function initRecit(): void {
       scrollTrigger: { trigger: aube, start: 'top bottom', end: 'bottom bottom', scrub: 0.8 },
     });
     if (nuit) tl.fromTo(nuit, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 0.2);
-    if (soleil) tl.fromTo(soleil, { y: 60, opacity: 0 }, { y: -10, opacity: 1, duration: 0.5, ease: 'power1.out' }, 0.25);
+    if (soleil) tl.fromTo(soleil, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power1.out' }, 0.25);
     lignes.forEach((ligne, i) => {
       tl.fromTo(ligne, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' }, 0.52 + i * 0.08);
     });

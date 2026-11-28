@@ -1,4 +1,12 @@
 ---
+/**
+ * Une vitrine : elle s'allume (OFF → ON), puis la caméra s'approche de la
+ * vitre et le site de démonstration du commerce apparaît derrière le verre
+ * (raccord vitrine → site web). L'aperçu n'existe que si la démo et sa capture
+ * existent (scripts/apercus-demos.mjs) ; sinon la vitrine reste allumée.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
 import SceneMedia from './SceneMedia.astro';
 import SceneLabel from './SceneLabel.astro';
 import GoldenLight from './GoldenLight.astro';
@@ -6,14 +14,24 @@ import type { Vitrine } from '../../config/scenes';
 
 interface Props { vitrine: Vitrine; inverse?: boolean; }
 const { vitrine: v, inverse = false } = Astro.props;
+const demoEnLigne = v.demo.url.startsWith('/demos/') || v.demo.url.startsWith('https://');
+const apercu = (l: number) => `/media/images/apercu-${v.id}-${l}.webp`;
+const apercuExiste = demoEnLigne && fs.existsSync(path.join(process.cwd(), 'public', apercu(960)));
 ---
-<section class:list={['scene scene--longue vitrine', { 'vitrine--inverse': inverse }]} id={v.id}
+<section class:list={['scene scene--longue vitrine', { 'vitrine--inverse': inverse, 'vitrine--apercu': apercuExiste }]} id={v.id}
   data-scene={`${v.numero} · ${v.titre}`} data-vitrine data-demo={v.id} aria-labelledby={`${v.id}-titre`}>
   <div class="scene__cadre vitrine__cadre">
     <span class="vitrine__lueur" data-lueur aria-hidden="true"></span>
     <div class="container vitrine__grille">
       <SceneMedia image={v.image} format="portrait" paire alt={v.altEteinte}
-        sizes="(min-width: 960px) 42vw, (min-width: 600px) 60vw, 82vw" class="vitrine__media" profondeur />
+        sizes="(min-width: 960px) 42vw, (min-width: 600px) 60vw, 82vw" class="vitrine__media" profondeur>
+        {apercuExiste && (
+          <div class="media__apercu" data-apercu data-fenetre={v.fenetre.join(',')} aria-hidden="true">
+            <img src={apercu(640)} srcset={`${apercu(640)} 640w, ${apercu(960)} 960w`} sizes="(min-width: 960px) 25vw, 50vw"
+              width="960" height="603" alt="" loading="lazy" decoding="async" />
+          </div>
+        )}
+      </SceneMedia>
       <div class="vitrine__texte">
         <SceneLabel numero={v.numero} titre={v.titre} />
         <h3 id={`${v.id}-titre`} class="vitrine__phrase" data-vitrine-phrase>
@@ -24,7 +42,7 @@ const { vitrine: v, inverse = false } = Astro.props;
           {v.demo.nom} · {v.demo.secteur}
         </p>
         {/* Démonstration : renseigner son adresse dans config/offre.ts (/demos/… ou https://…). */}
-        {(v.demo.url.startsWith('/demos/') || v.demo.url.startsWith('https://'))
+        {demoEnLigne
           ? <a class="btn btn--aube" href={v.demo.url} rel="noopener" data-demo-lien={v.id}>Explorer la démonstration<span class="visually-hidden"> {v.demo.nom}</span></a>
           : <p class="vitrine__bientot" data-demo-bientot={v.id}>Démonstration de site en préparation.</p>}
       </div>

@@ -267,3 +267,40 @@ test('Golden Light, mouvement réduit : lumière fixe, aucun agrandissement du p
   expect(await page.locator('.intro__logo .logo__point').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
   await expect(page.locator('.intro__halo')).toBeHidden();
 });
+
+test("raccord vitrine → site : la caméra entre dans la vitre et révèle la démo, dans les deux sens", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/cine-pret/);
+  const apercu = page.locator("#renovation [data-apercu]");
+  const opacite = () => apercu.evaluate((e) => Number(getComputedStyle(e).opacity));
+  await allerDans(page, "#renovation", 0.1);
+  await expect.poll(opacite, { timeout: 4000 }).toBeLessThan(0.05);
+  await allerDans(page, "#renovation", 0.97);
+  await expect.poll(opacite, { timeout: 4000 }).toBeGreaterThan(0.95);
+  // L’aperçu reste dans le cadre de la vitrine (aucun débordement).
+  const [a, m] = await Promise.all([apercu.boundingBox(), page.locator("#renovation .media").boundingBox()]);
+  expect(a!.width).toBeGreaterThan(m!.width * 0.6);
+  await allerDans(page, "#renovation", 0.1);
+  await expect.poll(opacite, { timeout: 4000 }).toBeLessThan(0.05);
+});
+
+test("raccords de lumière : soleils posés sur l’image, le point doré finit dans Lucarne II", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(".aube__horizon")).toHaveAttribute("style", /left: 4\d/);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const pointLogo = page.locator(".signature .logo__point");
+  await expect.poll(() => pointLogo.evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBeGreaterThan(0.95);
+  await expect.poll(() => page.locator("[data-signature-point]").evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBeLessThan(0.05);
+});
+
+test("raccords en mouvement réduit : logo de signature complet, aucun point animé, aperçu visible", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("[data-signature-point]")).toBeHidden();
+  expect(await page.locator(".signature .logo__point").evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+  await page.locator("#renovation").scrollIntoViewIfNeeded();
+  await expect(page.locator("#renovation")).toHaveClass(/allume/);
+  await expect.poll(() => page.locator("#renovation [data-apercu]").evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBeGreaterThan(0.95);
+});

@@ -61,4 +61,5 @@ const base = paire ? `${image}-off` : image;
     <video class="media__video" data-video={`/media/videos/${video}.mp4`} muted playsinline loop preload="none"
       aria-hidden="true" tabindex="-1"></video>
   )}
+  <slot />
 </div>

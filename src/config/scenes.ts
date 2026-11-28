@@ -44,6 +44,8 @@ export interface Vitrine {
   phrase: string;
   altEteinte: string;
   demo: (typeof demos)[number];
+  /** Vitre de la devanture, en % de l'image (x, y, largeur, hauteur) : là où le site se révèle. */
+  fenetre: [number, number, number, number];
 }
 
 /** Trois commerces fictifs : des concepts de démonstration, pas des clients. */
@@ -57,6 +59,7 @@ export const vitrines: Vitrine[] = [
     phrase: 'Votre savoir-faire mérite une vitrine.',
     altEteinte: 'La devanture d’un atelier de rénovation, en brique, avec des planches et des outils derrière la vitre.',
     demo: demos[0],
+    fenetre: [15.3, 33.5, 56.5, 28],
   },
   {
     id: 'barbier',
@@ -67,6 +70,7 @@ export const vitrines: Vitrine[] = [
     phrase: 'Votre prochain client vous cherche déjà.',
     altEteinte: 'La devanture d’un salon de barbier en pierre, avec un auvent vert et un fauteuil devant un miroir.',
     demo: demos[1],
+    fenetre: [15.6, 38.5, 54.8, 24.2],
   },
   {
     id: 'garage',
@@ -77,6 +81,7 @@ export const vitrines: Vitrine[] = [
     phrase: 'Soyez visible quand on a besoin de vous.',
     altEteinte: 'Un garage automobile entre deux immeubles de brique, avec une grande porte vitrée et une voiture sur un pont élévateur.',
     demo: demos[2],
+    fenetre: [25.1, 42.8, 52, 28.5],
   },
 ];
 

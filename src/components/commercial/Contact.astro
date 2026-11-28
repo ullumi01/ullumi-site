@@ -11,16 +11,20 @@ import { site, primaryContact } from '../../config/site';
 const contact = primaryContact(site.contact);
 const img = (l: number | '') => `/media/images/rue-02-matin${l ? `-${l}` : ''}.webp`;
 ---
-<section class="section jour contact" data-scene="Le jour · Contact" aria-labelledby="contact">
-  <div class="contact__matin" aria-hidden="true">
+<section class="section jour contact" data-scene="Matin · Un nouveau départ" aria-labelledby="contact">
+  {/* Raccord de lumière 07 → 08 : la scène s'ouvre sur le soleil de l'aube (voile aux
+      couleurs du fleuve), qui se resserre sur le soleil au bout de la même rue. */}
+  <div class="contact__matin" data-contact-matin data-soleil-cadre aria-hidden="true">
     <picture>
       <source media="(max-width: 767px)" srcset="/media/images/rue-02-matin-portrait-480.webp 480w, /media/images/rue-02-matin-portrait-720.webp 720w" sizes="100vw" />
       <img src={img(1024)} srcset={`${img(640)} 640w, ${img(1024)} 1024w, ${img('')} 1920w`} sizes="100vw"
         width="1920" height="1086" alt="" loading="lazy" decoding="async" />
     </picture>
+    <span class="contact__voile" data-contact-voile></span>
+    <span class="contact__soleil" data-soleil="49.5,54.3" data-soleil-portrait="50,54.3"><GoldenLight variante="soleil" /></span>
   </div>
   <div class="container contact__inner">
-    <GoldenLight variante="soleil" class="contact__point" />
+    <p class="contact__intertitre">Le lendemain matin, la même rue.</p>
     <SectionHead id="contact" eyebrow="Contact" title="Parlons de votre projet." />
     {contact ? (
       <>
