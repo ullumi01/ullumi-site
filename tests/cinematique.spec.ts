@@ -318,3 +318,18 @@ test("montage : la solution avant l’aube, puis l’aube enchaîne directement 
   await expect(page.getByText("Votre commerce existe. Mais est‑il vraiment visible ?")).toHaveCount(1);
   await expect(page.locator(".rue__offre a[href=\"#forfaits\"]")).toHaveCount(1);
 });
+
+test("point culminant : la rue de la scène 01 s’allume, dans les deux sens", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/cine-pret/);
+  const on = page.locator("[data-eveil-on]");
+  const opacite = () => on.evaluate((e) => Number(getComputedStyle(e).opacity));
+  await allerDans(page, "#eveil", 0.02);
+  await expect.poll(opacite, { timeout: 4000 }).toBeLessThan(0.1);
+  await allerDans(page, "#eveil", 0.9);
+  await expect.poll(opacite, { timeout: 4000 }).toBeGreaterThan(0.95);
+  await expect(page.locator("#eveil-titre")).toBeVisible();
+  await allerDans(page, "#eveil", 0.02);
+  await expect.poll(opacite, { timeout: 4000 }).toBeLessThan(0.1);
+});

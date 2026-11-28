@@ -384,7 +384,7 @@ html.js:not(.cine) .eveil.allume .eveil__on { opacity: 1; }
 .eveil__sous { font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.5rem); font-weight: 600; color: #EEF3F6; max-width: 32ch; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6); }
 html.cine .eveil { height: 170vh; }
 @media (min-width: 960px) { html.cine .eveil { height: 220vh; } }
-@media (max-width: 767px) { .eveil__img { object-position: 50% 60%; } }
+@media (max-width: 767px) { .eveil__img { object-position: 12% 60%; } }
 
 /* ——— V6.0 : corrections de montage ———
  * Fondu enchaîné entre vitrines : la suivante se pose sur la précédente pendant que

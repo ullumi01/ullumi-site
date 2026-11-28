@@ -103,7 +103,14 @@ export function initEveil(mouvement: boolean): void {
     defaults: { ease: 'none' },
     scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
   });
-  tl.fromTo(plan, { scale: 1.02 }, { scale: ecranEtroit() ? 1.08 : 1.14, duration: 1 }, 0);
+  if (ecranEtroit()) {
+    // Téléphone : panoramique latéral d'une façade allumée à l'autre (même image, aucun recadrage figé).
+    const images = scene.querySelectorAll<HTMLImageElement>('.eveil__img');
+    tl.fromTo(images, { objectPosition: '12% 60%' }, { objectPosition: '88% 60%', duration: 1 }, 0);
+    tl.fromTo(plan, { scale: 1 }, { scale: 1.04, duration: 1 }, 0);
+  } else {
+    tl.fromTo(plan, { scale: 1.02 }, { scale: 1.14, duration: 1 }, 0);
+  }
   tl.fromTo(on, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, 0.08);
   scene.querySelectorAll<HTMLElement>('[data-eveil-ligne]').forEach((ligne, i) => {
     tl.fromTo(ligne, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0.5 + i * 0.14);
