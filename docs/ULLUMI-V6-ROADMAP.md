@@ -144,5 +144,5 @@ Point de restauration avant V6 maître : étiquette locale `v6-reprise` (commit 
 - Correction de redimensionnement : les positions ScrollTrigger sont rafraîchies après une rotation ou un changement de hauteur de fenêtre dans le même format CSS.
 - Captures finales vérifiées : `captures-v6/final-minimal-desktop/` et `captures-v6/final-minimal-mobile/`, 13 scènes par résolution ; aucune erreur console ni débordement horizontal.
 - Validation : `npm run check` sans diagnostic ; `npm run build` — 15 pages statiques ; `npm test` — **135 tests passés**.
-- Commit local de validation : `3232ab7` (`Home : finaliser le cut minimaliste`).
+- Commit local de validation : `11dc31b` (`Home : finaliser le cut minimaliste`).
 - Blocage publication inchangé : coordonnées commerciales réelles absentes ; aucun push ni déploiement effectué.
