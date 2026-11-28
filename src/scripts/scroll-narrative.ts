@@ -37,7 +37,14 @@ export function initFil(): void {
       trigger: scene,
       start: 'top center',
       end: 'bottom center',
-      onToggle: (st) => { if (st.isActive) etiquette.textContent = scene.dataset['scene'] ?? ''; },
+      onToggle: (st) => {
+        if (!st.isActive) return;
+        etiquette.textContent = scene.dataset['scene'] ?? '';
+        // Le point doré du fil « passe le relais » à chaque nouvelle scène.
+        point.classList.remove('fil__point--relais');
+        void point.offsetWidth;
+        point.classList.add('fil__point--relais');
+      },
     });
   }
 }
@@ -48,10 +55,22 @@ export function initRecit(): void {
   // 01 · L'étincelle : en quittant l'intro, le point et le nom s'éloignent doucement.
   const intro = document.querySelector<HTMLElement>('[data-intro]');
   if (intro) {
-    gsap.to(intro, {
-      opacity: 0, y: -60, ease: 'none',
+    const lumiere = intro.querySelector<HTMLElement>('[data-intro-lumiere]');
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
       scrollTrigger: { trigger: intro.parentElement, start: 'top top', end: 'bottom 30%', scrub: true },
     });
+    tl.fromTo(intro, { opacity: 1, y: 0 }, { opacity: 0, y: -60, duration: 1 }, 0);
+    // Le point doré s'ouvre en lumière pendant que l'intro s'efface…
+    if (lumiere) tl.fromTo(lumiere, { scale: 1 }, { scale: etroit ? 1.8 : 2.4, duration: 1 }, 0);
+    // …puis réapparaît dans le fil de progression, qui accompagne tout le récit.
+    const filPoint = document.querySelector<HTMLElement>('[data-fil-point]');
+    if (filPoint) {
+      gsap.fromTo(filPoint, { opacity: 0 }, {
+        opacity: 1, ease: 'none',
+        scrollTrigger: { trigger: intro.parentElement, start: 'center top', end: 'bottom top', scrub: true },
+      });
+    }
   }
 
   // 02 · La rue : travelling avant vers le point de fuite, puis les phrases apparaissent.

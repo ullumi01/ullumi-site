@@ -16,27 +16,38 @@ interface Props {
   paire?: boolean;
   /** Nom du fichier vidéo, sans extension, dans public/media/videos/. */
   video?: string;
+  /** La vidéo suit la barre de défilement (avant et arrière) au lieu de tourner en boucle. */
+  defilement?: boolean;
   sizes: string;
+  /** Bloc animé en profondeur au défilement (vitrines). */
+  profondeur?: boolean;
   prioritaire?: boolean;
   class?: string;
 }
-const { image, format, alt, paire = false, video, sizes, prioritaire = false, class: className } = Astro.props;
+const { image, format, alt, paire = false, video, defilement = false, sizes, profondeur = false, prioritaire = false, class: className } = Astro.props;
 const f = formats[format];
 const srcset = (n: string) => [...f.tailles.map((t) => `/media/images/${n}-${t}.webp ${t}w`), `/media/images/${n}.webp ${f.w}w`].join(', ');
 const src = (n: string) => `/media/images/${n}-${f.tailles[f.tailles.length - 1]}.webp`;
-const videoExiste = !!video && fs.existsSync(path.join(process.cwd(), 'public/media/videos', `${video}.mp4`));
+const existe = (n: string) => fs.existsSync(path.join(process.cwd(), 'public/media/videos', `${n}.mp4`));
+const videoExiste = !!video && existe(video);
+/** Version allégée pour les écrans étroits, si elle existe (<nom>-mobile.mp4). */
+const videoMobile = videoExiste && existe(`${video}-mobile`) ? `/media/videos/${video}-mobile.mp4` : undefined;
 const chargement = prioritaire ? 'eager' : 'lazy';
 const priorite = prioritaire ? 'high' : 'auto';
 const base = paire ? `${image}-off` : image;
 ---
-<div class:list={['media', `media--${format}`, { 'media--paire': paire }, className]}>
+<div class:list={['media', `media--${format}`, { 'media--paire': paire }, className]} data-vitrine-profondeur={profondeur ? '' : undefined}>
   <img class="media__img" src={src(base)} srcset={srcset(base)} sizes={sizes} width={f.w} height={f.h}
     alt={alt} loading={chargement} fetchpriority={priorite} decoding="async" />
   {paire && (
     <img class="media__img media__on" data-allumage src={src(`${image}-on`)} srcset={srcset(`${image}-on`)} sizes={sizes}
       width={f.w} height={f.h} alt="" loading={chargement} decoding="async" />
   )}
-  {videoExiste && (
+  {videoExiste && defilement && (
+    <video class="media__video" data-video={`/media/videos/${video}.mp4`} data-video-mobile={videoMobile} data-defilement
+      muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  )}
+  {videoExiste && !defilement && (
     <video class="media__video" data-video={`/media/videos/${video}.mp4`} muted playsinline loop preload="none"
       aria-hidden="true" tabindex="-1"></video>
   )}

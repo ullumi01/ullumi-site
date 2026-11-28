@@ -70,6 +70,26 @@ html.cine .aube { height: 200vh; }
 .point--vitrine .point__halo { inset: -0.5em; transition: opacity 0.8s ease; }
 html.js .vitrine:not(.allume) .point--vitrine { background: #5C5140; }
 html.js .vitrine:not(.allume) .point--vitrine .point__halo { opacity: 0; }
+.intro__lumiere { display: inline-block; will-change: transform; }
+/* Relais : à chaque scène, le point du fil s'illumine brièvement (halo seul, rien ne bouge). */
+html.cine .fil__point--relais { animation: relais 1.1s ease-out; }
+@keyframes relais { 0% { box-shadow: 0 0 12px 2px rgba(244, 184, 96, 0.55); } 35% { box-shadow: 0 0 22px 7px rgba(244, 184, 96, 0.8); } 100% { box-shadow: 0 0 12px 2px rgba(244, 184, 96, 0.55); } }
+
+/* ——— Projecteur doré ———
+ * Statique par défaut (mobile, tactile, mouvement réduit) : une lueur douce
+ * en haut de l'écran. Sur ordinateur, golden-light.ts la fait suivre la souris.
+ * Très faible opacité, sous le fil et l'en-tête : la lisibilité ne change pas. */
+.projecteur { display: none; }
+html.js .projecteur { display: block; position: fixed; inset: 0; z-index: 14; pointer-events: none; overflow: hidden; contain: strict; transition: opacity 0.8s ease; }
+.projecteur__faisceau { position: absolute; left: 0; top: 0; width: 120vmax; height: 120vmax; margin: -60vmax 0 0 -60vmax; border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 184, 96, 0.07), rgba(244, 184, 96, 0.025) 32%, rgba(244, 184, 96, 0) 60%);
+  transform: translate3d(50vw, 0, 0); }
+/* Même boîte en mode suivi (aucun décalage de mise en page, CLS = 0) : seule l'échelle change, via transform. */
+.projecteur--suivi .projecteur__faisceau { will-change: transform;
+  background: radial-gradient(circle, rgba(244, 184, 96, 0.085), rgba(244, 184, 96, 0.03) 38%, rgba(244, 184, 96, 0) 70%); }
+.projecteur--absent { opacity: 0; }
+html.jour .projecteur { opacity: 0; }
+
 @keyframes etincelle { from { transform: scale(0); opacity: 0; } 60% { transform: scale(1.35); opacity: 1; } to { transform: scale(1); } }
 @keyframes pulsation { 0%, 100% { transform: scale(0.85); opacity: 0.75; } 50% { transform: scale(1.2); opacity: 1; } }
 

@@ -6,12 +6,14 @@
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ecranEtroit } from './motion-preferences';
 
 export function initVitrines(mouvement: boolean): void {
   for (const scene of document.querySelectorAll<HTMLElement>('[data-vitrine]')) {
     const on = scene.querySelector<HTMLElement>('[data-allumage]');
     const lueur = scene.querySelector<HTMLElement>('[data-lueur]');
     const phrase = scene.querySelector<HTMLElement>('[data-vitrine-phrase]');
+    const media = scene.querySelector<HTMLElement>('[data-vitrine-profondeur]');
     if (!on) continue;
 
     // Le point doré de la phrase s'allume en même temps que la vitrine.
@@ -32,5 +34,13 @@ export function initVitrines(mouvement: boolean): void {
     tl.fromTo(on, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, 0.2);
     if (lueur) tl.fromTo(lueur, { opacity: 0 }, { opacity: 1, duration: 0.45 }, 0.25);
     tl.to({}, { duration: 0.3 }); // un temps de pause, vitrine allumée
+
+    // Profondeur discrète : la vitrine glisse un peu moins vite que le texte.
+    // Translation verticale du bloc entier (OFF et ON ensemble) : aucune
+    // déformation, aucun dédoublement possible.
+    if (media) {
+      const amplitude = ecranEtroit() ? 12 : 28;
+      tl.fromTo(media, { y: amplitude }, { y: -amplitude, duration: tl.duration(), ease: 'none' }, 0);
+    }
   }
 }

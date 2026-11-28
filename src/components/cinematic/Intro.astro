@@ -5,7 +5,7 @@ import { intro } from '../../config/scenes';
 ---
 <section class="scene intro" data-scene={`${intro.numero} · ${intro.titre}`} aria-label="Introduction">
   <div class="intro__centre" data-intro>
-    <GoldenLight variante="etincelle" />
+    <span class="intro__lumiere" data-intro-lumiere><GoldenLight variante="etincelle" /></span>
     <p class="intro__nom" aria-hidden="true">ULLUMI</p>
     <p class="intro__phrase">{intro.phrase}</p>
   </div>

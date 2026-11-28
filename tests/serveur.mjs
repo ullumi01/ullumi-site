@@ -25,6 +25,15 @@ http.createServer((req, res) => {
   else if (!path.extname(fichier) && fs.existsSync(fichier + '/index.html')) fichier += '/index.html';
   const existe = fs.existsSync(fichier);
   const corps = fs.readFileSync(existe ? fichier : path.join(racine, '404.html'));
-  res.writeHead(existe ? 200 : 404, { ...entetes, 'Content-Type': types[path.extname(existe ? fichier : '.html')] ?? 'application/octet-stream' });
+  const enTetes = { ...entetes, 'Content-Type': types[path.extname(existe ? fichier : '.html')] ?? 'application/octet-stream', 'Accept-Ranges': 'bytes' };
+  // Requêtes partielles (Range), comme Cloudflare : nécessaires pour chercher dans une vidéo.
+  const plage = existe && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  if (plage) {
+    const debut = plage[1] ? Number(plage[1]) : Math.max(0, corps.length - Number(plage[2]));
+    const fin = plage[1] && plage[2] ? Math.min(Number(plage[2]), corps.length - 1) : corps.length - 1;
+    res.writeHead(206, { ...enTetes, 'Content-Range': `bytes ${debut}-${fin}/${corps.length}`, 'Content-Length': fin - debut + 1 });
+    return res.end(corps.subarray(debut, fin + 1));
+  }
+  res.writeHead(existe ? 200 : 404, enTetes);
   res.end(corps);
 }).listen(port, () => console.log(`Serveur de test : http://localhost:${port}`));

@@ -43,6 +43,63 @@ test('la vitrine s’allume au défilement, sans changer de place', async ({ pag
   await expect(page.locator('#renovation')).toHaveClass(/allume/);
 });
 
+for (const [largeur, hauteur] of [[1440, 900], [390, 844]] as const) {
+  test(`les trois vitrines s’allument puis s’éteignent au retour, sans déformation (${largeur} px)`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: hauteur });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/cine-pret/);
+    for (const id of ['renovation', 'barbier', 'garage']) {
+      const on = page.locator(`#${id} [data-allumage]`);
+      const bloc = page.locator(`#${id} [data-vitrine-profondeur]`);
+      const opacite = async () => Number(await on.evaluate((e) => getComputedStyle(e).opacity));
+      const etat = () => bloc.evaluate((e) => {
+        const m = new DOMMatrix(getComputedStyle(e).transform);
+        const r = e.getBoundingClientRect();
+        return { w: r.width, h: r.height, a: m.a, d: m.d, b: m.b, c: m.c, y: m.f };
+      });
+      await allerDans(page, `#${id}`, 0.02);
+      await expect.poll(opacite, { timeout: 5000 }).toBeLessThan(0.1);
+      const debut = await etat();
+      await allerDans(page, `#${id}`, 0.45);
+      await expect.poll(opacite, { timeout: 5000 }).toBeGreaterThan(0.2);
+      await allerDans(page, `#${id}`, 0.9);
+      await expect.poll(opacite, { timeout: 5000 }).toBeGreaterThan(0.95);
+      const fin = await etat();
+      // Profondeur : simple translation verticale, bornée, sans mise à l'échelle ni inclinaison.
+      for (const e of [debut, fin]) expect([e.a, e.d, e.b, e.c], id).toEqual([1, 1, 0, 0]);
+      // Tolérance sous-pixel : les variantes du srcset (800w…) arrondissent le ratio de ±0,2 px.
+      expect(Math.abs(fin.w - debut.w)).toBeLessThan(0.5);
+      expect(Math.abs(fin.h - debut.h)).toBeLessThan(0.5);
+      expect(debut.y).toBeGreaterThan(fin.y);
+      expect(Math.abs(debut.y) + Math.abs(fin.y)).toBeLessThanOrEqual(60);
+      // Défilement arrière : la vitrine s'éteint de nouveau.
+      await allerDans(page, `#${id}`, 0.02);
+      await expect.poll(opacite, { timeout: 5000 }).toBeLessThan(0.1);
+      await expect(page.locator(`#${id}`)).not.toHaveClass(/allume/);
+    }
+  });
+}
+
+test('vitrines : chaque démonstration a son emplacement, l’image allumée est chargée en différé', async ({ page }) => {
+  await page.goto('/');
+  for (const id of ['renovation', 'barbier', 'garage']) {
+    await expect(page.locator(`#${id}[data-demo="${id}"]`)).toHaveCount(1);
+    await expect(page.locator(`#${id} [data-demo-lien="${id}"], #${id} [data-demo-bientot="${id}"]`)).toHaveCount(1);
+    await expect(page.locator(`#${id} .media__img`).first()).toHaveAttribute('loading', 'lazy');
+    await expect(page.locator(`#${id} [data-allumage]`)).toHaveAttribute('loading', 'lazy');
+  }
+});
+
+test('vitrines, mouvement réduit : aucune translation, vitrines allumées', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  for (const id of ['renovation', 'barbier', 'garage']) {
+    await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+    await expect(page.locator(`#${id}`)).toHaveClass(/allume/);
+    expect(await page.locator(`#${id} [data-vitrine-profondeur]`).evaluate((e) => getComputedStyle(e).transform)).toBe('none');
+  }
+});
+
 test('l’aube fait passer l’en-tête au jour', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
   await page.goto('/');
@@ -97,5 +154,113 @@ test('les vidéos absentes ne sont jamais demandées', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForTimeout(800);
+  expect(demandes.filter((u) => /vid-0[234]/.test(u))).toEqual([]);
+});
+
+test('rue : la vidéo suit le défilement, vers l’avant puis l’arrière', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const v = page.locator('[data-rue] video[data-defilement]');
+  await expect(v).toHaveJSProperty('muted', true);
+  expect(await v.getAttribute('loop')).toBeNull();
+  await allerDans(page, '[data-rue]', 0.05);
+  await expect(v).toHaveClass(/lecture/, { timeout: 8000 });
+  expect(await v.evaluate((e) => (e as HTMLVideoElement).currentSrc)).toMatch(/vid-01-rue\.mp4$/);
+  const temps = () => v.evaluate((e) => (e as HTMLVideoElement).currentTime);
+  await allerDans(page, '[data-rue]', 0.8);
+  await page.waitForTimeout(1500);
+  const avant = await temps();
+  expect(avant).toBeGreaterThan(2.5);
+  await allerDans(page, '[data-rue]', 0.2);
+  await page.waitForTimeout(1500);
+  expect(await temps()).toBeLessThan(avant - 1.5);
+  expect(await v.evaluate((e) => (e as HTMLVideoElement).paused)).toBe(true);
+});
+
+test('rue : la version mobile est servie sur écran étroit', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const v = page.locator('[data-rue] video[data-defilement]');
+  await allerDans(page, '[data-rue]', 0.05);
+  await expect(v).toHaveClass(/lecture/, { timeout: 8000 });
+  expect(await v.evaluate((e) => (e as HTMLVideoElement).currentSrc)).toMatch(/vid-01-rue-mobile\.mp4$/);
+});
+
+test('rue : mouvement réduit, l’image reste et la vidéo n’est jamais chargée', async ({ page }) => {
+  const demandes: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('vid-01')) demandes.push(r.url()); });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('[data-rue]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  await expect(page.locator('[data-rue] .media__img')).toBeVisible();
   expect(demandes).toEqual([]);
+});
+
+test('Golden Light : le projecteur suit la souris, sans capter le pointeur ni changer le curseur', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const p = page.locator('[data-projecteur]');
+  await expect(p).toHaveClass(/projecteur--suivi/);
+  await expect(p).toHaveAttribute('aria-hidden', 'true');
+  const centre = () => p.locator('.projecteur__faisceau').evaluate((e) => { const m = new DOMMatrix(getComputedStyle(e).transform); return { x: m.e, y: m.f }; });
+  await page.mouse.move(300, 250);
+  await expect.poll(centre, { timeout: 3000 }).toEqual({ x: 300, y: 250 });
+  await page.mouse.move(1100, 600);
+  await expect.poll(centre, { timeout: 3000 }).toEqual({ x: 1100, y: 600 });
+  expect(await p.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe('none');
+  // Le curseur natif est conservé et le lien sous la lumière reste cliquable.
+  const passer = page.locator('.intro__passer');
+  const b = (await passer.boundingBox())!;
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  expect(await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest('a')?.className, [b.x + b.width / 2, b.y + b.height / 2])).toBe('intro__passer');
+  expect(await passer.evaluate((e) => getComputedStyle(e).cursor)).toBe('pointer');
+  expect(await page.evaluate(() => getComputedStyle(document.body).cursor)).toBe('auto');
+});
+
+test('Golden Light : le point de l’intro s’ouvre puis passe le relais au fil', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  // Sauts de défilement instantanés : le défilement doux du site fausserait la mesure.
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+  const lumiere = page.locator('[data-intro-lumiere]');
+  const fil = page.locator('[data-fil-point]');
+  const echelle = () => lumiere.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
+  const opacite = async () => Number(await fil.evaluate((e) => getComputedStyle(e).opacity));
+  await expect.poll(opacite).toBeLessThan(0.05);
+  expect(await echelle()).toBeCloseTo(1, 1);
+  await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.45, behavior: 'instant' }));
+  await expect.poll(echelle, { timeout: 3000 }).toBeGreaterThan(1.3);
+  await allerDans(page, '[data-rue]', 0.3);
+  await expect.poll(opacite, { timeout: 3000 }).toBeGreaterThan(0.95);
+  await expect(fil).toHaveClass(/fil__point--relais/);
+  // Retour en haut : tout revient à l'état initial.
+  await expect.poll(() => page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); return scrollY; }), { timeout: 5000 }).toBe(0);
+  await expect.poll(opacite, { timeout: 3000 }).toBeLessThan(0.05);
+  await expect.poll(echelle, { timeout: 3000 }).toBeCloseTo(1, 1);
+});
+
+test('Golden Light : éclairage statique sur mobile tactile', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  await page.goto('http://localhost:4701/');
+  const p = page.locator('[data-projecteur]');
+  await expect(page.locator('html')).toHaveClass(/cine-pret/);
+  await expect(p).toBeVisible();
+  await expect(p).not.toHaveClass(/projecteur--suivi/);
+  expect(await p.locator('.projecteur__faisceau').getAttribute('style')).toBeNull();
+  await ctx.close();
+});
+
+test('Golden Light, mouvement réduit : lumière fixe, aucun agrandissement du point', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.mouse.move(300, 250);
+  await page.evaluate(() => window.scrollTo({ top: innerHeight * 0.45, behavior: 'instant' }));
+  await page.waitForTimeout(600);
+  await expect(page.locator('[data-projecteur]')).not.toHaveClass(/projecteur--suivi/);
+  expect(await page.locator('.projecteur__faisceau').getAttribute('style')).toBeNull();
+  expect(await page.locator('[data-intro-lumiere]').evaluate((e) => getComputedStyle(e).transform)).toBe('none');
+  expect(await page.locator('.point--etincelle').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
 });

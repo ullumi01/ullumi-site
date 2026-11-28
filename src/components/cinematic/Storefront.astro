@@ -8,12 +8,12 @@ interface Props { vitrine: Vitrine; inverse?: boolean; }
 const { vitrine: v, inverse = false } = Astro.props;
 ---
 <section class:list={['scene scene--longue vitrine', { 'vitrine--inverse': inverse }]} id={v.id}
-  data-scene={`${v.numero} · ${v.titre}`} data-vitrine aria-labelledby={`${v.id}-titre`}>
+  data-scene={`${v.numero} · ${v.titre}`} data-vitrine data-demo={v.id} aria-labelledby={`${v.id}-titre`}>
   <div class="scene__cadre vitrine__cadre">
     <span class="vitrine__lueur" data-lueur aria-hidden="true"></span>
     <div class="container vitrine__grille">
       <SceneMedia image={v.image} format="portrait" paire alt={v.altEteinte}
-        sizes="(min-width: 960px) 42vw, (min-width: 600px) 60vw, 82vw" class="vitrine__media" />
+        sizes="(min-width: 960px) 42vw, (min-width: 600px) 60vw, 82vw" class="vitrine__media" profondeur />
       <div class="vitrine__texte">
         <SceneLabel numero={v.numero} titre={v.titre} />
         <h3 id={`${v.id}-titre`} class="vitrine__phrase" data-vitrine-phrase>
@@ -23,9 +23,10 @@ const { vitrine: v, inverse = false } = Astro.props;
           <span class="vitrine__badge">Concept fictif</span>
           {v.demo.nom} · {v.demo.secteur}
         </p>
+        {/* Démonstration : il suffit de renseigner son URL (https://) dans config/offre.ts. */}
         {v.demo.url.startsWith('https://')
-          ? <a class="btn btn--aube" href={v.demo.url} rel="noopener">Explorer la démonstration<span class="visually-hidden"> {v.demo.nom}</span></a>
-          : <p class="vitrine__bientot">Démonstration de site en préparation.</p>}
+          ? <a class="btn btn--aube" href={v.demo.url} rel="noopener" data-demo-lien={v.id}>Explorer la démonstration<span class="visually-hidden"> {v.demo.nom}</span></a>
+          : <p class="vitrine__bientot" data-demo-bientot={v.id}>Démonstration de site en préparation.</p>}
       </div>
     </div>
   </div>

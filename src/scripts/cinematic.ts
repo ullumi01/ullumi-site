@@ -8,7 +8,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { mouvementPermis, surReductionDemandee } from './motion-preferences';
 import { initAmbiance, initFil, initRecit } from './scroll-narrative';
 import { initVitrines } from './storefront-light';
-import { initVideos } from './scene-video';
+import { arreterVideos, initVideos } from './scene-video';
+import { arreterProjecteur, initProjecteur } from './golden-light';
 
 const html = document.documentElement;
 
@@ -20,6 +21,7 @@ if (html.classList.contains('js')) {
   initAmbiance();
   initFil();
   initVitrines(mouvement);
+  initProjecteur(mouvement);
   if (mouvement) {
     initRecit();
     initVideos();
@@ -28,11 +30,13 @@ if (html.classList.contains('js')) {
   surReductionDemandee(() => {
     ScrollTrigger.getAll().forEach((t) => t.kill());
     gsap.set(
-      '[data-intro], [data-rue-camera], [data-rue-brume], [data-rue-ligne], [data-aube-nuit], .aube__horizon, [data-aube-ligne], [data-allumage], [data-lueur], [data-vitrine-phrase], .reveal',
+      '[data-intro], [data-rue-camera], [data-rue-brume], [data-rue-ligne], [data-aube-nuit], .aube__horizon, [data-aube-ligne], [data-allumage], [data-lueur], [data-vitrine-phrase], [data-vitrine-profondeur], [data-intro-lumiere], .reveal',
       { clearProps: 'all' },
     );
     document.querySelectorAll('[data-vitrine]').forEach((v) => v.classList.add('allume'));
-    document.querySelectorAll<HTMLVideoElement>('video[data-video]').forEach((v) => v.pause());
+    arreterVideos();
+    arreterProjecteur();
+    gsap.set('[data-fil-point]', { clearProps: 'opacity' });
   });
 
   // Les images différées peuvent changer les hauteurs : on recalcule une fois tout chargé.
