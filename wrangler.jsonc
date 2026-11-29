@@ -1,0 +1,21 @@
+{
+  "name": "ullumi-site",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "ullumi.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.ullumi.com",
+      "custom_domain": true
+    }
+  ]
+}
+
