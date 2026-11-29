@@ -158,13 +158,14 @@ test('sans JavaScript : page complète et vitrines allumées', async ({ browser 
   await contexte.close();
 });
 
-test('offre : prix inchangés, aucun bouton de contact sans coordonnées réelles, diagnostic sans faux résultat', async ({ page }) => {
+test('offre : prix inchangés, contact public actif et diagnostic sans faux résultat', async ({ page }) => {
   await page.goto('/');
   const texte = (await page.locator('body').innerText()).replace(/\s/g, ' ');
   expect(texte).toContain('650 $');
   expect(texte).toContain('950 $');
   expect(texte).toContain('40 $ / mois');
-  await expect(page.getByRole('link', { name: /Discutons de votre projet/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Discutons de votre projet/ })).toHaveCount(2);
+  await expect(page.locator('a[href="mailto:contact@ullumi.com"]')).toHaveCount(2);
   await expect(page.locator('#diagnostic form, #diagnostic input')).toHaveCount(0);
   await expect(page.locator('.console__statut')).toHaveText(Array(6).fill('À venir'));
   await expect(page.getByText(/ne certifiera jamais la conformité à la Loi 25/)).toBeVisible();

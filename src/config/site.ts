@@ -15,7 +15,7 @@ export interface Contact {
  */
 const contact: Contact = {
   phone: '', // ex. '450 555-0123'
-  email: '', // ex. 'contact@ullumi.com'
+  email: 'contact@ullumi.com',
   linkedin: '', // ex. 'https://www.linkedin.com/in/...'
 };
 
@@ -32,7 +32,7 @@ export const site = {
   title: 'Création de site web à Longueuil et sur la Rive-Sud · ULLUMI',
   description:
     "Studio web indépendant à Longueuil. Je crée des sites web clairs et bien configurés pour les petites entreprises de la Rive-Sud, de Brossard à Boucherville. Prix fixes, taxes en sus.",
-  privacyUpdated: '27 novembre 2026',
+  privacyUpdated: '28 novembre 2026',
   contact,
 } as const;
 
