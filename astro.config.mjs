@@ -6,7 +6,7 @@ export default defineConfig({
   site: 'https://ullumi.com',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/demos/') })],
   build: {
     // Tout le CSS dans des fichiers externes : la CSP peut rester à style-src 'self'.
     inlineStylesheets: 'never',

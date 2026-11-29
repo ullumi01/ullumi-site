@@ -89,10 +89,23 @@ test('aucune violation de la CSP pendant tout le parcours animé', async ({ page
 
 test('les éléments SEO essentiels sont présents', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/Longueuil/);
+  await expect(page).toHaveTitle(/Longueuil.*Montréal/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{80,}/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ullumi.com/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CA');
+});
+
+test('le sitemap ne publie que les pages canoniques indexables', async ({ request }) => {
+  const index = await request.get('/sitemap-index.xml');
+  expect(index.status()).toBe(200);
+  expect(await index.text()).toContain('sitemap-0.xml');
+
+  const sitemap = await request.get('/sitemap-0.xml');
+  expect(sitemap.status()).toBe(200);
+  const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]!);
+  expect(urls).toEqual(expect.arrayContaining(['https://ullumi.com/', 'https://ullumi.com/confidentialite/']));
+  expect(urls).toHaveLength(2);
+  expect(urls.some((url) => url.includes('/demos/'))).toBe(false);
 });
 
 test('Cloudflare Web Analytics est injecté une seule fois', async ({ page }) => {

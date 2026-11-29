@@ -28,10 +28,10 @@ export const site = {
   founder: 'Ali',
   city: 'Longueuil',
   region: 'QC',
-  areas: ['Longueuil', 'Brossard', 'Saint-Lambert', 'Boucherville'],
-  title: 'Création de site web à Longueuil et sur la Rive-Sud · ULLUMI',
+  areas: ['Longueuil', 'Montréal', 'Brossard', 'Saint-Lambert', 'Boucherville'],
+  title: 'Création de site web à Longueuil, Montréal et sur la Rive-Sud · ULLUMI',
   description:
-    "Studio web indépendant à Longueuil. Je crée des sites web clairs et bien configurés pour les petites entreprises de la Rive-Sud, de Brossard à Boucherville. Prix fixes, taxes en sus.",
+    "Studio web indépendant à Longueuil. Je crée des sites web clairs et bien configurés pour les petites entreprises de Montréal et de la Rive-Sud, de Brossard à Boucherville. Prix fixes, taxes en sus.",
   privacyUpdated: '28 novembre 2026',
   contact,
 } as const;
