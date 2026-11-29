@@ -553,7 +553,9 @@ html.cine .aube { height: 125vh; }
   .processus-section .etape p:last-child { font-size: 0.9rem; }
   .faq-section { padding-block: var(--s-4); }
   .faq-section .faq summary { font-size: 1rem; }
-  .contact__matin { max-height: 48svh; }
+  /* Safari réduit une boîte à ratio quand sa hauteur maximale contraint une largeur auto.
+   * La largeur du cadre reste donc explicite ; l'image garde son ratio via object-fit. */
+  .contact__matin { width: 100%; height: min(125vw, 48svh); max-height: none; aspect-ratio: auto; }
 }
 
 /* ——— V6.0 : corrections de montage ———

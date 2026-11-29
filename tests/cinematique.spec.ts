@@ -131,6 +131,21 @@ test('l’aube fait passer l’en-tête au jour', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass(/jour/);
 });
 
+test('rue au matin : le cadre contact reste pleine largeur sur tous les formats', async ({ page }) => {
+  for (const width of [320, 375, 390, 393, 430, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const mesure = await page.locator('[data-contact-matin]').evaluate((element) => {
+      const cadre = element.getBoundingClientRect();
+      const image = element.querySelector('img')!.getBoundingClientRect();
+      return { cadre: cadre.width, image: image.width, viewport: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth };
+    });
+    expect(Math.abs(mesure.cadre - mesure.viewport), `${width}px cadre`).toBeLessThanOrEqual(1);
+    expect(Math.abs(mesure.image - mesure.cadre), `${width}px image`).toBeLessThanOrEqual(1);
+    expect(mesure.scrollWidth, `${width}px débordement`).toBeLessThanOrEqual(mesure.viewport);
+  }
+});
+
 test('mouvement réduit : aucune scène longue, tout le texte est visible et accessible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
