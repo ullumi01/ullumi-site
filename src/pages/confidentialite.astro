@@ -23,8 +23,9 @@ const contact = primaryContact(site.contact);
       <h2>Ce que le site recueille</h2>
       <ul>
         <li><strong>Aucun formulaire.</strong> Le site ne contient pas de formulaire et ne vous demande aucun renseignement.</li>
-        <li><strong>Aucun témoin (cookie) ni outil de suivi.</strong> Le site n’utilise pas de témoins, de pixels publicitaires ni d’outil de statistiques de visite.</li>
-        <li><strong>Aucune ressource externe.</strong> Les polices de caractères et les images sont servies depuis le site lui-même.</li>
+        <li><strong>Mesure d’audience.</strong> Le site utilise Cloudflare Web Analytics pour mesurer les pages vues et des indicateurs de performance réels, comme les temps de chargement. Le beacon est chargé depuis <code>static.cloudflareinsights.com</code> et transmet ses mesures à <code>cloudflareinsights.com</code>. Cloudflare indique que cet outil ne collecte ni n’utilise les renseignements personnels des visiteurs et qu’il fonctionne sans témoin publicitaire.</li>
+        <li><strong>Pas de publicité ni de profilage.</strong> ULLUMI n’utilise pas de pixels publicitaires, ne vend pas les renseignements personnels et ne suit pas les visiteurs sur les sites d’autres clients Cloudflare.</li>
+        <li><strong>Ressources externes limitées.</strong> Les polices, images et médias sont servis depuis le site lui-même; seul le beacon Cloudflare Web Analytics est chargé depuis un domaine externe.</li>
       </ul>
 
       <h2>Hébergement et journaux techniques</h2>
@@ -45,4 +46,5 @@ const contact = primaryContact(site.contact);
   .legal h1 { margin-bottom: var(--s-1); }
   .legal h2 { font-size: 1.375rem; margin-top: var(--s-4); }
   .legal ul { margin: 0; padding-left: 1.25rem; display: grid; gap: var(--s-1); }
+  .legal code { overflow-wrap: anywhere; }
 </style>

@@ -3,6 +3,10 @@ import AxeBuilder from '@axe-core/playwright';
 const ORIGINE = `http://localhost:${process.env['PORT'] ?? 4701}/`;
 
 const wcag = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
+const estErreurAnalyticsLocale = (message: string) =>
+  message.includes('cloudflareinsights.com/cdn-cgi/rum') || message === 'Failed to load resource: net::ERR_FAILED';
+const estRequeteAnalytics = (url: string) =>
+  url.startsWith('https://static.cloudflareinsights.com/beacon.min.js') || url.startsWith('https://cloudflareinsights.com/cdn-cgi/rum');
 const pages = [
   '/demos/renovation/', '/demos/renovation/services/', '/demos/renovation/projets/', '/demos/renovation/soumission/',
   '/demos/barbier/', '/demos/barbier/tarifs/', '/demos/barbier/galerie/', '/demos/barbier/reservation/',
@@ -15,7 +19,7 @@ for (const chemin of pages) {
       await page.setViewportSize({ width: largeur, height: 900 });
       const erreurs: string[] = [];
       page.on('pageerror', (e) => erreurs.push(e.message));
-      page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
+      page.on('console', (m) => { if (m.type() === 'error' && !estErreurAnalyticsLocale(m.text())) erreurs.push(m.text()); });
       await page.goto(chemin);
       await expect(page.locator('h1')).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
@@ -47,7 +51,7 @@ test('démo : la vitrine Rénovation mène à la démonstration', async ({ page 
 
 test('démo rénovation : menu mobile, estimateur et soumission simulés sans aucun envoi', async ({ page }) => {
   const envois: string[] = [];
-  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith(ORIGINE)) envois.push(`${r.method()} ${r.url()}`); });
+  page.on('request', (r) => { if (!estRequeteAnalytics(r.url()) && (r.method() !== 'GET' || !r.url().startsWith(ORIGINE))) envois.push(`${r.method()} ${r.url()}`); });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/demos/renovation/soumission/?type=sous-sol');
 
@@ -108,7 +112,7 @@ test('démo barbier : la vitrine mène à la démonstration', async ({ page }) =
 
 test('démo barbier : galerie au clavier et réservation simulée sans aucun envoi', async ({ page }) => {
   const envois: string[] = [];
-  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith(ORIGINE)) envois.push(`${r.method()} ${r.url()}`); });
+  page.on('request', (r) => { if (!estRequeteAnalytics(r.url()) && (r.method() !== 'GET' || !r.url().startsWith(ORIGINE))) envois.push(`${r.method()} ${r.url()}`); });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/demos/barbier/galerie/');
   await page.locator('[data-mb-agrandir="0"]').click();
@@ -142,7 +146,7 @@ test('démo garage : la vitrine mène à la démonstration', async ({ page }) =>
 
 test('démo garage : planificateur et rendez-vous simulés sans aucun envoi', async ({ page }) => {
   const envois: string[] = [];
-  page.on('request', (r) => { if (r.method() !== 'GET' || !r.url().startsWith(ORIGINE)) envois.push(`${r.method()} ${r.url()}`); });
+  page.on('request', (r) => { if (!estRequeteAnalytics(r.url()) && (r.method() !== 'GET' || !r.url().startsWith(ORIGINE))) envois.push(`${r.method()} ${r.url()}`); });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/demos/garage/entretien/');
   const huile = page.locator('[data-id="huile"] .am-jauge__texte');

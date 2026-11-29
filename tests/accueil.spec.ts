@@ -4,6 +4,8 @@ const ORIGINE = `http://localhost:${process.env['PORT'] ?? 4701}/`;
 
 const largeurs = [320, 390, 768, 1024, 1440, 1920];
 const pages = ['/', '/confidentialite'];
+const estErreurAnalyticsLocale = (message: string) =>
+  message.includes('cloudflareinsights.com/cdn-cgi/rum') || message === 'Failed to load resource: net::ERR_FAILED';
 
 for (const chemin of pages) {
   for (const largeur of largeurs) {
@@ -11,7 +13,7 @@ for (const chemin of pages) {
       await page.setViewportSize({ width: largeur, height: 900 });
       const erreurs: string[] = [];
       page.on('pageerror', (e) => erreurs.push(e.message));
-      page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text()); });
+      page.on('console', (m) => { if (m.type() === 'error' && !estErreurAnalyticsLocale(m.text())) erreurs.push(m.text()); });
       await page.goto(chemin);
       await expect(page.locator('h1')).toHaveCount(1);
       const debordement = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -91,6 +93,14 @@ test('les éléments SEO essentiels sont présents', async ({ page }) => {
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{80,}/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ullumi.com/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CA');
+});
+
+test('Cloudflare Web Analytics est injecté une seule fois', async ({ page }) => {
+  for (const chemin of ['/', '/confidentialite', '/demos/renovation/']) {
+    await page.goto(chemin);
+    await expect(page.locator('script[src="https://static.cloudflareinsights.com/beacon.min.js"]'), chemin).toHaveCount(1);
+    await expect(page.locator('script[data-cf-beacon]'), chemin).toHaveCount(1);
+  }
 });
 
 test("identité Lucarne II : logos officiels, favicon, icônes et image de partage", async ({ page, request }) => {

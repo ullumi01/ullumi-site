@@ -37,6 +37,9 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content={themeColor} />
     <script is:inline src="/js/demo-init.js"></script>
+    <!-- Cloudflare Web Analytics -->
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8459ce05c45c4f7c91dd2b33d11463d6"}'></script>
+    <!-- End Cloudflare Web Analytics -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_CA" />
     <meta property="og:title" content={title} />
