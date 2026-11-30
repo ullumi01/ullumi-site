@@ -12,7 +12,7 @@
     "build": "astro build",
     "preview": "astro preview --port 4700",
     "check": "astro check",
-    "test": "npm run check && npx playwright test",
+    "test": "npm run build && npm run check && CI=1 npx playwright test",
     "test:e2e": "playwright test"
   },
   "dependencies": {
