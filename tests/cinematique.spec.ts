@@ -187,6 +187,21 @@ test('offre : prix inchangés, contact public actif et diagnostic sans faux rés
   await expect(page.getByText('Concept fictif')).toHaveCount(3);
 });
 
+test('vision ULLUMI : piliers, statuts, Labs futur et contact élargi sont lisibles', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#services')).toHaveText(/Votre partenaire technologique/);
+  const texte = (await page.locator('.savoir').innerText()).replace(/\s+/g, ' ');
+  for (const pilier of ['Visibilité', 'Productivité', 'Protection', 'Innovation']) expect(texte).toContain(pilier);
+  expect(texte).toContain('Disponible');
+  expect(texte).toContain('Pilote');
+  expect(texte).toContain('Futur');
+  await page.locator('.vision__pilier').nth(3).locator('summary').click();
+  const innovation = await page.locator('.vision__pilier').nth(3).innerText();
+  expect(innovation).toContain('ULLUMI Labs');
+  await expect(page.getByRole('heading', { name: 'Deux forfaits web, prix fixes.' })).toBeVisible();
+  await expect(page.getByText(/votre présence en ligne, vos outils, votre sécurité/)).toBeVisible();
+});
+
 test('les vidéos absentes ne sont jamais demandées', async ({ page }) => {
   const demandes: string[] = [];
   page.on('request', (r) => { if (r.url().includes('/media/videos/')) demandes.push(r.url()); });

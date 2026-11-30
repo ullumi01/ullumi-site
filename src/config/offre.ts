@@ -26,10 +26,10 @@ export const services = [
 
 /** Vision stratégique : les services publiés restent séparés des ambitions futures. */
 export const piliers = [
-  { titre: 'Visibilité', texte: 'Web, design, référencement et impression pour être trouvé, compris et reconnu.', disponibles: 'Sites vitrines, refonte et référencement local de base.', futurs: 'Design, identité visuelle et impression restent à développer.' },
-  { titre: 'Productivité', texte: 'Automatisation, IA et intégrations pour alléger le quotidien et faire circuler l’information.', disponibles: 'Aucune prestation publiée dans ce pilier pour le moment.', futurs: 'Automatisation, IA et intégrations font partie de la direction future.' },
-  { titre: 'Protection', texte: 'Informatique, cloud et cybersécurité pour avancer avec des outils plus fiables.', disponibles: 'Les vérifications techniques publiques sont en préparation; elles ne constituent pas un avis juridique.', futurs: 'Informatique, cloud et cybersécurité font partie des ambitions futures.' },
-  { titre: 'Innovation', texte: 'Logiciels, applications et solutions numériques conçus autour des vrais besoins d’une entreprise.', disponibles: 'Aucune prestation publiée dans ce pilier pour le moment.', futurs: 'Logiciels, applications et solutions numériques seront développés au fil des besoins validés.' },
+  { titre: 'Visibilité', statut: 'Disponible', texte: 'Être trouvé, compris et reconnu.', disponibles: 'Sites vitrines, refonte et référencement local.', futurs: 'Design, identité et impression restent à développer.' },
+  { titre: 'Productivité', statut: 'Futur', texte: 'Simplifier le quotidien et gagner du temps.', disponibles: 'Aucune prestation publiée aujourd’hui.', futurs: 'Automatisation, IA et intégrations font partie de la direction future.' },
+  { titre: 'Protection', statut: 'Pilote', texte: 'Avancer sur des bases plus fiables.', disponibles: 'Diagnostic technique public en préparation; pas un avis juridique.', futurs: 'Informatique, cloud et cybersécurité seront développés progressivement.' },
+  { titre: 'Innovation', statut: 'Futur', texte: 'Imaginer les bons outils pour la suite.', disponibles: 'Aucune prestation publiée aujourd’hui.', futurs: 'ULLUMI Labs explore des prototypes utiles; aucune capacité opérationnelle n’est promise.' },
 ] as const;
 
 export type StatutSolution = 'Disponible' | 'Pilote' | 'Futur';

@@ -1,8 +1,7 @@
 ---
 import SceneLabel from '../cinematic/SceneLabel.astro';
-import { services, valeurs, servicesFuturs, etapes, faq, piliers } from '../../config/offre';
+import { services, valeurs, etapes, faq, piliers } from '../../config/offre';
 import { savoirFaire } from '../../config/scenes';
-const futursPublies = servicesFuturs.filter((s) => s.publie);
 const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compatibilité mobile', 'Politique de confidentialité', 'Technologies de suivi'];
 
 ---
@@ -11,15 +10,16 @@ const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compa
     <div class="savoir__tete reveal">
       <SceneLabel numero={savoirFaire.numero} titre={savoirFaire.titre} />
       <h2 id="services" class="titre-editorial">Votre partenaire technologique.</h2>
-      <p class="savoir__intro">ULLUMI comprend vos besoins, conçoit les bonnes solutions et vous accompagne à mesure que votre entreprise évolue. La technologie doit servir votre ambition — pas devenir une couche de complexité de plus.</p>
+      <p class="savoir__promesse">Plus visible. Plus efficace. Mieux protégé. Prêt pour demain.</p>
+      <p class="savoir__intro">Je comprends votre réalité, puis je conçois des solutions utiles et proportionnées. La technologie doit vous aider à avancer — pas ajouter une couche de complexité.</p>
     </div>
     <div class="vision reveal" aria-labelledby="vision-titre">
       <h3 id="vision-titre" class="savoir__sous">Quatre piliers pour avancer</h3>
-      <p class="vision__intro">La vision ULLUMI s’élargit au-delà du web. Les services disponibles sont indiqués clairement; les autres représentent des projets pilotes ou des ambitions futures.</p>
+      <p class="vision__intro">Le web est un point de départ. Chaque pilier indique clairement ce qui est disponible, en pilote ou encore à développer.</p>
       <div class="vision__piliers">
         {piliers.map((pilier, i) => (
           <details class="vision__pilier">
-            <summary><span class="vision__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span><strong>{pilier.titre}</strong><small>{pilier.texte}</small></span></summary>
+            <summary><span class="vision__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span><strong>{pilier.titre}</strong><small>{pilier.texte}</small><em>{pilier.statut}</em></span></summary>
             <div class="vision__statuts">
               <p><strong>Disponible</strong> {pilier.disponibles}</p>
               <p><strong>Direction</strong> {pilier.futurs}</p>
@@ -28,6 +28,7 @@ const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compa
         ))}
       </div>
     </div>
+    <h3 class="savoir__sous savoir__disponibles reveal">Prestations disponibles aujourd’hui</h3>
     <ol class="savoir__liste" role="list">
       {services.map((s, i) => (
         <li class="reveal">
@@ -41,9 +42,8 @@ const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compa
           </div>
         </li>
       ))}
-      {futursPublies.map((s) => <li class="reveal"><span class="savoir__n" aria-hidden="true">+</span><h3>{s.titre}</h3></li>)}
     </ol>
-    <p class="savoir__note reveal">Aujourd’hui, les prestations offertes sont les sites vitrines, les refontes, le référencement local de base et l’accompagnement. Les autres piliers ne sont pas présentés comme des services disponibles.</p>
+    <p class="savoir__note reveal">Les autres offres restent des pilotes ou des perspectives. Elles ne sont pas présentées comme disponibles.</p>
 
     <div class="savoir__details" aria-label="Informations complémentaires">
       <details id="processus" class="savoir__detail">
