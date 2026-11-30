@@ -8,10 +8,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Intro from '../components/cinematic/Intro.astro';
-import Street from '../components/cinematic/Street.astro';
 import Storefront from '../components/cinematic/Storefront.astro';
-import Sunrise from '../components/cinematic/Sunrise.astro';
-import Eveil from '../components/cinematic/Eveil.astro';
 import ScrollProgress from '../components/cinematic/ScrollProgress.astro';
 import GoldenSpotlight from '../components/cinematic/GoldenSpotlight.astro';
 import Services from '../components/commercial/Services.astro';
@@ -26,29 +23,16 @@ import '../styles/cinematic.css';
   <ScrollProgress />
   <GoldenSpotlight />
   <main id="contenu" class="recit">
-    {/* Acte I : la mise en place. Une rue qui dort, un problème. */}
     <Intro />
-    <Street />
-
-    {/* Acte II : la montée. Trois vitrines s’allument, chacune révèle son site. */}
-    <section class="scene-nuit vitrines-intro" aria-labelledby="realisations">
-      <div class="container">
-        <h2 id="realisations" class="titre-editorial reveal">Trois commerces, trois façons de faire avancer une entreprise.</h2>
-        <p class="reveal">Trois concepts <strong>fictifs</strong> pour montrer comment une présence numérique peut devenir plus claire, plus utile et plus engageante.</p>
-      </div>
-    </section>
-    {vitrines.map((v, i) => <Storefront vitrine={v} suivie={i < vitrines.length - 1} />)}
-    {/* Point culminant : la rue de la scène 01, enfin allumée. */}
-    <Eveil />
-
-    {/* 05 · Le savoir-faire : celui qui accompagne le commerçant. */}
     <Services />
-    {/* Services porte le récit commercial ; les détails restent disponibles au besoin. */}
-
-    {/* Forfaits et méthode : une lecture rapide, puis les détails sur demande. */}
+    <section class="scene-nuit projets" id="realisations" aria-labelledby="realisations-titre">
+      <div class="container projets__intro">
+        <p class="eyebrow">Projets</p>
+        <h2 id="realisations-titre" class="titre-editorial">Trois idées en mouvement.</h2>
+      </div>
+      {vitrines.map((v, i) => <Storefront vitrine={v} suivie={i < vitrines.length - 1} />)}
+    </section>
     <Pricing />
-    {/* Acte III : la résolution. L’aube, puis la même rue au matin, sans interruption. */}
-    <Sunrise />
     <Contact />
   </main>
   <Footer signature />

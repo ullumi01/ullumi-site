@@ -5,7 +5,7 @@ import { solution } from '../../config/scenes';
 ---
 <section class="section heure-bleue forfaits-section" data-scene={`${solution.numero} · ${solution.titre}`} aria-labelledby="forfaits">
   <div class="container">
-    <SectionHead id="forfaits" eyebrow="Forfaits web" title="Deux forfaits web, prix fixes." lede="650 $ ou 950 $ CAD, taxes en sus s’il y a lieu. Chaque projet commence par une soumission écrite." />
+    <SectionHead id="forfaits" eyebrow="Offres" title="Web à prix fixe. Design et Print sur devis." lede="650 $ ou 950 $ CAD, taxes en sus s’il y a lieu." />
     <div class="forfaits">
       {forfaits.map((f) => (
         <article class:list={['forfait reveal', { 'forfait--vedette': f.vedette }]} aria-labelledby={`f-${f.nom}`}>

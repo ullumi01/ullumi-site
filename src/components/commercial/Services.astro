@@ -1,137 +1,27 @@
 ---
-import SceneLabel from '../cinematic/SceneLabel.astro';
-import { services, valeurs, etapes, faq, piliers } from '../../config/offre';
 import { savoirFaire } from '../../config/scenes';
-const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compatibilité mobile', 'Politique de confidentialité', 'Technologies de suivi'];
-
 ---
-<section class="scene scene-nuit savoir" data-scene={`${savoirFaire.numero} · ${savoirFaire.titre}`} aria-labelledby="services">
+<section class="scene scene-nuit savoir" id="services" data-scene={`${savoirFaire.numero} · ${savoirFaire.titre}`} aria-labelledby="services-titre">
   <div class="container">
     <div class="savoir__tete reveal">
-      <SceneLabel numero={savoirFaire.numero} titre={savoirFaire.titre} />
-      <h2 id="services" class="titre-editorial">Votre partenaire technologique.</h2>
-      <p class="savoir__promesse">Web. Design. Print.</p>
-      <p class="savoir__intro">ULLUMI crée les bons points de contact pour votre entreprise : une présence claire, une image cohérente et des supports utiles.</p>
+      <p class="eyebrow">Savoir-faire</p>
+      <h2 id="services-titre" class="titre-editorial">Web. Design. Print.</h2>
+      <p class="savoir__intro">Trois matières, une même exigence : rendre votre marque plus claire, plus visible et plus utile.</p>
     </div>
-    <div class="savoir__univers reveal" id="univers" aria-labelledby="univers-titre">
-      <div class="savoir__univers-tete">
-        <p class="savoir__sous">Trois univers, une même signature</p>
-        <h3 id="univers-titre">Chaque matière a son propre rythme.</h3>
-      </div>
-      <div class="univers">
-        <article class="univers__item univers__item--web">
-          <img src="/media/images/apercu-renovation-960.webp" width="960" height="603" loading="lazy" decoding="async" alt="Aperçu d'une interface web de rénovation résidentielle" />
-          <div class="univers__contenu"><p class="univers__label">01 · Web</p><h4>Guider vers la bonne action.</h4><p>Interfaces, présentations desktop et mobile, parcours utiles et accessibles.</p><a href="#realisations">Voir les études de cas</a></div>
-        </article>
-        <article class="univers__item univers__item--design">
-          <img src="/media/images/concept-design.webp" width="1200" height="1150" loading="lazy" decoding="async" alt="Composition conceptuelle de construction graphique et typographique" />
-          <div class="univers__contenu"><p class="univers__label">02 · Design</p><h4>Rendre une vision reconnaissable.</h4><p>Identité visuelle, construction graphique, typographie et couleurs.</p><a href="#contact">Parler d’un projet design</a></div>
-        </article>
-        <article class="univers__item univers__item--print">
-          <img src="/media/images/concept-print.webp" width="1200" height="896" loading="lazy" decoding="async" alt="Vêtements personnalisés et supports imprimés dans une palette bleu nuit et ambre" />
-          <div class="univers__contenu"><p class="univers__label">03 · Print</p><h4>Faire exister la marque dans le réel.</h4><p>Vêtements, cartes, flyers, matières et finitions présentés avec justesse.</p><a href="#contact">Demander un devis print</a></div>
-        </article>
-      </div>
+    <div class="univers" id="univers" aria-label="Les trois univers ULLUMI">
+      <article class="univers__item univers__item--web reveal">
+        <img src="/media/images/apercu-renovation-960.webp" width="960" height="603" loading="lazy" decoding="async" alt="Interface web de rénovation résidentielle" />
+        <div class="univers__contenu"><p class="univers__label">01 · Web</p><h3>Guider vers la bonne action.</h3><a href="#realisations">Voir les projets</a></div>
+      </article>
+      <article class="univers__item univers__item--design reveal">
+        <img src="/media/images/concept-design.webp" width="1200" height="1150" loading="lazy" decoding="async" alt="Composition graphique et typographique" />
+        <div class="univers__contenu"><p class="univers__label">02 · Design</p><h3>Rendre une vision reconnaissable.</h3><a href="#contact">Parler design</a></div>
+      </article>
+      <article class="univers__item univers__item--print reveal">
+        <img src="/media/images/concept-print.webp" width="1200" height="896" loading="lazy" decoding="async" alt="Supports imprimés et vêtements personnalisés" />
+        <div class="univers__contenu"><p class="univers__label">03 · Print</p><h3>Faire exister la marque dans le réel.</h3><a href="#contact">Parler print</a></div>
+      </article>
     </div>
-    <div class="vision reveal" aria-labelledby="vision-titre">
-      <h3 id="vision-titre" class="savoir__sous">Quatre piliers pour avancer</h3>
-      <p class="vision__intro">Les activités de lancement sont Web, Design et Print. Les autres piliers indiquent la direction technologique à venir.</p>
-      <div class="vision__piliers">
-        {piliers.map((pilier, i) => (
-          <details class="vision__pilier">
-            <summary><span class="vision__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span><strong>{pilier.titre}</strong><small>{pilier.texte}</small><em>{pilier.statut}</em></span></summary>
-            <div class="vision__statuts">
-              <p><strong>Disponible</strong> {pilier.disponibles}</p>
-              <p><strong>Direction</strong> {pilier.futurs}</p>
-            </div>
-          </details>
-        ))}
-      </div>
-    </div>
-      <h3 class="savoir__sous savoir__disponibles reveal">Activités de lancement</h3>
-    <ol class="savoir__liste" role="list">
-      {services.map((s, i) => (
-        <li class="reveal">
-          <span class="savoir__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <div class="savoir__service">
-            <p class="savoir__categorie">{s.categorie} · {s.statut}</p>
-            <h3>{s.titre}</h3>
-            <details>
-              <summary>En savoir plus</summary>
-              <p class="savoir__corps">{s.texte}</p>
-            </details>
-          </div>
-        </li>
-      ))}
-    </ol>
-    <p class="savoir__note reveal">Design et Print sont proposés sur devis, avec des partenaires confirmés selon chaque projet. Les activités technologiques plus larges restent des pilotes ou des perspectives.</p>
-
-    <div class="savoir__concepts reveal" aria-label="Concepts visuels Design et Print">
-      <figure class="savoir__concept">
-        <img src="/media/images/concept-design.webp" width="1200" height="1150" loading="lazy" decoding="async" alt="Concept visuel d'un espace de création graphique aux tons bleu nuit et ambrés" />
-        <figcaption><strong>Design</strong><span>Concept visuel — identité et création graphique</span></figcaption>
-      </figure>
-      <figure class="savoir__concept">
-        <img src="/media/images/concept-print.webp" width="1200" height="896" loading="lazy" decoding="async" alt="Concept visuel de vêtements de travail bleu marine et de supports imprimés" />
-        <figcaption><strong>Print</strong><span>Concept visuel — vêtements et supports imprimés</span></figcaption>
-      </figure>
-    </div>
-
-    <div class="savoir__details" aria-label="Informations complémentaires">
-      <details id="processus" class="savoir__detail">
-        <summary>Comment ça marche</summary>
-        <p class="savoir__detail-intro">La méthode ULLUMI, du premier échange à l’évolution de la solution.</p>
-        <ol class="etapes" role="list">
-          {etapes.map((e, i) => (
-            <li class={`etape etape--${i + 1}`}>
-              <p class="etape__n">Étape {i + 1}</p>
-              <h4>{e.titre}</h4>
-              <p>{e.texte}</p>
-            </li>
-          ))}
-        </ol>
-      </details>
-
-      <p class="savoir__diagnostic-note savoir__diagnostic-note--visible">Le diagnostic numérique est en préparation. Il ne certifiera jamais la conformité à la Loi 25.</p>
-      <details id="diagnostic" class="savoir__detail savoir__diagnostic">
-        <summary>Diagnostic numérique, bientôt</summary>
-        <p class="savoir__diagnostic-note">Je prépare un outil qui examinera des éléments techniques publics de votre site et vous les expliquera en mots simples. Il donnera des indices techniques, pas un avis juridique.</p>
-        <ul class="diagnostic__rapide" role="list">
-          {verifications.map((v) => <li>{v}</li>)}
-        </ul>
-        <div class="console" aria-label="Aperçu du diagnostic, en préparation">
-          <ul class="console__liste" role="list">
-            {verifications.map((v, i) => (
-              <li>
-                <span class="console__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span class="console__nom">{v}</span>
-                <span class="console__statut">À venir</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </details>
-
-      <details id="faq" class="savoir__detail savoir__faq">
-        <summary>Questions fréquentes</summary>
-        <div class="faq">
-          {faq.map((f) => (
-            <details>
-              <summary>{f.q}</summary>
-              <p>{f.r}</p>
-            </details>
-          ))}
-        </div>
-      </details>
-    </div>
-
-    <div class="savoir__facon">
-      <h3 class="savoir__sous reveal">Ma façon de travailler</h3>
-      <ul class="facon" role="list" tabindex="0" aria-label="Les engagements ULLUMI">
-        {valeurs.map((v) => (
-          <li class="reveal"><h4>{v.titre}</h4><p>{v.texte}</p></li>
-        ))}
-      </ul>
-    </div>
+    <p class="savoir__vision reveal">Visibilité · Productivité · Protection · Innovation</p>
   </div>
 </section>

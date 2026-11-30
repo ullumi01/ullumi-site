@@ -161,8 +161,6 @@ for (const [l, h] of [[360, 800], [390, 844], [430, 932], [768, 1024], [1440, 90
         expect(box.y, sel).toBeGreaterThanOrEqual(0);
         expect(box.y + box.height, sel).toBeLessThanOrEqual(h);
       }
-      // Aucun texte de la scène suivante ne transparaît derrière la promesse.
-      if (js) expect(Number(await page.locator('.rue__titre').evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(0.05);
       // Zones tactiles d'au moins 44 px.
       for (const a of await page.locator('.intro__actions a').all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       await ctx.close();

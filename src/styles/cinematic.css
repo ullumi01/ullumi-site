@@ -113,7 +113,9 @@ html.jour .projecteur { opacity: 0; }
 .intro { position: relative; z-index: 3; display: grid; min-height: calc(100svh - var(--entete)); color: var(--aurore); background: #050E18; overflow: hidden; }
 .intro__plan { position: absolute; inset: 0; }
 .intro__plan picture { display: contents; }
-.intro__plan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 51% 60%; }
+.intro__plan img, .intro__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 51% 60%; }
+.intro__video { opacity: 0; transition: opacity 0.8s ease; }
+.intro__video.lecture { opacity: 1; }
 html.cine .intro { background: none; overflow: visible; }
 html.cine .intro__plan, html.cine .intro__voile { display: none; }
 html.cine .intro + .rue { margin-top: calc(-100svh + var(--entete)); }
@@ -458,6 +460,28 @@ html.js:not(.cine) .eveil.allume .eveil__on { opacity: 1; }
 .eveil__sous { font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.5rem); font-weight: 600; color: #EEF3F6; max-width: 32ch; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6); }
 html.cine .eveil { height: 170vh; }
 @media (min-width: 960px) { html.cine .eveil { height: 220vh; } }
+
+/* Accueil condensé : chaque bloc garde son geste visuel, jamais une longueur par défaut. */
+.projets__intro { padding: clamp(3rem, 8vw, 7rem) 0 clamp(1.5rem, 4vw, 3rem); }
+.projets__intro h2 { color: var(--aurore); }
+.savoir { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.savoir__tete { max-width: 36rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.savoir__intro { max-width: 34ch; font-size: clamp(1.1rem, .95rem + .6vw, 1.45rem); color: var(--nuit-texte); }
+.savoir__vision { margin: clamp(2rem, 5vw, 4rem) 0 0; color: var(--aube); font-size: var(--t-label); letter-spacing: .12em; text-transform: uppercase; }
+.contact__aube { position: relative; height: clamp(15rem, 42vw, 34rem); overflow: hidden; }
+.contact__aube .media--plein { position: absolute; inset: 0; }
+.contact__aube .media__img, .contact__aube .media__video { width: 100%; height: 100%; object-fit: cover; }
+.contact__aube .media__video.lecture { opacity: 1; }
+.contact__aube::after { content: ''; position: absolute; inset: auto 0 0; height: 55%; background: linear-gradient(transparent, var(--aurore)); pointer-events: none; }
+.contact__inner { position: relative; margin-top: clamp(-5rem, -8vw, -2rem); z-index: 1; }
+@media (max-width: 767px) {
+  html.cine .vitrine { height: 112vh; }
+  .univers__item { min-height: 11rem; }
+  .univers__item img { min-height: 11rem; }
+}
+@media (min-width: 768px) {
+  html.cine .vitrine { height: 118vh; }
+}
 @media (max-width: 767px) { .eveil__img { object-position: 12% 60%; } }
 
 /* ——— Montage minimal : mêmes plans, moins de temps mort ———

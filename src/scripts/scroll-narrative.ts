@@ -15,7 +15,7 @@ export function initAmbiance(): void {
   if (!aube) return;
   ScrollTrigger.create({
     trigger: aube,
-    start: 'top+=30% top',
+    start: 'top 80%',
     onEnter: () => html.classList.add('jour'),
     onLeaveBack: () => html.classList.remove('jour'),
   });

@@ -14,7 +14,6 @@ import Logo from '../Logo.astro';
 import SceneLabel from './SceneLabel.astro';
 import { intro, rue } from '../../config/scenes';
 import { forfaits, money } from '../../config/offre';
-const delai = forfaits[0]!.delai.split(' après')[0];
 ---
 <section class="scene intro" data-scene={`${intro.numero} · ${intro.titre}`} aria-labelledby="rue-titre">
   <div class="intro__plan" aria-hidden="true">
@@ -23,6 +22,7 @@ const delai = forfaits[0]!.delai.split(' après')[0];
       <img src="/media/images/rue-01-1024.webp" srcset="/media/images/rue-01-640.webp 640w, /media/images/rue-01-1024.webp 1024w, /media/images/rue-01.webp 1672w"
         sizes="100vw" width="1672" height="941" alt="" loading="eager" decoding="async" />
     </picture>
+    <video class="intro__video" data-video="/media/videos/vid-01-rue.mp4" data-video-mobile="/media/videos/vid-01-rue-mobile.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
   </div>
   <span class="intro__voile" aria-hidden="true"></span>
   <div class="container intro__grille">
@@ -32,8 +32,8 @@ const delai = forfaits[0]!.delai.split(' après')[0];
         <Logo version="vertical" ton="sombre" width={120} class="intro__logo" decoratif />
       </span>
       <p class="intro__slogan">{intro.slogan}</p>
-      <h1 id="rue-titre" class="titre-monumental">{rue.titrePrincipal}<span class="rue__lieu">{rue.lieu}</span></h1>
-      <p class="intro__offre"><strong>À partir de {money(forfaits[0]!.prix)}</strong> · en ligne en {delai} · soumission écrite</p>
+      <h1 id="rue-titre" class="titre-monumental">{rue.titrePrincipal}</h1>
+      <p class="intro__offre"><strong>Web à partir de {money(forfaits[0]!.prix)}</strong> · soumission écrite</p>
       <p class="intro__actions">
         <a class="btn btn--aube" href="#contact">Discuter de votre projet</a>
         <a class="btn btn--verre intro__passer" href="#services">Découvrir les solutions</a>
