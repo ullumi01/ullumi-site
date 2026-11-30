@@ -47,6 +47,11 @@ test('aucun lien vers une page inexistante', async ({ page, request }) => {
   }
 });
 
+test('la maquette interne n’est pas publiée', async ({ request }) => {
+  const reponse = await request.get('/maquette-refonte/');
+  expect(reponse.status()).toBe(404);
+});
+
 test('le menu mobile s’ouvre et se referme après un clic', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
