@@ -32,19 +32,20 @@ for (const profil of profils) {
     console.warn(`${profil.nom} : profil réseau/CPU non appliqué (${error.message}), mesure non ralentie`);
   }
   await page.addInitScript(() => {
-    window.__mesures = { lcp: 0, cls: 0, lcpElement: '' };
-    new PerformanceObserver((l) => { for (const e of l.getEntries()) { window.__mesures.lcp = e.startTime; window.__mesures.lcpElement = e.element?.className || e.element?.tagName || ''; } }).observe({ type: 'largest-contentful-paint', buffered: true });
+    window.__mesures = { lcp: 0, cls: 0, lcpElement: '', lcpUrl: '' };
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) { window.__mesures.lcp = e.startTime; window.__mesures.lcpElement = e.element?.className || e.element?.tagName || ''; window.__mesures.lcpUrl = e.element?.currentSrc || e.element?.src || ''; } }).observe({ type: 'largest-contentful-paint', buffered: true });
     new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__mesures.cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
   });
   await page.goto(base + '/', { waitUntil: 'load' });
   await page.waitForTimeout(2500);
+  const initial = await page.evaluate(() => ({ ...window.__mesures }));
   await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
   // Un parcours complet pour mesurer aussi les décalages pendant le défilement.
   const hauteur = await page.evaluate(() => document.body.scrollHeight);
   for (let y = 0; y < hauteur; y += 600) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(80); }
   const m = await page.evaluate(() => window.__mesures);
   const poids = await page.evaluate(() => performance.getEntriesByType('resource').reduce((s, r) => s + (r.transferSize || 0), 0) + (performance.getEntriesByType('navigation')[0]?.transferSize || 0));
-  console.log(`${profil.nom} : LCP ${Math.round(m.lcp)} ms (${m.lcpElement}) · CLS ${m.cls.toFixed(3)} · ${Math.round(poids / 1024)} Ko transférés après un défilement complet`);
+  console.log(`${profil.nom} : LCP initial ${Math.round(initial.lcp)} ms (${initial.lcpElement} · ${initial.lcpUrl}) · LCP après parcours ${Math.round(m.lcp)} ms (${m.lcpElement} · ${m.lcpUrl}) · CLS ${m.cls.toFixed(3)} · ${Math.round(poids / 1024)} Ko transférés après un défilement complet`);
   await page.close();
 }
 await navigateur.close();

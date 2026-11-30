@@ -79,6 +79,14 @@ test('les trois réalisations privilégient les images et leurs interactions', a
     await allerDans(page, `#${id}`, 0.9);
     await expect.poll(() => vitrine.locator('[data-allumage]').evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBeGreaterThan(0.9);
   }
+  for (const id of vitrines) {
+    const direct = await page.context().newPage();
+    await direct.goto(`/#${id}-demo`);
+    await direct.waitForTimeout(1200);
+    await expect(direct.locator(`#${id}`)).toBeInViewport();
+    await expect(direct.locator(`#${id} [data-demo-lien], #${id} [data-demo-bientot]`)).toBeVisible();
+    await direct.close();
+  }
 });
 
 test('les vitrines restent réversibles et ne déforment pas leurs images', async ({ page }) => {

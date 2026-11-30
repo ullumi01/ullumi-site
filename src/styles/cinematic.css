@@ -475,12 +475,12 @@ html.cine .eveil { height: 170vh; }
 .contact__aube::after { content: ''; position: absolute; inset: auto 0 0; height: 55%; background: linear-gradient(transparent, var(--aurore)); pointer-events: none; }
 .contact__inner { position: relative; margin-top: clamp(-5rem, -8vw, -2rem); z-index: 1; }
 @media (max-width: 767px) {
-  html.cine .vitrine { height: 112vh; }
+  html.cine .vitrine { height: 105vh; }
   .univers__item { min-height: 11rem; }
   .univers__item img { min-height: 11rem; }
 }
 @media (min-width: 768px) {
-  html.cine .vitrine { height: 118vh; }
+  html.cine .vitrine { height: 105vh; }
 }
 @media (max-width: 767px) { .eveil__img { object-position: 12% 60%; } }
 

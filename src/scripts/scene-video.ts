@@ -25,7 +25,12 @@ function initBoucles(videos: HTMLVideoElement[]): void {
       }
     }
   }, proche);
-  videos.forEach((v) => io.observe(v));
+  // L’image de l’ouverture est le premier plan : laisser le navigateur la peindre
+  // avant de lancer le téléchargement vidéo évite que le média secondaire concurrence
+  // le LCP, sans retirer le mouvement du film.
+  const lancer = () => videos.forEach((v) => io.observe(v));
+  if ('requestIdleCallback' in window) window.requestIdleCallback(lancer, { timeout: 1400 });
+  else setTimeout(lancer, 900);
 }
 
 function initDefilement(v: HTMLVideoElement): void {

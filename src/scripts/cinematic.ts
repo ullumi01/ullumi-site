@@ -74,7 +74,17 @@ if (html.classList.contains('js')) {
     if (navigation?.type === 'back_forward') return;
     const id = decodeURIComponent(location.hash.slice(1));
     const cible = id ? document.getElementById(id) : null;
-    cible?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (!cible) return;
+    const repositionner = () => {
+      ScrollTrigger.refresh();
+      cible.scrollIntoView({ behavior: 'instant', block: 'start' });
+      ScrollTrigger.update();
+    };
+    repositionner();
+    // Les images lazy des vitrines peuvent encore réserver leur hauteur après le
+    // premier saut ; on repose l’ancre sans animation, uniquement sur une arrivée directe.
+    setTimeout(repositionner, 350);
+    setTimeout(repositionner, 1000);
   };
   window.addEventListener('load', () => {
     ScrollTrigger.refresh();
