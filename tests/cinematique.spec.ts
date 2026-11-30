@@ -153,7 +153,7 @@ test('mouvement réduit : aucune scène longue, tout le texte est visible et acc
   await expect(page.locator('html')).not.toHaveClass(/(^|\s)cine(\s|$)/);
   const rue = await page.locator('[data-rue]').evaluate((e) => e.getBoundingClientRect().height);
   expect(rue).toBeLessThan(844 * 1.2);
-  for (const t of ['Studio numérique et technologique à Longueuil et sur la Rive-Sud', 'Votre savoir-faire mérite une vitrine.', 'Et si votre technologie travaillait vraiment pour vous ?']) {
+  for (const t of ['Solutions numériques et technologiques pour les entreprises', 'Votre savoir-faire mérite une vitrine.', 'Et si votre technologie travaillait vraiment pour vous ?']) {
     await expect(page.getByText(t)).toBeVisible();
   }
   await page.locator('#garage').scrollIntoViewIfNeeded();
@@ -166,7 +166,7 @@ test('sans JavaScript : page complète et vitrines allumées', async ({ browser 
   const contexte = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 768, height: 1024 } });
   const page = await contexte.newPage();
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('La technologie au service de votre ambition.Studio numérique et technologique à Longueuil et sur la Rive-Sud');
+  await expect(page.locator('h1')).toHaveText('Web. Design. Print.Solutions numériques et technologiques pour les entreprises');
   const opacites = await page.locator('[data-allumage]').evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
   expect(opacites).toEqual(['1', '1', '1']);
   await expect(page.locator('.reveal').first()).toBeVisible();
@@ -179,7 +179,7 @@ test('offre : prix inchangés, contact public actif et diagnostic sans faux rés
   expect(texte).toContain('650 $');
   expect(texte).toContain('950 $');
   expect(texte).toContain('40 $ / mois');
-  await expect(page.getByRole('link', { name: /Parlons de votre projet/ })).toHaveCount(2);
+  await expect(page.getByRole('link', { name: /Discuter de votre projet/ })).toHaveCount(3);
   await expect(page.locator('a[href="mailto:contact@ullumi.com"]')).toHaveCount(2);
   await expect(page.locator('#diagnostic form, #diagnostic input')).toHaveCount(0);
   await expect(page.locator('.console__statut')).toHaveText(Array(6).fill('À venir'));
@@ -192,6 +192,8 @@ test('vision ULLUMI : piliers, statuts, Labs futur et contact élargi sont lisib
   await expect(page.locator('#services')).toHaveText(/Votre partenaire technologique/);
   const texte = (await page.locator('.savoir').innerText()).replace(/\s+/g, ' ');
   for (const pilier of ['Visibilité', 'Productivité', 'Protection', 'Innovation']) expect(texte).toContain(pilier);
+  for (const activite of ['WEB', 'DESIGN', 'PRINT']) expect(texte).toContain(activite);
+  expect(texte).toContain('SUR DEVIS');
   expect(texte).toContain('Disponible');
   expect(texte).toContain('Pilote');
   expect(texte).toContain('Futur');

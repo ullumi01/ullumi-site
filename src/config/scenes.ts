@@ -34,10 +34,10 @@ export const rue = {
   fuiteVerticale: { x: 57, y: 51 },
   /** Le problème du commerçant, posé en premier dans le travelling. */
   question: 'La technologie devrait vous aider. Pas vous ralentir.',
-  titrePrincipal: 'La technologie au service de votre ambition.',
+  titrePrincipal: 'Web. Design. Print.',
   /** Seconde ligne du h1, plus discrète : le lieu, pour le référencement local. */
-  lieu: 'Studio numérique et technologique à Longueuil et sur la Rive-Sud',
-  sousTitre: 'Plus visible. Plus efficace. Mieux protégé. Prêt pour demain.',
+  lieu: 'Solutions numériques et technologiques pour les entreprises',
+  sousTitre: 'L’image, les outils et les supports pour avancer.',
 };
 
 export interface Vitrine {

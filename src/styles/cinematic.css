@@ -487,6 +487,7 @@ html.cine .aube { height: 125vh; }
 .vision__statuts p { margin: 0; }
 .vision__statuts strong { display: inline; margin-right: 0.25rem; color: var(--aube); font-size: inherit; }
 .savoir__liste li { padding-block: var(--s-3); }
+.savoir__categorie { margin: 0 0 0.2rem; color: var(--aube); font-size: var(--t-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .savoir__disponibles { margin-top: var(--s-5); margin-bottom: var(--s-1); }
 .savoir__service { display: grid; gap: 0.35rem; }
 .savoir__service details summary { cursor: pointer; list-style: none; color: var(--aube); font-size: var(--t-small); }

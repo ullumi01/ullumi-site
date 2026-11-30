@@ -23,7 +23,7 @@ export const site = {
   name: 'ULLUMI',
   legalName: 'ULLUMI — Studio numérique et technologique',
   tagline: 'L’avenir se crée aujourd’hui.',
-  positioning: 'Votre partenaire technologique.',
+  positioning: 'Solutions numériques et technologiques.',
   mission: 'Rendre la technologie accessible, utile et sécurisée pour les entreprises.',
   url: 'https://ullumi.com',
   locale: 'fr-CA',
@@ -31,9 +31,9 @@ export const site = {
   city: 'Longueuil',
   region: 'QC',
   areas: ['Longueuil', 'Montréal', 'Brossard', 'Saint-Lambert', 'Boucherville'],
-  title: 'Studio numérique et technologique à Longueuil · ULLUMI',
+  title: 'Web, design et print à Longueuil · ULLUMI',
   description:
-    "ULLUMI est votre partenaire technologique à Longueuil et sur la Rive-Sud : visibilité, productivité, protection et innovation pour les entrepreneurs, commerces et PME. Des solutions claires, humaines et sécurisées, avec des prix fixes pour les services actuellement offerts.",
+    "ULLUMI propose des solutions numériques et technologiques à Longueuil et sur la Rive-Sud : web, design et print pour les entreprises, commerces, entrepreneurs et PME, avec une vision plus large en productivité, protection et innovation.",
   privacyUpdated: '28 novembre 2026',
   contact,
 } as const;

@@ -18,15 +18,16 @@ export const valeurs = [
 ] as const;
 
 export const services = [
-  { titre: 'Sites vitrines', texte: 'Une présence claire, rapide et accessible qui présente votre entreprise, vos services et la prochaine action à poser.' },
-  { titre: 'Refonte de site', texte: 'Une structure plus actuelle et plus utile pour mieux faire comprendre votre offre, sur téléphone comme sur grand écran.' },
-  { titre: 'Référencement local de base', texte: 'Titres, descriptions, structure des pages et aide pour votre fiche Google, afin que les gens du coin vous trouvent plus facilement.' },
-  { titre: 'Maintenance et accompagnement', texte: 'Petites modifications, vérifications régulières et réponses à vos questions, pour des outils qui restent à jour.' },
+  { categorie: 'WEB', statut: 'Disponible', titre: 'Création de sites web', texte: 'Une présence claire, rapide et accessible qui présente votre entreprise et facilite la prochaine action.' },
+  { categorie: 'WEB', statut: 'Disponible', titre: 'Refonte et référencement local', texte: 'Une structure plus actuelle, mieux lisible sur téléphone et plus facile à trouver dans votre secteur.' },
+  { categorie: 'WEB', statut: 'Disponible', titre: 'Maintenance', texte: 'Petites modifications, vérifications régulières et accompagnement pour un site qui reste à jour.' },
+  { categorie: 'DESIGN', statut: 'Sur devis', titre: 'Logos et identité visuelle', texte: 'Logos, identité et supports graphiques réalisés avec un partenaire confirmé selon le projet.' },
+  { categorie: 'PRINT', statut: 'Sur devis', titre: 'Supports imprimés', texte: 'Cartes, flyers, vêtements et supports promotionnels selon le besoin et la capacité confirmée du partenaire.' },
 ] as const;
 
 /** Vision stratégique : les services publiés restent séparés des ambitions futures. */
 export const piliers = [
-  { titre: 'Visibilité', statut: 'Disponible', texte: 'Être trouvé, compris et reconnu.', disponibles: 'Sites vitrines, refonte et référencement local.', futurs: 'Design, identité et impression restent à développer.' },
+  { titre: 'Visibilité', statut: 'Disponible', texte: 'Être trouvé, compris et reconnu.', disponibles: 'Web disponible; design et print sur devis avec partenaires.', futurs: 'Les capacités sont confirmées projet par projet.' },
   { titre: 'Productivité', statut: 'Futur', texte: 'Simplifier le quotidien et gagner du temps.', disponibles: 'Aucune prestation publiée aujourd’hui.', futurs: 'Automatisation, IA et intégrations font partie de la direction future.' },
   { titre: 'Protection', statut: 'Pilote', texte: 'Avancer sur des bases plus fiables.', disponibles: 'Diagnostic technique public en préparation; pas un avis juridique.', futurs: 'Informatique, cloud et cybersécurité seront développés progressivement.' },
   { titre: 'Innovation', statut: 'Futur', texte: 'Imaginer les bons outils pour la suite.', disponibles: 'Aucune prestation publiée aujourd’hui.', futurs: 'ULLUMI Labs explore des prototypes utiles; aucune capacité opérationnelle n’est promise.' },

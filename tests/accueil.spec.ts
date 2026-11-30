@@ -89,7 +89,7 @@ test('aucune violation de la CSP pendant tout le parcours animé', async ({ page
 
 test('les éléments SEO essentiels sont présents', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/Studio numérique.*Longueuil/);
+  await expect(page).toHaveTitle(/Web, design et print.*Longueuil/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{80,}/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ullumi.com/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CA');

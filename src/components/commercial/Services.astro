@@ -10,12 +10,12 @@ const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compa
     <div class="savoir__tete reveal">
       <SceneLabel numero={savoirFaire.numero} titre={savoirFaire.titre} />
       <h2 id="services" class="titre-editorial">Votre partenaire technologique.</h2>
-      <p class="savoir__promesse">Plus visible. Plus efficace. Mieux protégé. Prêt pour demain.</p>
-      <p class="savoir__intro">Je comprends votre réalité, puis je conçois des solutions utiles et proportionnées. La technologie doit vous aider à avancer — pas ajouter une couche de complexité.</p>
+      <p class="savoir__promesse">Web. Design. Print.</p>
+      <p class="savoir__intro">ULLUMI crée les bons points de contact pour votre entreprise : une présence claire, une image cohérente et des supports utiles.</p>
     </div>
     <div class="vision reveal" aria-labelledby="vision-titre">
       <h3 id="vision-titre" class="savoir__sous">Quatre piliers pour avancer</h3>
-      <p class="vision__intro">Le web est un point de départ. Chaque pilier indique clairement ce qui est disponible, en pilote ou encore à développer.</p>
+      <p class="vision__intro">Les activités de lancement sont Web, Design et Print. Les autres piliers indiquent la direction technologique à venir.</p>
       <div class="vision__piliers">
         {piliers.map((pilier, i) => (
           <details class="vision__pilier">
@@ -28,12 +28,13 @@ const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compa
         ))}
       </div>
     </div>
-    <h3 class="savoir__sous savoir__disponibles reveal">Prestations disponibles aujourd’hui</h3>
+      <h3 class="savoir__sous savoir__disponibles reveal">Activités de lancement</h3>
     <ol class="savoir__liste" role="list">
       {services.map((s, i) => (
         <li class="reveal">
           <span class="savoir__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="savoir__service">
+            <p class="savoir__categorie">{s.categorie} · {s.statut}</p>
             <h3>{s.titre}</h3>
             <details>
               <summary>En savoir plus</summary>
@@ -43,7 +44,7 @@ const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compa
         </li>
       ))}
     </ol>
-    <p class="savoir__note reveal">Les autres offres restent des pilotes ou des perspectives. Elles ne sont pas présentées comme disponibles.</p>
+    <p class="savoir__note reveal">Design et Print sont proposés sur devis, avec des partenaires confirmés selon chaque projet. Les activités technologiques plus larges restent des pilotes ou des perspectives.</p>
 
     <div class="savoir__details" aria-label="Informations complémentaires">
       <details id="processus" class="savoir__detail">
