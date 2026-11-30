@@ -60,6 +60,10 @@ const r = v.realisation;
           <span class="vitrine__badge">Concept fictif</span>
           {v.demo.nom} · {v.demo.secteur}
         </p>
+        <p class="vitrine__etude">{v.etude.angle}</p>
+        <ul class="vitrine__preuves" aria-label={`Éléments démontrés dans ${v.demo.nom}`}>
+          {v.etude.preuves.map((preuve) => <li>{preuve}</li>)}
+        </ul>
         {/* Démonstration : renseigner son adresse dans config/offre.ts (/demos/… ou https://…). */}
         {demoEnLigne
           ? <a class="btn btn--aube" href={v.demo.url} rel="noopener" data-demo-lien={v.id}>Explorer la démonstration<span class="visually-hidden"> {v.demo.nom}</span></a>

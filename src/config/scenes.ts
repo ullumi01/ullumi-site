@@ -66,6 +66,11 @@ export interface Vitrine {
     /** Dérive latérale de la caméra pendant l'allumage, en % de la largeur (0 = plan fixe). */
     derive: number;
   };
+  /** Angle de l'étude de cas : décrit le travail démontré, jamais un résultat commercial. */
+  etude: {
+    angle: string;
+    preuves: string[];
+  };
 }
 
 /** Trois commerces fictifs : des concepts de démonstration, pas des clients. */
@@ -84,6 +89,7 @@ export const vitrines: Vitrine[] = [
     fenetreLarge: [32.2, 34.9, 27.6, 27.4],
     // Plan frontal fixe, texte en bas à gauche : l'atelier, solide et posé.
     realisation: { texte: 'gauche', cadrage: 1.08, centre: [46, 50], derive: 0 },
+    etude: { angle: 'Faire passer une demande de projet de l’idée au premier échange.', preuves: ['Parcours de soumission', 'Galerie de projets', 'Responsive mobile'] },
   },
   {
     id: 'barbier',
@@ -99,6 +105,7 @@ export const vitrines: Vitrine[] = [
     fenetreLarge: [32.5, 34.5, 27.5, 28.3],
     // Éditorial : texte en haut à droite, la caméra glisse le long de la façade comme un passant.
     realisation: { texte: 'droite', cadrage: 1.16, centre: [42, 52], derive: 6 },
+    etude: { angle: 'Donner envie de réserver, avec une identité éditoriale et un parcours court.', preuves: ['Galerie éditoriale', 'Réservation simulée', 'Services lisibles'] },
   },
   {
     id: 'garage',
@@ -114,6 +121,7 @@ export const vitrines: Vitrine[] = [
     fenetreLarge: [38.2, 43, 26, 28.7],
     // Le plan large montrait le garage trop petit : recadrage resserré sur la porte de baie.
     realisation: { texte: 'gauche', cadrage: 1.42, centre: [52, 56], derive: 0 },
+    etude: { angle: 'Aider un automobiliste à trouver rapidement le bon service.', preuves: ['Entretien guidé', 'Services prioritaires', 'Rendez-vous simulé'] },
   },
 ];
 
