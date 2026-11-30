@@ -89,7 +89,7 @@ test('aucune violation de la CSP pendant tout le parcours animé', async ({ page
 
 test('les éléments SEO essentiels sont présents', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/Longueuil.*Montréal/);
+  await expect(page).toHaveTitle(/Studio numérique.*Longueuil/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{80,}/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ullumi.com/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CA');
@@ -151,7 +151,7 @@ for (const [l, h] of [[360, 800], [390, 844], [430, 932], [768, 1024], [1440, 90
       const page = await ctx.newPage();
       await page.goto(ORIGINE);
       await page.waitForTimeout(js ? 1800 : 300);
-      for (const sel of ['h1', '.intro__actions a[href="#realisations"]', '.intro__actions a[href="#forfaits"]']) {
+      for (const sel of ['h1', '.intro__actions a[href="#contact"]', '.intro__actions a[href="#services"]']) {
         const box = (await page.locator(sel).boundingBox())!;
         expect(box.y, sel).toBeGreaterThanOrEqual(0);
         expect(box.y + box.height, sel).toBeLessThanOrEqual(h);

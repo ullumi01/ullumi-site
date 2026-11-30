@@ -153,7 +153,7 @@ test('mouvement réduit : aucune scène longue, tout le texte est visible et acc
   await expect(page.locator('html')).not.toHaveClass(/(^|\s)cine(\s|$)/);
   const rue = await page.locator('[data-rue]').evaluate((e) => e.getBoundingClientRect().height);
   expect(rue).toBeLessThan(844 * 1.2);
-  for (const t of ['Sites web à Longueuil et sur la Rive-Sud', 'Votre savoir-faire mérite une vitrine.', 'Et si on allumait votre vitrine ?']) {
+  for (const t of ['Studio numérique et technologique à Longueuil et sur la Rive-Sud', 'Votre savoir-faire mérite une vitrine.', 'Et si votre technologie travaillait vraiment pour vous ?']) {
     await expect(page.getByText(t)).toBeVisible();
   }
   await page.locator('#garage').scrollIntoViewIfNeeded();
@@ -166,7 +166,7 @@ test('sans JavaScript : page complète et vitrines allumées', async ({ browser 
   const contexte = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 768, height: 1024 } });
   const page = await contexte.newPage();
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('Votre commerce mérite d’être vu.Sites web à Longueuil et sur la Rive-Sud');
+  await expect(page.locator('h1')).toHaveText('La technologie au service de votre ambition.Studio numérique et technologique à Longueuil et sur la Rive-Sud');
   const opacites = await page.locator('[data-allumage]').evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
   expect(opacites).toEqual(['1', '1', '1']);
   await expect(page.locator('.reveal').first()).toBeVisible();
@@ -179,7 +179,7 @@ test('offre : prix inchangés, contact public actif et diagnostic sans faux rés
   expect(texte).toContain('650 $');
   expect(texte).toContain('950 $');
   expect(texte).toContain('40 $ / mois');
-  await expect(page.getByRole('link', { name: /Discutons de votre projet/ })).toHaveCount(2);
+  await expect(page.getByRole('link', { name: /Parlons de votre projet/ })).toHaveCount(2);
   await expect(page.locator('a[href="mailto:contact@ullumi.com"]')).toHaveCount(2);
   await expect(page.locator('#diagnostic form, #diagnostic input')).toHaveCount(0);
   await expect(page.locator('.console__statut')).toHaveText(Array(6).fill('À venir'));
@@ -351,7 +351,7 @@ test("montage : la solution avant l’aube, puis l’aube enchaîne directement 
   expect(i("forfaits")).toBeLessThan(i("aube"));
   expect(i("faq")).toBeLessThan(i("aube"));
   expect(await page.evaluate(() => document.querySelector("#aube")!.nextElementSibling!.classList.contains("contact"))).toBe(true);
-  await expect(page.getByText("Votre commerce existe. Mais est‑il vraiment visible ?")).toHaveCount(1);
+  await expect(page.getByText("La technologie devrait vous aider. Pas vous ralentir.")).toHaveCount(1);
   await expect(page.locator(".rue__offre a[href=\"#forfaits\"]")).toHaveCount(1);
 });
 
@@ -435,8 +435,10 @@ test('changement de format en cours de visite (rotation, fenêtre) : montages re
   }
   // Les apparitions éditoriales déjà jouées restent visibles.
   await page.locator('.forfaits-section').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1200);
-  expect(Number(await page.locator('.forfaits-section .reveal').first().evaluate((e) => getComputedStyle(e).opacity))).toBeGreaterThan(0.95);
+  await expect.poll(
+    () => page.locator('.forfaits-section .reveal').first().evaluate((e) => Number(getComputedStyle(e).opacity)),
+    { timeout: 2500 },
+  ).toBeGreaterThan(0.95);
   expect(erreurs).toEqual([]);
 });
 

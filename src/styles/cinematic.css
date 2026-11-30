@@ -469,6 +469,21 @@ html.cine .aube { height: 125vh; }
 .vitrines-intro { padding-block: var(--s-6) var(--s-3); }
 .savoir { padding-block: var(--s-8); }
 .savoir__tete { margin-bottom: var(--s-4); }
+.savoir__intro { max-width: 56ch; margin-top: var(--s-2); color: var(--nuit-texte); font-size: clamp(1.05rem, 0.96rem + 0.35vw, 1.25rem); }
+.vision { margin-block: var(--s-6) var(--s-5); }
+.vision__intro { max-width: 58ch; color: var(--nuit-discret); }
+.vision__piliers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: var(--s-3); border-top: 1px solid var(--nuit-ligne); }
+.vision__pilier { border-bottom: 1px solid var(--nuit-ligne); }
+.vision__pilier summary { display: grid; grid-template-columns: 2.4rem 1fr; gap: var(--s-2); cursor: pointer; list-style: none; padding: var(--s-3) 0; }
+.vision__pilier summary::-webkit-details-marker { display: none; }
+.vision__pilier summary::after { content: '+'; align-self: start; justify-self: end; color: var(--aube); font-size: 1.3rem; }
+.vision__pilier[open] summary::after { content: '−'; }
+.vision__n { color: var(--aube); font-variant-numeric: tabular-nums; }
+.vision__pilier strong { display: block; color: var(--aurore); font-size: 1.1rem; }
+.vision__pilier small { display: block; margin-top: 0.25rem; color: var(--nuit-texte); font-size: var(--t-small); line-height: 1.55; }
+.vision__statuts { display: grid; gap: 0.5rem; margin: 0 2.4rem var(--s-3); padding: var(--s-2) var(--s-3); border-left: 2px solid var(--fleuve); color: var(--nuit-texte); font-size: var(--t-small); }
+.vision__statuts p { margin: 0; }
+.vision__statuts strong { display: inline; margin-right: 0.25rem; color: var(--aube); font-size: inherit; }
 .savoir__liste li { padding-block: var(--s-3); }
 .savoir__service { display: grid; gap: 0.35rem; }
 .savoir__service details summary { cursor: pointer; list-style: none; color: var(--aube); font-size: var(--t-small); }
@@ -477,13 +492,8 @@ html.cine .aube { height: 125vh; }
 .savoir__service details[open] summary::after { content: '−'; }
 .savoir__service .savoir__corps { margin-top: 0.35rem; }
 .savoir__facon { margin-top: var(--s-8); }
-.savoir__apropos { margin-top: var(--s-6); border-top: 1px solid var(--nuit-ligne); border-bottom: 1px solid var(--nuit-ligne); }
-.savoir__apropos summary { cursor: pointer; list-style: none; padding-block: var(--s-3); color: var(--aurore); font-weight: 700; }
-.savoir__apropos summary::-webkit-details-marker { display: none; }
-.savoir__apropos summary::after, .diag-console summary::after { content: '+'; float: right; color: var(--aube); font-size: 1.3rem; line-height: 1; }
-.savoir__apropos[open] summary::after, .diag-console[open] summary::after { content: '−'; }
-.savoir__apropos-corps { display: grid; gap: var(--s-2); padding: 0 0 var(--s-4); max-width: 54rem; }
-.savoir__apropos-corps p { color: var(--nuit-texte); }
+.diag-console summary::after { content: '+'; float: right; color: var(--aube); font-size: 1.3rem; line-height: 1; }
+.diag-console[open] summary::after { content: '−'; }
 .savoir__details { display: grid; margin-top: var(--s-6); border-top: 1px solid var(--nuit-ligne); }
 .savoir__detail { border-bottom: 1px solid var(--nuit-ligne); }
 .savoir__detail > summary { cursor: pointer; list-style: none; padding-block: var(--s-3); color: var(--aurore); font-weight: 700; }
@@ -531,9 +541,9 @@ html.cine .aube { height: 125vh; }
 .contact { min-height: 0; }
 .contact__inner { gap: var(--s-2); }
 @media (max-width: 767px) {
+  .vision__piliers { grid-template-columns: 1fr; }
   .savoir__liste li { gap: 0.35rem; }
   .savoir__facon { margin-top: var(--s-6); }
-  .savoir__apropos { margin-top: var(--s-4); }
   .savoir__details { margin-top: var(--s-4); }
   .savoir__detail .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-2); }
   .savoir__detail .etape { font-size: 0.9rem; }

@@ -26,7 +26,7 @@ const img = (l: number | '') => `/media/images/rue-02-matin${l ? `-${l}` : ''}.w
   </div>
   <div class="container contact__inner">
     <p class="contact__intertitre">Le lendemain matin, la même rue.</p>
-    <SectionHead id="contact" eyebrow="Contact" title="Parlons de votre projet." />
+    <SectionHead id="contact" eyebrow="Contact" title="Parlons de la prochaine étape." />
     {/* Le dernier plan : l'offre en une ligne, puis un seul geste. */}
     <ul class="contact__offre" role="list" aria-label="L’offre en bref">
       {forfaits.map((f) => <li><strong>{f.nom}</strong> {money(f.prix)}</li>)}
@@ -35,12 +35,12 @@ const img = (l: number | '') => `/media/images/rue-02-matin${l ? `-${l}` : ''}.w
     </ul>
     {contact ? (
       <>
-        <p class="contact__lede">Dites-moi en quelques mots ce que fait votre commerce et ce que vous attendez de votre site. Je vous réponds avec des questions simples, puis une soumission écrite.</p>
+        <p class="contact__lede">Expliquez-moi ce que vous voulez rendre plus visible, plus efficace ou mieux protégé. On commence par comprendre votre réalité; vous recevez ensuite une recommandation claire et une soumission écrite.</p>
         <a class="btn" href={contact.href}><GoldenLight variante="appel" />{contact.label} · {contact.detail}</a>
       </>
     ) : (
       <>
-        <p class="contact__lede">Mes coordonnées seront publiées ici très bientôt. En attendant, comparez les forfaits ou lisez les questions fréquentes.</p>
+        <p class="contact__lede">Les coordonnées seront publiées ici très bientôt. En attendant, comparez les forfaits ou lisez les questions fréquentes.</p>
         <p class="contact__actions"><a class="btn" href="#forfaits">Revoir les forfaits</a> <a class="btn btn--ghost" href="#faq">Questions fréquentes</a></p>
       </>
     )}

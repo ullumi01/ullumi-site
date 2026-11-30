@@ -18,10 +18,40 @@ export const valeurs = [
 ] as const;
 
 export const services = [
-  { titre: 'Sites vitrines', texte: 'Un site de 3 à 5 pages qui présente votre commerce, vos services et vos heures, avec un moyen simple de vous joindre.' },
-  { titre: 'Refonte de site', texte: 'Votre site actuel est vieillissant ou difficile à lire sur un téléphone ? Je le reprends avec une structure claire et un design actuel.' },
+  { titre: 'Sites vitrines', texte: 'Une présence claire, rapide et accessible qui présente votre entreprise, vos services et la prochaine action à poser.' },
+  { titre: 'Refonte de site', texte: 'Une structure plus actuelle et plus utile pour mieux faire comprendre votre offre, sur téléphone comme sur grand écran.' },
   { titre: 'Référencement local de base', texte: 'Titres, descriptions, structure des pages et aide pour votre fiche Google, afin que les gens du coin vous trouvent plus facilement.' },
-  { titre: 'Maintenance et accompagnement', texte: 'Petites modifications, vérifications régulières et réponses à vos questions, pour un site qui reste à jour.' },
+  { titre: 'Maintenance et accompagnement', texte: 'Petites modifications, vérifications régulières et réponses à vos questions, pour des outils qui restent à jour.' },
+] as const;
+
+/** Vision stratégique : les services publiés restent séparés des ambitions futures. */
+export const piliers = [
+  { titre: 'Visibilité', texte: 'Web, design, référencement et impression pour être trouvé, compris et reconnu.', disponibles: 'Sites vitrines, refonte et référencement local de base.', futurs: 'Design, identité visuelle et impression restent à développer.' },
+  { titre: 'Productivité', texte: 'Automatisation, IA et intégrations pour alléger le quotidien et faire circuler l’information.', disponibles: 'Aucune prestation publiée dans ce pilier pour le moment.', futurs: 'Automatisation, IA et intégrations font partie de la direction future.' },
+  { titre: 'Protection', texte: 'Informatique, cloud et cybersécurité pour avancer avec des outils plus fiables.', disponibles: 'Les vérifications techniques publiques sont en préparation; elles ne constituent pas un avis juridique.', futurs: 'Informatique, cloud et cybersécurité font partie des ambitions futures.' },
+  { titre: 'Innovation', texte: 'Logiciels, applications et solutions numériques conçus autour des vrais besoins d’une entreprise.', disponibles: 'Aucune prestation publiée dans ce pilier pour le moment.', futurs: 'Logiciels, applications et solutions numériques seront développés au fil des besoins validés.' },
+] as const;
+
+export type StatutSolution = 'Disponible' | 'Pilote' | 'Futur';
+export interface Solution {
+  nom: string;
+  statut: StatutSolution;
+  description: string;
+}
+
+/** Catalogue extensible : seules les solutions « Disponible » sont vendues aujourd’hui. */
+export const solutions: Solution[] = [
+  { nom: 'ULLUMI Web', statut: 'Disponible', description: 'Création et refonte de sites professionnels.' },
+  { nom: 'ULLUMI Care', statut: 'Disponible', description: 'Maintenance et accompagnement technique.' },
+  { nom: 'ULLUMI Checkup', statut: 'Pilote', description: 'Diagnostic public de maturité numérique, sans avis juridique.' },
+  { nom: 'ULLUMI Launch', statut: 'Futur', description: 'Mise en place numérique pour les nouvelles entreprises.' },
+  { nom: 'ULLUMI Rescue', statut: 'Futur', description: 'Diagnostic et récupération encadrée d’outils existants.' },
+  { nom: 'ULLUMI Smart Print', statut: 'Futur', description: 'Design, impression et supports connectés.' },
+  { nom: 'ULLUMI Connect', statut: 'Futur', description: 'Intégration de logiciels, CRM et workflows.' },
+  { nom: 'ULLUMI Secure Start', statut: 'Futur', description: 'Bonnes pratiques de sécurité numérique de base.' },
+  { nom: 'ULLUMI AI Office', statut: 'Futur', description: 'Adoption responsable de l’intelligence artificielle.' },
+  { nom: 'ULLUMI Insights', statut: 'Futur', description: 'Suivi des performances et indicateurs utiles.' },
+  { nom: 'ULLUMI Software', statut: 'Futur', description: 'Solutions logicielles personnalisées.' },
 ] as const;
 
 /**
@@ -98,10 +128,12 @@ export const maintenance = {
 } as const;
 
 export const etapes = [
-  { titre: 'Discussion et compréhension des besoins', texte: 'On parle de votre commerce, de vos clients et de ce que le site doit accomplir. Vous recevez ensuite une soumission écrite.' },
-  { titre: 'Conception et préparation du contenu', texte: 'Je propose la structure des pages et l’allure du site. Vous me transmettez vos textes, photos et logo, et je vous aide à les mettre en forme.' },
-  { titre: 'Création et validation du site', texte: 'Je construis le site et vous le présente. Deux rondes de révisions permettent d’ajuster ce qui doit l’être.' },
-  { titre: 'Mise en ligne et accompagnement', texte: 'Le site est publié sur votre nom de domaine. Je vous montre l’essentiel et reste disponible après le lancement.' },
+  { titre: 'Comprendre', texte: 'On part de votre réalité, de vos clients et de ce que vos outils doivent accomplir.' },
+  { titre: 'Concevoir', texte: 'On structure une expérience claire, utile et adaptée à vos priorités.' },
+  { titre: 'Connecter', texte: 'On relie les bons points de contact pour que l’information circule mieux.' },
+  { titre: 'Protéger', texte: 'On garde la sécurité, la confidentialité et la fiabilité au centre des décisions.' },
+  { titre: 'Mesurer', texte: 'On vérifie ce qui fonctionne et ce qui mérite d’être amélioré.' },
+  { titre: 'Évoluer', texte: 'On avance par étapes, sans vous enfermer dans une solution inutilement lourde.' },
 ] as const;
 
 export const faq = [

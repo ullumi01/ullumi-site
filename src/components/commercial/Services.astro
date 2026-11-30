@@ -1,6 +1,6 @@
 ---
 import SceneLabel from '../cinematic/SceneLabel.astro';
-import { services, valeurs, servicesFuturs, etapes, faq } from '../../config/offre';
+import { services, valeurs, servicesFuturs, etapes, faq, piliers } from '../../config/offre';
 import { savoirFaire } from '../../config/scenes';
 const futursPublies = servicesFuturs.filter((s) => s.publie);
 const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compatibilité mobile', 'Politique de confidentialité', 'Technologies de suivi'];
@@ -10,7 +10,23 @@ const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compa
   <div class="container">
     <div class="savoir__tete reveal">
       <SceneLabel numero={savoirFaire.numero} titre={savoirFaire.titre} />
-      <h2 id="services" class="titre-editorial">Ce que je fais pour votre entreprise.</h2>
+      <h2 id="services" class="titre-editorial">Votre partenaire technologique.</h2>
+      <p class="savoir__intro">ULLUMI comprend vos besoins, conçoit les bonnes solutions et vous accompagne à mesure que votre entreprise évolue. La technologie doit servir votre ambition — pas devenir une couche de complexité de plus.</p>
+    </div>
+    <div class="vision reveal" aria-labelledby="vision-titre">
+      <h3 id="vision-titre" class="savoir__sous">Quatre piliers pour avancer</h3>
+      <p class="vision__intro">La vision ULLUMI s’élargit au-delà du web. Les services disponibles sont indiqués clairement; les autres représentent des projets pilotes ou des ambitions futures.</p>
+      <div class="vision__piliers">
+        {piliers.map((pilier, i) => (
+          <details class="vision__pilier">
+            <summary><span class="vision__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span><strong>{pilier.titre}</strong><small>{pilier.texte}</small></span></summary>
+            <div class="vision__statuts">
+              <p><strong>Disponible</strong> {pilier.disponibles}</p>
+              <p><strong>Direction</strong> {pilier.futurs}</p>
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
     <ol class="savoir__liste" role="list">
       {services.map((s, i) => (
@@ -27,21 +43,12 @@ const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compa
       ))}
       {futursPublies.map((s) => <li class="reveal"><span class="savoir__n" aria-hidden="true">+</span><h3>{s.titre}</h3></li>)}
     </ol>
-    <p class="savoir__note reveal">À venir : des outils d’automatisation et d’intelligence artificielle pour les petites entreprises. Ces services ne sont pas encore offerts.</p>
-
-    <details id="apropos" class="savoir__apropos">
-      <summary>À propos d’ULLUMI</summary>
-      <div class="savoir__apropos-corps">
-        <p>Je m’appelle Ali et j’habite Longueuil. J’ai fondé ULLUMI pour aider les petites entreprises d’ici à avoir un site dont elles sont fières, sans jargon et sans surprise sur la facture.</p>
-        <p>Je viens du monde de l’informatique et de la cybersécurité. J’en garde une façon de travailler : de la rigueur, des choses bien configurées et des explications claires. Je ne vends pas de services de cybersécurité ; je fais des sites web, avec soin.</p>
-        <p>Quand vous travaillez avec ULLUMI, c’est à moi que vous parlez, du premier appel jusqu’après la mise en ligne.</p>
-      </div>
-    </details>
+    <p class="savoir__note reveal">Aujourd’hui, les prestations offertes sont les sites vitrines, les refontes, le référencement local de base et l’accompagnement. Les autres piliers ne sont pas présentés comme des services disponibles.</p>
 
     <div class="savoir__details" aria-label="Informations complémentaires">
       <details id="processus" class="savoir__detail">
         <summary>Comment ça marche</summary>
-        <p class="savoir__detail-intro">Quatre étapes, du premier appel à la mise en ligne.</p>
+        <p class="savoir__detail-intro">La méthode ULLUMI, du premier échange à l’évolution de la solution.</p>
         <ol class="etapes" role="list">
           {etapes.map((e, i) => (
             <li class={`etape etape--${i + 1}`}>
@@ -88,7 +95,7 @@ const verifications = ['HTTPS', 'En-têtes de sécurité', 'Performance', 'Compa
 
     <div class="savoir__facon">
       <h3 class="savoir__sous reveal">Ma façon de travailler</h3>
-      <ul class="facon" role="list" tabindex="0" aria-label="Ma façon de travailler, en cinq points">
+      <ul class="facon" role="list" tabindex="0" aria-label="Les engagements ULLUMI">
         {valeurs.map((v) => (
           <li class="reveal"><h4>{v.titre}</h4><p>{v.texte}</p></li>
         ))}

@@ -33,11 +33,11 @@ export const rue = {
   /** Téléphone : plan vertical natif (vid-01-rue-mobile, affiche rue-01-vertical), son propre point de fuite. */
   fuiteVerticale: { x: 57, y: 51 },
   /** Le problème du commerçant, posé en premier dans le travelling. */
-  question: 'Votre commerce existe. Mais est‑il vraiment visible ?',
-  titrePrincipal: 'Votre commerce mérite d’être vu.',
+  question: 'La technologie devrait vous aider. Pas vous ralentir.',
+  titrePrincipal: 'La technologie au service de votre ambition.',
   /** Seconde ligne du h1, plus discrète : le lieu, pour le référencement local. */
-  lieu: 'Sites web à Longueuil et sur la Rive-Sud',
-  sousTitre: 'Je crée des sites web pour les entreprises d’ici.',
+  lieu: 'Studio numérique et technologique à Longueuil et sur la Rive-Sud',
+  sousTitre: 'Plus visible. Plus efficace. Mieux protégé. Prêt pour demain.',
 };
 
 export interface Vitrine {
@@ -129,5 +129,5 @@ export const aube = {
   image: 'aub-01',
   video: 'vid-05-aube',
   alt: 'Le lever du jour sur le fleuve : la brume flotte sur l’eau devant la silhouette de la ville.',
-  question: 'Et si on allumait votre vitrine ?',
+  question: 'Et si votre technologie travaillait vraiment pour vous ?',
 };
