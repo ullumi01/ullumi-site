@@ -11,6 +11,13 @@ async function allerDans(page: import('@playwright/test').Page, selecteur: strin
   }, [selecteur, fraction]);
 }
 
+async function avantScene(page: import('@playwright/test').Page, selecteur: string) {
+  await page.evaluate((s) => {
+    const el = document.querySelector<HTMLElement>(s)!;
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - innerHeight - 20), behavior: 'instant' });
+  }, selecteur);
+}
+
 test('l’accueil conserve exactement cinq sections principales', async ({ page }) => {
   await page.goto('/');
   const sections = await page.locator('main > section').evaluateAll((els) => els.map((e) => ({ id: e.id, classe: e.className })));
@@ -95,12 +102,12 @@ test('les vitrines restent réversibles et ne déforment pas leurs images', asyn
   for (const id of vitrines) {
     const vitrine = page.locator(`#${id}`);
     const images = vitrine.locator('.vitrine__camera .media__img');
-    await allerDans(page, `#${id}`, 0.02);
+    await avantScene(page, `#${id}`);
     const debut: number[][] = await images.evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }));
     await allerDans(page, `#${id}`, 0.9);
     const fin: number[][] = await images.evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }));
     expect(fin.map((r, i) => (r[2] ?? 0) / (r[3] ?? 1) - (debut[i]?.[2] ?? 0) / (debut[i]?.[3] ?? 1)).every((ratio) => Math.abs(ratio) < 0.01)).toBe(true);
-    await allerDans(page, `#${id}`, 0.02);
+    await avantScene(page, `#${id}`);
     await expect.poll(() => vitrine.locator('[data-allumage]').evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 5000 }).toBeLessThan(0.1);
   }
 });

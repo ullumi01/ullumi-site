@@ -660,3 +660,7 @@ html.cine .vitrine + .vitrine .scene__cadre { pointer-events: auto; }
   .console__detail { display: none; }
   .console__liste li { padding-block: 0.6rem; }
 }
+
+/* Dernière règle de montage : les trois vitrines gardent leur cadre épinglé,
+ * avec une course courte qui ne se fait pas écraser par les règles historiques. */
+html.cine .vitrine { height: 105vh; }
