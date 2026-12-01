@@ -75,4 +75,3 @@ intervalExport.addEventListener('click', () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 });
-
