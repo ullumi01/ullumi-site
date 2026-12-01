@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Projets · Démonstrations Web ULLUMI" description="Trois sites de démonstration complets — rénovation, salon de coiffure, garage — présentés avec leurs interfaces desktop et mobile réelles.">
+  <section id="projets" class="work page-top">
+    <p class="eyebrow">Projets · Démonstrations commerciales</p><h1 class="page-title">Découvrez nos<br>démonstrations Web.</h1>
+    <p class="lede">Trois sites complets, construits pour des métiers d’ici. Les entreprises présentées sont fictives : ce sont des concepts d’atelier qui montrent ce que je livre.</p>
+  </section>
+  <section id="demos" class="demos" aria-labelledby="demos-title">
+    <ul class="demo-gallery">
+      <li class="demo-card demo-card--renovation">
+        <a href="/demos/renovation/">
+          <span class="demo-frame"><span class="demo-chrome" aria-hidden="true"><span></span><span></span><span></span></span><img src="/media/demos/renovation-desktop.webp" width="1440" height="960" loading="lazy" alt="Page d’accueil du site Atelier Rive-Sud sur ordinateur"><img class="demo-phone" src="/media/demos/renovation-mobile.webp" width="390" height="844" loading="lazy" alt="Page d’accueil du site Atelier Rive-Sud sur téléphone"></span>
+          <span class="demo-copy"><span class="eyebrow">Rénovation résidentielle</span><strong>Atelier Rive-Sud</strong><span class="demo-features">Services · galerie de projets · soumission en ligne</span><span class="arrow">Explorer la démo</span></span>
+        </a>
+      </li>
+      <li class="demo-card demo-card--barbier">
+        <a href="/demos/barbier/">
+          <span class="demo-frame"><span class="demo-chrome" aria-hidden="true"><span></span><span></span><span></span></span><img src="/media/demos/barbier-desktop.webp" width="1440" height="960" loading="lazy" alt="Page d’accueil du site Maison Barber sur ordinateur"><img class="demo-phone" src="/media/demos/barbier-mobile.webp" width="390" height="844" loading="lazy" alt="Page d’accueil du site Maison Barber sur téléphone"></span>
+          <span class="demo-copy"><span class="eyebrow">Salon de barbier</span><strong>Maison Barber</strong><span class="demo-features">Tarifs · galerie · réservation de démonstration</span><span class="arrow">Explorer la démo</span></span>
+        </a>
+      </li>
+      <li class="demo-card demo-card--garage">
+        <a href="/demos/garage/">
+          <span class="demo-frame"><span class="demo-chrome" aria-hidden="true"><span></span><span></span><span></span></span><img src="/media/demos/garage-desktop.webp" width="1440" height="960" loading="lazy" alt="Page d’accueil du site Atelier Mécanique 132 sur ordinateur"><img class="demo-phone" src="/media/demos/garage-mobile.webp" width="390" height="844" loading="lazy" alt="Page d’accueil du site Atelier Mécanique 132 sur téléphone"></span>
+          <span class="demo-copy"><span class="eyebrow">Garage automobile</span><strong>Atelier Mécanique 132</strong><span class="demo-features">Entretien · prise de rendez-vous · navigation mobile</span><span class="arrow">Explorer la démo</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</Page>

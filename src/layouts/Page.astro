@@ -1,0 +1,73 @@
+---
+import '../style.css';
+import { site, nav } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Données structurées propres à la page (facultatif). */
+  jsonLd?: Record<string, unknown>;
+}
+const { title, description, jsonLd } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL('/brand/lucarne-ii/ullumi-partage.png', site.url).href;
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="fr-CA" href={canonical}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/media/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#18191c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="ULLUMI">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Cloudflare Web Analytics : même jeton que le site publié, déjà autorisé par la CSP. -->
+  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8459ce05c45c4f7c91dd2b33d11463d6"}'></script>
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <a href="/" class="brand" aria-label="ULLUMI, accueil"><img src="/media/logo.svg" width="135" height="33" alt=""></a>
+  <nav aria-label="Navigation principale">
+    {nav.map(item => <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>)}
+  </nav>
+  <a class="cta" href="/contact/">Démarrer un projet</a>
+</header>
+<main id="main" tabindex="-1">
+  <slot />
+</main>
+<footer class="site-footer">
+  <div>
+    <img src="/media/logo.svg" width="135" height="33" alt="ULLUMI">
+    <p>{site.tagline}</p>
+  </div>
+  <div>
+    <p class="eyebrow">Studio indépendant</p>
+    <p>{site.city} (Québec) · Rive-Sud et Montréal</p>
+    <p><a href="mailto:contact@ullumi.com">contact@ullumi.com</a></p>
+  </div>
+  <nav aria-label="Pied de page">
+    {nav.slice(1).map(item => <a href={item.href}>{item.label}</a>)}
+    <a href="/confidentialite/">Confidentialité</a>
+  </nav>
+</footer>
+<script>import '../scripts/skip';</script>
+</body>
+</html>

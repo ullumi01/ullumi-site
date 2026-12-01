@@ -1,0 +1,33 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../config/site';
+---
+<Page title="Studio · ULLUMI, studio indépendant à Longueuil" description="ULLUMI est un studio indépendant à Longueuil. Une seule personne pour le site, l’identité et l’imprimé, et un processus en quatre étapes.">
+  <section class="studio page-top" aria-labelledby="studio-title">
+    <p class="eyebrow">Studio</p><h1 id="studio-title" class="page-title">Un seul<br>atelier.</h1>
+    <p class="lede">ULLUMI est un studio indépendant fondé à {site.city} par {site.founder}. Je réunis design et technologie pour créer des solutions qui ont une identité, une utilité et une direction. Vous parlez à la personne qui conçoit et construit votre projet.</p>
+    <ol class="principles">
+      <li><span class="principle-index">01</span><h3>Révéler</h3><p>Chaque projet part d’une matière déjà là, jamais d’une page vide.</p></li>
+      <li><span class="principle-index">02</span><h3>Construire</h3><p>Code, image et objet avancent ensemble, à la même vitesse.</p></li>
+      <li><span class="principle-index">03</span><h3>Vérifier</h3><p>Rien ne part sans une lecture humaine, à l’écran comme sur papier.</p></li>
+    </ol>
+  </section>
+  <section class="process" aria-labelledby="process-title">
+    <p class="eyebrow">Processus client</p><h2 id="process-title">Quatre étapes.</h2>
+    <ol class="steps">
+      <li><span class="principle-index">01</span><h3>Comprendre</h3><p>Un échange de 15 à 30 minutes sur votre activité, vos clients et ce que le projet doit accomplir.</p><p class="fact">Vous recevez une soumission écrite.</p></li>
+      <li><span class="principle-index">02</span><h3>Concevoir</h3><p>Structure, contenus et direction visuelle, validés avec vous avant la production.</p><p class="fact">Vous approuvez le périmètre.</p></li>
+      <li><span class="principle-index">03</span><h3>Construire</h3><p>Production du site, de l’identité ou des fichiers d’impression, avec deux rondes de révisions consolidées.</p><p class="fact">Vous validez avant la mise en ligne ou le bon à tirer.</p></li>
+      <li><span class="principle-index">04</span><h3>Faire évoluer</h3><p>Livraison des accès et des fichiers, puis maintenance si vous le souhaitez.</p><p class="fact">Maintenance : 40 $ par mois, facultative.</p></li>
+    </ol>
+  </section>
+  <section class="honest" aria-labelledby="honest-title">
+    <h2 id="honest-title">Ce qu’il faut savoir.</h2>
+    <ul>
+      <li>ULLUMI n’a pas d’imprimerie : la production physique passe par des fournisseurs, confirmés projet par projet.</li>
+      <li>Les quatre études du site sont des concepts d’atelier, pas des projets clients.</li>
+      <li>Les services d’automatisation et d’intelligence artificielle sont en exploration dans le Lab et ne sont pas encore offerts.</li>
+    </ul>
+    <a class="primary" href="/contact/">Démarrer un projet</a>
+  </section>
+</Page>

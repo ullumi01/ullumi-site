@@ -38,12 +38,14 @@ export const site = {
   contact,
 } as const;
 
-/** Navigation principale : uniquement des ancres qui existent sur l'accueil. */
+/** Navigation principale : six entrées, une par page. */
 export const nav = [
-  { href: '/#realisations', label: 'Démos' },
-  { href: '/#services', label: 'Services' },
-  { href: '/#forfaits', label: 'Forfaits' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/', label: 'Accueil' },
+  { href: '/projets/', label: 'Projets' },
+  { href: '/services/', label: 'Services' },
+  { href: '/studio/', label: 'Studio' },
+  { href: '/lab/', label: 'Labs' },
+  { href: '/contact/', label: 'Contact' },
 ] as const;
 
 export function primaryContact(c: Contact): { label: string; href: string; detail: string } | null {

@@ -1,43 +1,38 @@
 ---
-/**
- * Accueil : un court métrage interactif, de la nuit vers le jour.
- * Toute la page reste lisible sans JavaScript et sans animation ; les
- * scripts (src/scripts/) ne font qu'ajouter le mouvement.
- */
-import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Intro from '../components/cinematic/Intro.astro';
-import Storefront from '../components/cinematic/Storefront.astro';
-import ScrollProgress from '../components/cinematic/ScrollProgress.astro';
-import GoldenSpotlight from '../components/cinematic/GoldenSpotlight.astro';
-import Services from '../components/commercial/Services.astro';
-import Pricing from '../components/commercial/Pricing.astro';
-import Contact from '../components/commercial/Contact.astro';
-import { vitrines } from '../config/scenes';
-import '../styles/home.css';
-import '../styles/cinematic.css';
+import Page from '../layouts/Page.astro';
+import { site } from '../config/site';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'ULLUMI', url: site.url,
+  logo: site.url + '/brand/lucarne-ii/icone-app-512.png', email: 'contact@ullumi.com', slogan: site.tagline,
+  areaServed: site.areas.map(name => ({ '@type': 'City', name })),
+  founder: { '@type': 'Person', name: site.founder },
+  knowsAbout: ['Création de sites Web', 'Identité visuelle', 'Design graphique', 'Impression'],
+};
 ---
-<Base cinematique>
-  <Header />
-  <ScrollProgress />
-  <GoldenSpotlight />
-  <main id="contenu" class="recit">
-    <Intro />
-    <Services />
-    <section class="scene-nuit projets" id="realisations" aria-labelledby="realisations-titre">
-      <div class="container projets__intro">
-        <p class="eyebrow">Projets</p>
-        <h2 id="realisations-titre" class="titre-editorial">Trois idées en mouvement.</h2>
-      </div>
-      {vitrines.map((v, i) => <Storefront vitrine={v} suivie={i < vitrines.length - 1} />)}
-    </section>
-    <Pricing />
-    <Contact />
-  </main>
-  <Footer signature />
-</Base>
-
-<script>
-  import '../scripts/cinematic';
-</script>
+<Page title="ULLUMI · Sites Web, design et print à Longueuil" description="Studio de création et de technologie à Longueuil : sites Web à prix fixe, identités visuelles et supports imprimés pour les entreprises de la Rive-Sud et de Montréal." jsonLd={jsonLd}>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy"><p class="eyebrow">ULLUMI · Studio de création et de technologie</p><h1 id="title">Sites Web, identités et imprimés<span>.</span></h1><p class="intro">Je crée des sites, des identités visuelles et des supports imprimés pour les entreprises de Longueuil, de la Rive-Sud et de Montréal qui veulent mieux se présenter.</p><div class="actions"><a class="primary" href="/contact/">Démarrer un projet</a><a href="/projets/">Découvrir les créations</a></div></div>
+  </section>
+  <section class="selection" aria-labelledby="selection-title">
+    <div class="section-head"><p class="eyebrow">Projets</p><h2 id="selection-title">Nos créations.</h2><p>Des études menées à l’atelier, sans client, pour montrer ce que nous construisons : interface, identité, matière et technologie.</p></div>
+    <a class="arrow" href="/projets/">Voir les projets</a>
+  </section>
+  <section class="offer" aria-labelledby="offer-title">
+    <p class="eyebrow">Services</p><h2 id="offer-title">Trois métiers.</h2>
+    <ol class="offer-list">
+      <li><span class="principle-index">WEB</span><h3>Sites Web</h3><p>Sites vitrines et refontes, adaptés au téléphone, à prix fixe.</p><p class="fact">Forfaits à 650 $ et 950 $</p></li>
+      <li><span class="principle-index">DESIGN</span><h3>Identités</h3><p>Logo, identité visuelle, cartes, affiches, menus et visuels.</p><p class="fact">Sur devis</p></li>
+      <li><span class="principle-index">PRINT</span><h3>Imprimés</h3><p>Cartes, flyers, affiches, bannières et vêtements, produits avec des partenaires.</p><p class="fact">Sur devis</p></li>
+    </ol>
+    <a class="arrow" href="/services/">Voir les services et les tarifs</a>
+  </section>
+  <section class="teaser" aria-labelledby="teaser-title">
+    <a href="/lab/"><img src="/media/engine-exemple.webp" width="1200" height="1200" loading="lazy" alt="Affiche « Une lumière traverse le papier » découpée avec le Creative Engine"></a>
+    <div><p class="eyebrow">Lab · Creative Engine</p><h2 id="teaser-title">Découpez<br>une affiche.</h2><p>Tracez une ligne : la matière se découpe et révèle son autre face. Exportez votre composition en PNG ou en SVG.</p><a class="arrow" href="/lab/">Ouvrir le Lab</a></div>
+  </section>
+  <section class="closing" aria-labelledby="closing-title">
+    <h2 id="closing-title">L’avenir se crée<br>aujourd’hui<span>.</span></h2>
+    <p>Un site, une identité ou un imprimé : décrivez votre projet, je vous réponds avec une proposition claire.</p>
+    <a class="primary" href="/contact/">Démarrer un projet</a>
+  </section>
+</Page>

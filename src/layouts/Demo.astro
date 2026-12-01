@@ -52,3 +52,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <slot />
   </body>
 </html>
+<style>
+  .demo-saut{position:fixed;left:12px;top:-100px;z-index:50;background:#fff;color:#111;padding:12px;text-decoration:none;font-weight:700}
+  .demo-saut:focus-visible{top:10px}
+</style>

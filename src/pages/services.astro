@@ -1,0 +1,67 @@
+---
+import Page from '../layouts/Page.astro';
+import { forfaits, maintenance, faq, money } from '../config/offre';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Services ULLUMI',
+  itemListElement: forfaits.map(f => ({
+    '@type': 'Offer', name: 'Site Web ' + f.nom, price: f.prix, priceCurrency: 'CAD',
+    description: f.pour, seller: { '@type': 'Organization', name: 'ULLUMI' },
+  })),
+};
+---
+<Page title="Services et tarifs · Sites Web, design et print à Longueuil · ULLUMI" description="Sites Web à prix fixe (650 $ et 950 $), refontes, identités visuelles et supports imprimés sur devis, pour les entreprises de Longueuil, de la Rive-Sud et de Montréal." jsonLd={jsonLd}>
+  <section class="services page-top" aria-labelledby="services-title">
+    <p class="eyebrow">Services</p><h1 id="services-title" class="page-title">Web, design<br>et print.</h1>
+    <p class="lede">Ce que vous pouvez commander aujourd’hui, avec un prix fixe quand il existe et une soumission écrite dans tous les cas. Montants en dollars canadiens, taxes en sus s’il y a lieu.</p>
+  </section>
+
+  <section id="web" class="svc svc-web" aria-labelledby="web-title">
+    <div class="svc-head"><p class="eyebrow">ULLUMI Web</p><h2 id="web-title">Sites Web.</h2><p>Des sites rapides, clairs et adaptés au téléphone. <a href="/projets/#demos">Essayez les démonstrations</a>.</p></div>
+    <div class="plans">
+      {forfaits.map(f => (
+        <article class:list={['plan', { featured: f.vedette }]}>
+          <h3>{f.nom}</h3>
+          <p class="price">{money(f.prix)}</p>
+          <p>{f.pour}</p>
+          <ul>{f.inclus.map(i => <li>{i}</li>)}</ul>
+          <p class="fact">{f.delai}</p>
+          <a class="primary" href={`/contact/?service=web&forfait=${encodeURIComponent(f.nom)}`}>Choisir {f.nom}</a>
+        </article>
+      ))}
+      <article class="plan">
+        <h3>Sur mesure</h3>
+        <p class="price">Sur devis</p>
+        <p>Pour les besoins qui dépassent un forfait, selon faisabilité.</p>
+        <ul><li>Landing page</li><li>Refonte d’un site existant</li><li>Réservation et prise de rendez-vous</li><li>Boutique en ligne</li><li>Intégrations particulières</li></ul>
+        <a class="primary" href="/contact/?service=web">Demander une soumission</a>
+      </article>
+    </div>
+    <div class="options">
+      <h3>Options</h3>
+      <ul>
+        <li><strong>Version anglaise</strong> : à partir de 300 $ par projet.</li>
+        <li><strong>Maintenance</strong> : {money(maintenance.prixMensuel)} par mois ou {money(maintenance.prixAnnuel)} par an, facultative. Comprend : {maintenance.inclus.join(' ; ').toLocaleLowerCase('fr-CA')}.</li>
+        <li><strong>Hébergement et domaine</strong> : {maintenance.fraisTiers}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="design" class="svc svc-design" aria-labelledby="design-title">
+    <div class="svc-head"><p class="eyebrow">ULLUMI Design</p><h2 id="design-title">Identités.</h2><p>Une identité visuelle cohérente, du premier contact aux supports de communication. Sur devis, selon le périmètre ; certains projets sont réalisés avec un designer partenaire, ce que la soumission précise. <a href="/lab/#cadence">Voir l’étude Cadence</a>.</p></div>
+    <ul class="chips"><li>Logo</li><li>Identité visuelle</li><li>Charte graphique</li><li>Cartes professionnelles</li><li>Flyers et affiches</li><li>Menus</li><li>Visuels publicitaires</li><li>Réseaux sociaux</li><li>Présentations</li><li>Packaging sur devis</li></ul>
+    <a class="primary" href="/contact/?service=design">Demander une soumission design</a>
+  </section>
+
+  <section id="print" class="svc svc-print" aria-labelledby="print-title">
+    <div class="svc-head"><p class="eyebrow">ULLUMI Print</p><h2 id="print-title">Imprimés.</h2><p>Des fichiers prêts à imprimer, produits avec des fournisseurs d’impression. ULLUMI n’a pas d’atelier d’impression : délais, matières et prix dépendent du fournisseur et sont confirmés dans la soumission, avec un bon à tirer à approuver avant toute commande. <a href="/lab/#pli">Voir l’étude Pli</a>.</p></div>
+    <ul class="chips"><li>Cartes professionnelles</li><li>Flyers</li><li>Brochures</li><li>Affiches</li><li>Autocollants</li><li>Bannières</li><li>T-shirts et hoodies</li><li>Vêtements professionnels</li><li>Supports promotionnels</li></ul>
+    <a class="primary" href="/contact/?service=print">Demander une soumission print</a>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions fréquentes.</h2>
+    {faq.map(item => <details><summary>{item.q}</summary><p>{item.r}</p></details>)}
+  </section>
+</Page>

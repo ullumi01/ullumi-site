@@ -2,18 +2,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// Repris de ullumi-site : mêmes contraintes CSP (style-src 'self', font-src 'self').
 export default defineConfig({
   site: 'https://ullumi.com',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap({ filter: (page) => !page.includes('/demos/') && !page.includes('/maquette-refonte') })],
-  build: {
-    // Tout le CSS dans des fichiers externes : la CSP peut rester à style-src 'self'.
-    inlineStylesheets: 'never',
-  },
+  integrations: [sitemap({ filter: (page) => !page.includes('/demos/') })],
+  build: { inlineStylesheets: 'never' },
   devToolbar: { enabled: false },
-  vite: {
-    // Pas de polices ni d'images en data: URI : la CSP garde font-src 'self'.
-    build: { assetsInlineLimit: 0 },
-  },
+  vite: { build: { assetsInlineLimit: 0 } },
 });
